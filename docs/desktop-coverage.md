@@ -1,0 +1,4 @@
+# Desktop coverage — 59 SVG
+Batch 01: Homepage, Hero Slideshow (2 source files); shared navigation implemented, dropdown reference not separately visually accepted.
+Batch 02: Class List, Class Details, Studio Locations, Studio Location Details, Instructors pages 01–03, Instructor Details (8 source files). Native components, real search/filter/pagination and static detail URLs. Only Private Class, Kelapa Gading and Venven have source detail examples. Remaining detail URLs reuse layout with verified source list data. Studio assignments unavailable; location filter options disabled until confirmed. Google Maps external directions only. Visual acceptance pending.
+Remaining 49 source files: pending including workshop, academy, schedule, articles, contact, policies, forms, payment and other states. Schedule Dropdown is superseded by direct link per owner instruction. No completion claim for remaining designs.
