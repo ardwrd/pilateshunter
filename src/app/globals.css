@@ -100,9 +100,11 @@ h2{font-size:36px;line-height:1.28;font-weight:700}h3{font-weight:700}p{line-hei
 @media(max-width:960px){.hero-copy{padding-top:76px}.photo-tags>span:nth-child(n){font-size:12px;padding-inline:10px}.desktop-line{display:none}.main-nav.expanded{gap:6px}.nav-link span:after{bottom:-6px}.footer-grid{min-height:0}}
 @media(hover:none){.nav-link:not(.current):not(.active):hover span:after,.title-link:hover:after,.text-link:hover span:after,.footer-grid a:hover span:after{transform:scaleX(0)}}
 
-/* Intrinsic badges: never squeeze glyphs into a hard-coded width. */
-.photo-tags{display:flex;align-items:center;flex-wrap:wrap;gap:10px;left:16px;right:16px;bottom:16px}
-.photo-tags>span:nth-child(n){display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:0;width:max-content;height:30px;padding:0 10px;gap:6px;font-size:12px;line-height:16px;white-space:nowrap}
-.photo-tags>span>svg{display:block;flex:0 0 12px;width:12px;height:12px;margin:0}
+/* Source badge geometry: 30px height, radius 6px, 14px icons,
+   12px text, 12px inter-badge gap. Intrinsic width avoids the narrow
+   61px source background clipping the group capacity label. */
+.photo-tags{display:flex;align-items:center;flex-wrap:wrap;gap:12px;left:16px;right:16px;bottom:16px}
+.photo-tags>span:nth-child(n){display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:0;width:max-content;min-height:30px;height:30px;padding:0 12px;gap:8px;font-family:"Plus Jakarta Sans",Arial,sans-serif;font-weight:400;font-size:12px;line-height:16px;white-space:nowrap;background:rgba(31,31,31,.5);border-radius:6px}
+.photo-tags>span>svg{display:block;flex:0 0 14px;width:14px;height:14px;margin:0;overflow:visible}
 .photo-tag-label{display:block;flex:none;white-space:nowrap;line-height:16px}
-@media(min-width:961px) and (max-width:1200px){.photo-tags{left:12px;right:12px;gap:6px}.photo-tags>span:nth-child(n){padding-inline:8px;font-size:11px;gap:5px}}
+@media(min-width:961px) and (max-width:1200px){.photo-tags{left:12px;right:12px;gap:8px}.photo-tags>span:nth-child(n){padding-inline:10px;font-size:11px;gap:7px}}
