@@ -84,13 +84,28 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   useEffect(()=>{if(!menu)return;const handler=(e:KeyboardEvent)=>{if(e.key==="Escape"){e.preventDefault();closeMenu();}};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler);},[menu]);
   const [message,setMessage]=useState("");
   const [photo,setPhoto]=useState<string|null>(null);
-  const [qty,setQty]=useState(1);
+  const [qty,setQty]=useState(route==="registration-two-participants"?2:1);
+  const [bookingName,setBookingName]=useState("");
+  const [bookingReady,setBookingReady]=useState(false);
   const [payment,setPayment]=useState("qris");
   const [consent,setConsent]=useState(false);
   const [query,setQuery]=useState("");
   const [day,setDay]=useState(23);
   const [fieldValues,setFieldValues]=useState<Record<string,string>>({});
   const [choice,setChoice]=useState<Record<string,string>>({});
+  // Keep demo booking details in memory for this browser tab, not in a backend.
+  // Do not persist personal contact data. Only a name and order selection are carried.
+  useEffect(()=>{
+    try{const saved=JSON.parse(sessionStorage.getItem("ph-demo-booking")||"null");
+      if(saved){setQty(Math.max(1,Math.min(8,Number(saved.qty)||1)));setPayment(saved.payment||"qris");setBookingName(String(saved.name||""));}
+    }catch{}
+    setBookingReady(true);
+  },[]);
+  function saveBooking(method=payment,name=bookingName){
+    try{sessionStorage.setItem("ph-demo-booking",JSON.stringify({qty,payment:method,name}));}catch{}
+  }
+  useEffect(()=>{if(bookingReady&&(route.startsWith("workshop-registration")||route.startsWith("registration-")||route==="payment-change-method"))saveBooking();},[qty,payment,bookingReady,bookingName,route]);
+  useEffect(()=>{if(route.includes("schedule")){const n=Number(new URLSearchParams(location.search).get("day"));if(n>=1&&n<=31)setDay(n);}},[route]);
   const [hero,setHero]=useState(0);
   const [faqOpen,setFaqOpen]=useState<string|null>(null);
   const [expanded,setExpanded]=useState<string|null>(null);
@@ -118,9 +133,11 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   const registration=route.startsWith("workshop-registration")||route.startsWith("registration-")&&!route.includes("confirmation");
   const isContact=route==="contact-us";
   const isSchedule=route.includes("schedule");
+  const orderSummary=registration||route.includes("payment")||route==="registration-confirmation";
   function submit(e:FormEvent){e.preventDefault();
     if(registration){
       if(!consent){setMessage("Please accept the Terms & Conditions and Privacy Policy.");return;}
+      saveBooking();
       go(payment==="virtual account"?"workshop-payment-virtual-account":payment==="credit / debit card"?"payment-card-handoff":"workshop-payment-qris");
     }else if(isContact){if(!consent){setMessage("Please accept the Privacy Policy.");return;}go("contact-success");}
   }
@@ -139,7 +156,7 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
     if((k==="send message"||k==="send enquiry"||k==="submit message")&&isContact)return {run:()=>{},submit:true};
     if((registration||route==="payment-change-method")&&["qris","virtual account","credit / debit card"].includes(k))return {run:()=>setPayment(k)};
     if(registration&&["−","-","+"].includes(k))return {run:()=>setQty(q=>Math.max(1,Math.min(8,q+(k==="+"?1:-1))))};
-    if(k==="confirm payment method")return {run:()=>go(payment==="virtual account"?"workshop-payment-virtual-account":payment==="credit / debit card"?"payment-card-handoff":"workshop-payment-qris")};
+    if(k==="confirm payment method")return {run:()=>{saveBooking();go(payment==="virtual account"?"workshop-payment-virtual-account":payment==="credit / debit card"?"payment-card-handoff":"workshop-payment-qris");}};
     if((k==="apply voucher"||k==="apply")&&registration)return {run:()=>setMessage("This demo has no valid voucher. Please continue without a voucher.")};
     if(k.includes("check payment")||k==="i have paid"||k==="refresh status")return {run:()=>setExpanded("payment")};
     if(k==="change payment method"||k==="change method")return {run:()=>go("payment-change-method")};
@@ -150,9 +167,9 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
     if(k==="reset filters"||k==="clear filters"){return {run:()=>{setQuery("");setChoice({});setMessage("");if(route.includes("filter")||route.includes("results"))go(isSchedule?"unified-schedule-day-view":"workshop-list");}};}
     if(k==="search"&&route.includes("workshop"))return {run:()=>runSearch()};
     if(k==="apply filters")return {run:()=>go(isSchedule?(isMobile?"unified-schedule-class-filter":"unified-schedule-day-view"):"workshop-list")};
-    if(k==="today"&&isSchedule)return {run:()=>{setDay(23);if(route.includes("month"))go("unified-schedule-day-view");}};
-    if(isSchedule&&/^\d{1,2}$/.test(k)&&Number(k)>=1&&Number(k)<=31)return {run:()=>setDay(Number(k))};
-    if(isSchedule&&["group reformer class","semi private class","corrective exercise for scoliosis"].includes(k))return {run:()=>go("calendar-activity-details-modal")};
+    if(k==="today"&&isSchedule)return {run:()=>{setDay(23);if(route.includes("month"))go("unified-schedule-day-view?day=23");}};
+    if(isSchedule&&/^\d{1,2}$/.test(k)&&Number(k)>=1&&Number(k)<=31)return {run:()=>{setDay(Number(k));if(route.includes("month"))go("unified-schedule-day-view?day="+k);}};
+    if(isSchedule&&["group reformer class","semi private class","corrective exercise for scoliosis"].includes(k))return {run:()=>go(isMobile?"unified-schedule-activity-details":"calendar-activity-details-modal")};
     if(route.startsWith("instructors-page")&&["1","2","3","next","previous"].includes(k)){
       const cur=Number(route.slice(-2));const n=k==="next"?Math.min(3,cur+1):k==="previous"?Math.max(1,cur-1):Number(k);
       return {run:()=>go("instructors-page-0"+n)};
@@ -162,7 +179,7 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
     if(k==="download e-ticket"||k==="download ticket"){return {run:()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["PILATES HUNTER — DEMO TICKET\nNot valid for admission\nPH-DEMO-270123-001"],{type:"text/plain"}));a.download="pilates-hunter-demo-ticket.txt";a.click();URL.revokeObjectURL(a.href);}};}
     if(k==="add to calendar"){return {run:()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pilates Hunter//Demo//EN\r\nBEGIN:VEVENT\r\nUID:PH-DEMO-270123-001\r\nDTSTAMP:20261213T000000Z\r\nDTSTART:20270123T020000Z\r\nDTEND:20270123T090000Z\r\nSUMMARY:DEMO - Corrective Exercise for Scoliosis\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"],{type:"text/calendar"}));a.download="pilates-hunter-demo.ics";a.click();URL.revokeObjectURL(a.href);}};}
     if(k==="get directions"||k==="open in google maps")return {run:()=>window.open("https://www.google.com/maps/search/?api=1&query=Pilates+Hunter","_blank","noopener,noreferrer")};
-    const r=links[k];if(r&&routes.includes(r))return {run:()=>{},href:url(r)};
+    const r=links[k];if(r&&routes.includes(r))return {run:()=>{},href:url(r)+(isSchedule&&["day","week","month","list"].includes(k)?"?day="+day:"")};
     return null;
   }
   function runSearch(){
@@ -203,8 +220,9 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
     }
     if(f&&(registration||isContact)){
       const required=f==="email"||(registration&&f==="tel")||/nadia|wijaya|first name|last name|full name/i.test(t)||f==="textarea";
+      const isName=registration&&k==="e.g. nadia putri";
       if(f==="textarea")return <textarea key={id} className="design-element design-input" style={{...inputStyle,paddingBlock:12,resize:"none"}} aria-label="Message" placeholder={t} required value={fieldValues[id]||""} onChange={e=>setFieldValues(v=>({...v,[id]:e.target.value}))}/>;
-      return <input key={id} type={f} className="design-element design-input" style={{...inputStyle,color:"#201C1D"}} placeholder={t} aria-label={t} required={required} value={fieldValues[id]||""} onChange={e=>setFieldValues(v=>({...v,[id]:e.target.value}))}/>;
+      return <input key={id} type={f} className="design-element design-input" style={{...inputStyle,color:"#201C1D"}} placeholder={t} aria-label={t} required={required} value={isName?bookingName:fieldValues[id]||""} onChange={e=>{if(isName)setBookingName(e.target.value);else setFieldValues(v=>({...v,[id]:e.target.value}));}}/>;
     }
     if((registration||isContact)&&k.startsWith("i agree to")||registration&&k==="i am the participant"){
       const isParticipant=k==="i am the participant";
@@ -217,10 +235,15 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
     }
     const a=action(t,n);
     let display=t;
-    if(registration&&/^registration fee × \d$/.test(k))display="Registration fee × "+qty;
-    if(registration&&/^for \d participant/.test(k))display="For "+qty+" participant"+(qty===1?"":"s");
-    if(registration&&k==="idr 1,850,000")display="IDR "+(1850000*qty).toLocaleString("en-US");
-    const active=registration&&k===payment||isSchedule&&/^\d+$/.test(k)&&Number(k)===day;
+    if(orderSummary&&/^registration fee × \d$/.test(k))display="Registration fee × "+qty;
+    if(orderSummary&&/^for \d participant/.test(k))display="For "+qty+" participant"+(qty===1?"":"s");
+    if(orderSummary&&/^idr (1,850,000|3,700,000)$/.test(k))display="IDR "+(1850000*qty).toLocaleString("en-US");
+    if(orderSummary&&!registration&&k==="nadia putri"&&bookingName)display=bookingName;
+    if(orderSummary&&/^\d participant · paid in full$/.test(k))display=qty+" participant"+(qty===1?"":"s")+" · Paid in full";
+    if(registration&&/^\d$/.test(k)&&Number(s.fontSize)>=15&&((canvas.width>700&&Math.abs((n.y??0)-914)<3)||(canvas.width<700&&Math.abs((n.y??0)-852)<3)))display=String(qty);
+    if(isSchedule&&k==="saturday, 23 january 2027")display=new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(2027,0,day)));
+    if(isSchedule&&k==="3 activities · all times in wib"&&day!==23)display="Sample activities · All times in WIB";
+    const active=(registration||route==="payment-change-method")&&k===payment||isSchedule&&/^\d+$/.test(k)&&Number(k)===day;
     if(a){
       const style:CSSProperties=box?{left:box.left,top:box.top,width:box.width,height:box.height,borderRadius:box.borderRadius}:s;
       const content=box?<span className="target-label" style={{...s,left:Number(s.left)-Number(box.left),top:Number(s.top)-Number(box.top)}}>{display}</span>:display;

@@ -47,5 +47,36 @@ await check("mobile drawer close",async()=>{
  await mobile.getByRole("button",{name:"Close navigation"}).click({timeout:5000});
  await mobile.locator(".approved-drawer").waitFor({state:"detached",timeout:5000});
 });
+await check("workshop quantity and booking total survive payment navigation",async()=>{
+ await nav(desktop,"/workshop-registration/");
+ await desktop.evaluate(()=>sessionStorage.removeItem("ph-demo-booking"));
+ await nav(desktop,"/workshop-registration/");
+ await desktop.getByRole("textbox",{name:"e.g. Nadia Putri",exact:true}).fill("Demo Participant");
+ await desktop.getByRole("textbox",{name:"e.g. nadia@example.com",exact:true}).fill("demo@example.com");
+ await desktop.getByRole("textbox",{name:"+62 812 3456 7890",exact:true}).fill("+6281234567890");
+ await desktop.getByRole("button",{name:"+",exact:true}).first().click({timeout:5000});
+ await desktop.getByRole("checkbox",{name:/I agree to the Terms/}).check({timeout:5000});
+ await desktop.getByRole("button",{name:"Continue to Payment",exact:true}).click({timeout:5000});
+ await desktop.waitForURL("**/workshop-payment-qris/",{timeout:5000});
+ await desktop.getByText("IDR 3,700,000",{exact:true}).first().waitFor({timeout:5000});
+ await desktop.getByText("Demo Participant",{exact:true}).first().waitFor({timeout:5000});
+ await desktop.getByRole("button",{name:"Check payment status",exact:true}).click({timeout:5000});
+ await desktop.getByRole("button",{name:"Simulate success",exact:true}).click({timeout:5000});
+ await desktop.waitForURL("**/registration-confirmation/",{timeout:5000});
+ await desktop.getByText("Demo Participant",{exact:true}).first().waitFor({timeout:5000});
+ await desktop.evaluate(()=>sessionStorage.removeItem("ph-demo-booking"));
+});
+await check("contact enquiry required fields and confirmation",async()=>{
+ await nav(desktop,"/contact-us/");
+ await desktop.getByRole("textbox",{name:"e.g. Nadia",exact:true}).fill("Demo");
+ await desktop.getByRole("textbox",{name:"e.g. Wijaya",exact:true}).fill("Visitor");
+ await desktop.getByRole("textbox",{name:"you@example.com",exact:true}).fill("demo@example.com");
+ await desktop.getByRole("combobox",{name:"Select an enquiry type",exact:true}).selectOption("Studio enquiries");
+ await desktop.getByRole("textbox",{name:"Message",exact:true}).fill("I would like to learn about a trial class.");
+ await desktop.getByRole("checkbox",{name:/I agree to the Privacy Policy/}).check({timeout:5000});
+ await desktop.getByRole("button",{name:"Send Message",exact:true}).click({timeout:5000});
+ await desktop.waitForURL("**/contact-success/",{timeout:5000});
+});
+
 await browser.close();
 if(failures.length){console.error(failures.join("\n"));process.exitCode=1;}

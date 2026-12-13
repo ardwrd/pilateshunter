@@ -143,3 +143,7 @@ button{cursor:pointer}
 .design-stage .design-target{margin:0;padding:0}
 .design-stage .design-link:not(.design-target){max-width:none}
 .design-stage .design-link:focus-visible{outline:2px solid #8d1825;outline-offset:3px}
+
+/* Selection feedback stays on the selected control, without changing layout. */
+.design-link.active-control{outline:1px solid #8d1825;outline-offset:3px;border-radius:5px;transition:outline-color 180ms ease,background-color 180ms ease}
+.design-input:focus-visible{caret-color:#8d1825}
