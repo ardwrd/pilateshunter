@@ -145,5 +145,12 @@ await check("desktop dropdown supports hover, chevron and pointer travel",async(
  await panel.getByRole("link",{name:"All Classes",exact:true}).click();
  await desktop.waitForURL(u=>u.pathname==="/class-list/");
 });
+await check("FAQ answer link is clickable after expansion",async()=>{
+ await nav(desktop,"/faq/");
+ await desktop.getByRole("button",{name:"What should I bring to a class?",exact:true}).click();
+ const link=desktop.locator("#faq-answer-1").getByRole("link",{name:"Studio Policy →",exact:true});
+ await link.click({timeout:5000});
+ await desktop.waitForURL(u=>u.pathname==="/studio-policy/");
+});
 await browser.close();
 if(failures.length){console.error(failures.join("\n"));process.exitCode=1;}

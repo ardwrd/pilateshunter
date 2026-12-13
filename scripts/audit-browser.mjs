@@ -24,7 +24,8 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
         const links=controls.filter(e=>e.tagName==="A").map(e=>e.getAttribute("href"));
         const hitFailures=[];
         for(const e of controls){
-          if(e.disabled)continue;
+          // Inactive accordion answers, offscreen slides and modal background are intentionally inert.
+          if(e.disabled||e.closest('[inert]'))continue;
           const r=e.getBoundingClientRect();
           if(!r.width||!r.height)continue;
           e.scrollIntoView({block:"center",inline:"nearest"});
