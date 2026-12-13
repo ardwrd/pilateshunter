@@ -41,11 +41,7 @@ h2{font-size:36px;line-height:1.28;font-weight:700}h3{font-weight:700}p{line-hei
 .class-card .see-more{margin-top:23px}
 .photo-tags{flex-wrap:nowrap;gap:12px}
 .photo-tags>span{flex:none;white-space:nowrap;justify-content:center;padding:0 8px}
-.photo-tags>span:first-child{width:61px}
-.photo-tags>span:nth-child(2){width:79px}
-.photo-tags>span:nth-child(3){width:93px}
-.class-card:nth-child(2) .photo-tags>span:nth-child(3){width:116px}
-.class-card:nth-child(3) .photo-tags>span:nth-child(3){width:98px}
+
 .section-heading>div:first-child{min-width:0}
 .section-heading .actions{flex:none}
 .classes .section-heading .action.primary{width:159px}
@@ -103,3 +99,10 @@ h2{font-size:36px;line-height:1.28;font-weight:700}h3{font-weight:700}p{line-hei
 }
 @media(max-width:960px){.hero-copy{padding-top:76px}.photo-tags>span:nth-child(n){font-size:12px;padding-inline:10px}.desktop-line{display:none}.main-nav.expanded{gap:6px}.nav-link span:after{bottom:-6px}.footer-grid{min-height:0}}
 @media(hover:none){.nav-link:not(.current):not(.active):hover span:after,.title-link:hover:after,.text-link:hover span:after,.footer-grid a:hover span:after{transform:scaleX(0)}}
+
+/* Intrinsic badges: never squeeze glyphs into a hard-coded width. */
+.photo-tags{display:flex;align-items:center;flex-wrap:wrap;gap:10px;left:16px;right:16px;bottom:16px}
+.photo-tags>span:nth-child(n){display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:0;width:max-content;height:30px;padding:0 10px;gap:6px;font-size:12px;line-height:16px;white-space:nowrap}
+.photo-tags>span>svg{display:block;flex:0 0 12px;width:12px;height:12px;margin:0}
+.photo-tag-label{display:block;flex:none;white-space:nowrap;line-height:16px}
+@media(min-width:961px) and (max-width:1200px){.photo-tags{left:12px;right:12px;gap:6px}.photo-tags>span:nth-child(n){padding-inline:8px;font-size:11px;gap:5px}}

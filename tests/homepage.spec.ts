@@ -30,3 +30,5 @@ for(const width of [1440,1366,1280,1024])test("no layout collisions at "+width+"
  expect(problems).toEqual([]);
  await page.screenshot({path:"test-results/homepage-"+width+"-audit.png",fullPage:true});
 });
+
+for(const width of [1440,1366,1280,1024])test("class badge content has safe interior spacing at "+width+"px",async({page})=>{await page.setViewportSize({width,height:900});await page.goto("/");await page.evaluate(()=>document.fonts.ready);const failures=await page.locator(".photo-tags>span").evaluateAll(badges=>badges.flatMap(b=>{const r=b.getBoundingClientRect(),i=b.querySelector("svg")!.getBoundingClientRect(),t=b.querySelector(".photo-tag-label")!.getBoundingClientRect(),p=b.closest(".class-photo")!.getBoundingClientRect();return i.left-r.left<7.5||r.right-t.right<7.5||t.left-i.right<4.5||Math.abs((i.top+i.bottom-t.top-t.bottom)/2)>1.5||r.right>p.right||r.left<p.left?[b.textContent]:[]}));expect(failures).toEqual([])});
