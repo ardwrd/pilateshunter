@@ -11,37 +11,37 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    outputs:
-      ready: ${{ steps.import.outputs.ready }}
-    env:
-      NEXT_PUBLIC_BASE_PATH: /pilateshunter
     steps:
       - uses: actions/checkout@v4
-      - name: Import approved design payload
-        id: import
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Configure deployment base path
+        run: |
+          if test -s CNAME; then
+            echo 'NEXT_PUBLIC_BASE_PATH=' >> "$GITHUB_ENV"
+          else
+            echo "NEXT_PUBLIC_BASE_PATH=/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
+          fi
+      - name: Import approved frontend assets
         run: |
           if test -f frontend-data.zip; then
             unzip -o frontend-data.zip -d .
           fi
-          if test -f public/design-data/manifest.json; then
-            echo 'ready=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'ready=false' >> "$GITHUB_OUTPUT"
-            echo 'Approved design payload missing; deployment will be skipped.'
-          fi
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
+          node scripts/validate-design.mjs
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: npm run typecheck
-      - name: Upload static export
-        if: steps.import.outputs.ready == 'true'
-        uses: actions/upload-pages-artifact@v3
+      - name: Verify exported routes
+        run: node scripts/validate-design.mjs --export
+      - name: Preserve custom domain
+        run: |
+          touch out/.nojekyll
+          if test -s CNAME; then cp CNAME out/CNAME; fi
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: out
   deploy:
-    if: needs.build.outputs.ready == 'true'
     needs: build
     runs-on: ubuntu-latest
     permissions:
