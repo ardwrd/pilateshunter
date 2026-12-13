@@ -23,7 +23,7 @@ await check("desktop schedule menu reaches calendar",async()=>{
  await desktop.locator(".approved-dropdown").getByRole("link",{name:"All Activities",exact:true}).click({timeout:5000});
  await desktop.waitForURL("**/unified-schedule-day-view/");
  await desktop.getByRole("link",{name:"Month",exact:true}).first().click({timeout:5000});
- await desktop.waitForURL("**/unified-schedule-month-view/");
+ await desktop.waitForURL(u=>u.pathname==="/unified-schedule-month-view/");
 });
 await check("desktop hero next and previous",async()=>{
  await nav(desktop);
