@@ -30,8 +30,9 @@ const menus:Record<string,[string,string][]>={
  "classes":[["All Classes","class-list"],["Private Class","class-details"],["Semi Private Class","class-details?type=semi-private"],["Group Class","class-details?type=group"],["Class Schedule","unified-schedule-day-view?category=classes"],["Studio Policy","studio-policy"]],
  "academy":[["About Academy","academy-landing-page"],["Instructor Training","instructor-training-list"],["Certification Programs","certification-programs"],["Workshops & Events","workshop-event-landing-page"],["Training Schedule","unified-schedule-day-view?category=academy"],["Student Activities","student-activities"],["Student Directory","student-directory"]],
 };
-const menuTitles:Record<string,string>={"about us":"EXPLORE ABOUT US","classes":"EXPLORE CLASSES","academy":"EXPLORE ACADEMY","schedule":"VIEW SCHEDULE"};
-const menuLeft:Record<string,number>={"about us":372,"classes":486,"academy":586,"schedule":700};
+const menuTitles:Record<string,string>={"about us":"EXPLORE ABOUT US","classes":"EXPLORE CLASSES","academy":"EXPLORE ACADEMY"};
+const menuHeight:Record<string,number>={"about us":196,"classes":268,"academy":304};
+const menuLeft:Record<string,number>={"about us":372,"classes":486,"academy":586};
 Object.assign(links,{"about academy":"academy-landing-page","all activities":"unified-schedule-day-view","studio classes":"unified-schedule-day-view","academy & certification":"unified-schedule-day-view","special events":"unified-schedule-day-view","private class":"class-details","semi private class":"class-details","group class":"class-details","meet more instructors":"instructors-page-01","meet your instructors":"instructors-page-01","view student directory":"student-directory","back to contact":"contact-us","back to payment":"workshop-payment-qris","register again":"workshop-registration","retry payment":"workshop-payment-qris","find us":"studio-location-details","check what to prepare":"studio-policy","check what to prepare.":"studio-policy"});
 function localPath(route:string){const [p,q]=route.split("?");return (p==="homepage"?"/":"/"+p+"/")+(q?"?"+q:"");}
 function url(route:string){return assetPath(route==="homepage"?"":route+"/");}
@@ -268,7 +269,8 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
     if(a){
       const style:CSSProperties=box?{left:box.left,top:box.top,width:box.width,height:box.height,borderRadius:box.borderRadius}:s;
       const content=box?<span className="target-label" style={{...s,left:Number(s.left)-Number(box.left),top:Number(s.top)-Number(box.top)}}>{display}</span>:display;
-      const cls="design-element design-link "+(box?"design-target ":"")+(active?"active-control":"");
+      const headerNav=canvas.width>700&&(n.y??100)<90&&!!menus[k];
+      const cls="design-element design-link "+(box?"design-target ":"")+(active?"active-control ":"")+(headerNav?"header-menu-trigger ":"")+(headerNav&&menu===k?"menu-open":"");
       if(a.href)return <Link key={id} className={cls} style={style} href={a.href.slice((process.env.NEXT_PUBLIC_BASE_PATH??"").length)||"/"} prefetch={false}>{content}</Link>;
       return <button key={id} type={a.submit?"submit":"button"} className={cls} style={style} aria-expanded={menus[k]&&(n.y??100)<90?menu===k:undefined} aria-haspopup={menus[k]&&(n.y??100)<90?"menu":undefined} onClick={a.run}>{content}</button>;
     }
@@ -292,20 +294,21 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
       </form>
     </div>
     {menu&&menu!=="mobile"&&<div className={"nav-popover-layer"+(menuExit?" closing":"")} onClick={()=>closeMenu()}>
-      <nav className={"approved-dropdown"+(menu==="schedule"?" schedule-menu":"")} aria-label={menuTitles[menu]} style={{left:"calc(50% - "+(720*scale)+"px + "+((menuLeft[menu]||372)*scale)+"px)",top:(menu==="schedule"?85:72)*scale,width:(menu==="schedule"?294:290)*scale,padding:8*scale,fontSize:15*scale}} onClick={e=>e.stopPropagation()}>
+      <nav className="approved-dropdown" aria-label={menuTitles[menu]} style={{left:"calc(50% - "+(720*scale)+"px + "+((menuLeft[menu]||372)*scale)+"px)",top:72*scale,width:290,height:menuHeight[menu]||196,transform:`scale(${scale})`,transformOrigin:"top left"}} onClick={e=>e.stopPropagation()}>
         <div className="dropdown-heading">{menuTitles[menu]}</div>
-        {menus[menu]?.map(([label,r],i)=><Link key={label} className={i===0?"selected":""} style={{minHeight:(menu==="schedule"?43:36)*scale}} href={localPath(r)} onClick={()=>closeMenu(false)}>{menu==="schedule"&&<span className="schedule-dot" style={{background:["transparent","#2563EB","#8D1825","#7C3AED","#B45309"][i]}}/>}{label}</Link>)}
+        {menus[menu]?.map(([label,r],i)=><Link key={label} className={i===0?"selected":""} href={localPath(r)} onClick={()=>closeMenu(false)}>{label}</Link>)}
       </nav>
     </div>}
     {menu==="mobile"&&<div className={"approved-drawer-layer"+(menuExit?" closing":"")} onClick={()=>closeMenu()}>
       <nav className="approved-drawer" aria-label="Main navigation" onClick={e=>e.stopPropagation()}>
         <header className="drawer-header"><Link href="/" onClick={()=>closeMenu(false)}><img src={assetPath("images/e5b9a573aa4313dd838d.webp")} alt="Pilates Hunter"/></Link><Link className="drawer-book" href={localPath("unified-schedule-day-view")} onClick={()=>closeMenu(false)}>Book a Class</Link><button className="drawer-close" type="button" aria-label="Close navigation" onClick={()=>closeMenu()}>×</button></header>
-        <div className="drawer-body">
+        <div className={"drawer-body"+(drawerSection?" section-open":"")}>
           {[["Home","homepage"],["About Us","our-background"],["Classes","class-list"],["Academy","academy-landing-page"],["Schedule","unified-schedule-day-view"],["Instructors","instructors-page-01"],["Locations","studio-locations"],["Contact","contact-us"]].map(([label,r])=>{
-            const k=key(label),sub=menus[k],isOpen=drawerSection===k;
+            const k=key(label),items=menus[k],sub=k==="academy"&&items?[...items.slice(0,5),items[6],items[5]]:items,isOpen=drawerSection===k;
             return <div key={label} className="drawer-section">{sub?<><button type="button" className={"drawer-row"+(isOpen?" selected":"")} aria-expanded={isOpen} onClick={()=>setDrawerSection(isOpen?null:k)}>{label}<span className={"nav-chevron"+(isOpen?" open":"")}/></button><div className={"drawer-subgrid"+(isOpen?" open":"")} inert={!isOpen}><div>{sub.map(([l,x])=><Link key={l} href={localPath(x)} onClick={()=>closeMenu(false)}>{l}</Link>)}</div></div></>:<Link className="drawer-row" href={localPath(r)} onClick={()=>closeMenu(false)}>{label}</Link>}</div>;
           })}
           <Link className="drawer-bottom-cta" href={localPath("unified-schedule-day-view")} onClick={()=>closeMenu(false)}>Book a Class</Link>
+          <div className="drawer-app-caption">Download Our App</div>
         </div>
       </nav>
     </div>}
