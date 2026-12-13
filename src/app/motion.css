@@ -57,3 +57,32 @@
 @keyframes ph-panel-in{from{opacity:0;translate:0 6px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
 @keyframes ph-toast-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){.design-host,.design-host *, .design-host *::before,.design-host *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Native FAQ. Default row geometry is taken from R02; the remainder of the
+   document tracks the actual accordion height throughout the animation. */
+.ph-faq-list{position:absolute;display:grid;gap:12px;z-index:2;pointer-events:auto}
+.ph-faq-list.mobile{gap:18px}
+.ph-faq-item{border:1px solid #e6e0e0;border-radius:12px;background:white;overflow:hidden;transition:border-color var(--ph-hover) var(--ph-ease-ui)}
+.ph-faq-trigger{width:100%;height:calc(var(--row-height) - 2px);display:flex;align-items:center;justify-content:space-between;text-align:left;padding:0 23px;background:none;border:0;color:#201c1d;font-size:19px;font-weight:600;line-height:24px;cursor:pointer;transition:color var(--ph-hover) var(--ph-ease-ui),background-color var(--ph-hover) var(--ph-ease-ui)}
+.ph-faq-list.mobile .ph-faq-trigger{padding:0 15px;font-size:16px;font-weight:700;align-items:center}
+.ph-faq-item:hover{border-color:#d8c6c9}
+.ph-faq-trigger:hover{color:var(--ph-accent)}
+.ph-faq-trigger:active{background:#faf5f5}
+.ph-faq-trigger:focus-visible{outline:2px solid var(--ph-accent);outline-offset:-3px}
+.ph-faq-chevron{width:10px;height:10px;flex:none;margin:0 4px 4px 16px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform var(--ph-icon) var(--ph-ease-ui)}
+.ph-faq-item.is-open .ph-faq-chevron{transform:rotate(225deg);color:var(--ph-accent)}
+.ph-faq-answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--ph-panel) var(--ph-ease-panel),opacity var(--ph-hover) var(--ph-ease-ui)}
+.ph-faq-answer.open{grid-template-rows:1fr;opacity:1}
+.ph-faq-answer-inner{overflow:hidden;min-height:0}
+.ph-faq-answer-copy{padding:0 23px 24px;color:#716a6b;font-size:16px;line-height:27px}
+.ph-faq-answer-copy.approved{height:82px;padding-top:0}
+.ph-faq-list.mobile .ph-faq-answer-copy{padding:0 15px 16px;font-size:14px;line-height:21px}
+.ph-faq-list.mobile .ph-faq-answer-copy.approved{height:92px}
+.ph-faq-line{display:block}
+.ph-faq-link{display:block;margin-top:8px;color:var(--ph-accent);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.ph-faq-categories{position:absolute;left:80px;top:558px;width:300px;display:grid;gap:10px;z-index:2}
+.ph-faq-categories button{height:48px;border:0;border-radius:9px;padding:0 16px;text-align:left;color:#201c1d;background:white;font-size:16px;font-weight:500;transition:background-color var(--ph-hover) var(--ph-ease-ui),color var(--ph-hover) var(--ph-ease-ui)}
+.ph-faq-categories button.selected{background:#f8ecee;color:var(--ph-accent);font-weight:700}
+.ph-faq-categories button:hover{background:#f8ecee}
+.ph-faq-category-select{position:absolute;left:20px;top:334px;width:350px;height:48px;border:1px solid #e6e0e0;border-radius:10px;background:white;padding:0 14px;font-size:13px;color:#201c1d;z-index:2}
+.ph-faq-empty{border:1px solid #e6e0e0;border-radius:12px;padding:24px;color:#716a6b;font-size:14px;line-height:1.6}

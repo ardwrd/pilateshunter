@@ -6,6 +6,7 @@ import {assetPath} from "@/lib/asset-path";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {motionKind, motionTokens, Presence, useTransientFeedback} from "@/components/motion-system";
+import {FaqAccordion,FaqCategories} from "@/components/faq-accordion";
 const links:Record<string,string>={
   "home":"homepage","about us":"our-background","our background":"our-background","our approach":"our-approach",
   "classes":"class-list","our classes":"class-list","all classes":"class-list","explore classes":"class-list","see all classes":"class-list","view all classes":"class-list",
@@ -120,6 +121,8 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   useEffect(()=>{if(route.includes("schedule")){const n=Number(new URLSearchParams(location.search).get("day"));if(n>=1&&n<=31)setDay(n);}},[route]);
   const [hero,setHero]=useState(0);
   const [faqOpen,setFaqOpen]=useState<string|null>(null);
+  const [faqCategory,setFaqCategory]=useState(0);
+  const [faqDelta,setFaqDelta]=useState(0);
   const [expanded,setExpanded]=useState<string|null>(null);
   const [heroSlides,setHeroSlides]=useState<Screen[]>([]);
   const [heroPaused,setHeroPaused]=useState(false);
@@ -245,6 +248,7 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   function render(n:DesignNode,i:number,prefix:string,siblings:DesignNode[]=design.nodes,canvas:Screen=design,passive=false):ReactNode{
     const id=prefix+"-"+i, s=n.s||{};
     if(n.t==="group"&&route==="homepage"&&prefix.startsWith("main")&&n.id==="hero-slide-1")return null;
+    if(n.t==="group"&&route==="faq"&&n.id==="frequently-asked-questions")return <div key={id} className="design-group" style={s}>{n.c?.map((x,j)=>j>=13&&j<=22||j>=24&&j<=49?null:j===2||j>=50?<div key={j} className="design-group" style={{transform:`translateY(${faqDelta}px)`}}>{render(x,j,id,n.c||[],canvas,passive)}</div>:render(x,j,id,n.c||[],canvas,passive))}</div>;
     if(n.t==="group")return <div key={id} className="design-group" style={s}>{n.c?.map((x,j)=>render(x,j,id,n.c||[],canvas,passive))}</div>;
     if(n.t==="vector"&&n.v){
       // Header Schedule is a direct link; remove its original adjacent chevron only.
@@ -313,10 +317,12 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   const filterIndex=design.nodes.findIndex(n=>n.t==="group"&&n.id==="activity-filter-open");
   const modalIndex=overlayIndex>=0?overlayIndex:interactionIndex>=0?interactionIndex:filterIndex;
   const modalPreview=modalIndex>=0;
+  const pageHeight=design.height+(route==="faq"?faqDelta:0);
   return <main ref={host} className="design-host" data-layout-ready={width>0?"true":"false"}>
-    <div className="design-frame" style={{width:stageWidth,height:design.height*scale,visibility:width>0?"visible":"hidden"}}>
-      <form onSubmit={submit} className="design-stage" style={{width:design.width,height:design.height,transform:`scale(${scale})`}}>
-        {design.nodes.map((n,i)=>route==="homepage"&&isMobile&&i>=8&&i<28?null:render(n,i,"main",design.nodes,design,modalPreview&&i<modalIndex))}
+    <div className="design-frame" style={{width:stageWidth,height:pageHeight*scale,visibility:width>0?"visible":"hidden"}}>
+      <form onSubmit={submit} className="design-stage" style={{width:design.width,height:pageHeight,transform:`scale(${scale})`}}>
+        {design.nodes.map((n,i)=>route==="homepage"&&isMobile&&i>=8&&i<28?null:route==="faq"&&isMobile&&(i>=16&&i<=18||i>=20&&i<=52)?null:route==="faq"&&isMobile&&i>=53?<div key={i} className="design-group" style={{transform:`translateY(${faqDelta}px)`}}>{render(n,i,"main",design.nodes,design)}</div>:render(n,i,"main",design.nodes,design,modalPreview&&i<modalIndex))}
+        {route==="faq"&&<><FaqCategories mobile={isMobile} value={faqCategory} onChange={setFaqCategory}/><FaqAccordion mobile={isMobile} query={query} category={faqCategory} onDelta={setFaqDelta}/></>}
         {route==="homepage"&&<div className="ph-hero-region" ref={heroRegion} role="region" aria-roledescription="carousel" aria-label="Explore Pilates Hunter" style={{height:isMobile?682:720,clipPath:`inset(${isMobile?72:88}px 0 0 0)`}} onMouseEnter={()=>setHeroPaused(true)} onMouseLeave={()=>setHeroPaused(false)} onFocusCapture={()=>setHeroPaused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setHeroPaused(false);}}>
           {(heroSlides.length===3?heroSlides:[{...design,nodes:heroBase}]).map((slide,index)=><div key={index} className={"ph-hero-slide"+(index===hero?" is-active":"")+(index===hero&&index>0?" hero-replacement":"")} aria-hidden={index!==hero} inert={index!==hero} style={{width:slide.width,height:isMobile?682:720}}>
             {slide.nodes.map((n,i)=>render(n,i,"slide-"+index,slide.nodes,{...slide,height:isMobile?682:720},index!==hero))}

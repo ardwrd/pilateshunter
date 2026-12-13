@@ -117,5 +117,17 @@ await check("hero crossfade keeps header and document geometry stable",async()=>
  await desktop.waitForURL(u=>u.pathname==="/academy-landing-page/");
 });
 
+await check("FAQ accordion expands in place and category filters work",async()=>{
+ await nav(desktop,"/faq/");
+ const question=desktop.getByRole("button",{name:"How do I book a Pilates class?",exact:true});
+ await question.click();
+ if(await question.getAttribute("aria-expanded")!=="true")throw Error("FAQ did not expand");
+ await desktop.locator("#faq-answer-2").getByText(/Explore the available classes/).waitFor();
+ if(new URL(desktop.url()).pathname!=="/faq/")throw Error("FAQ unexpectedly navigated");
+ await desktop.getByRole("button",{name:"Booking & payments",exact:true}).click();
+ if(await desktop.locator(".ph-faq-item").count()!==3)throw Error("FAQ category did not filter");
+ await question.click();
+ if(await question.getAttribute("aria-expanded")!=="false")throw Error("FAQ did not collapse");
+});
 await browser.close();
 if(failures.length){console.error(failures.join("\n"));process.exitCode=1;}
