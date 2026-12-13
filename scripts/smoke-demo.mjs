@@ -129,5 +129,21 @@ await check("FAQ accordion expands in place and category filters work",async()=>
  await question.click();
  if(await question.getAttribute("aria-expanded")!=="false")throw Error("FAQ did not collapse");
 });
+await check("desktop dropdown supports hover, chevron and pointer travel",async()=>{
+ await nav(desktop);
+ const trigger=desktop.getByRole("button",{name:"Classes",exact:true}).first();
+ await trigger.hover();
+ const panel=desktop.locator(".approved-dropdown");
+ await panel.waitFor({timeout:5000});
+ await panel.getByRole("link",{name:"All Classes",exact:true}).hover();
+ await desktop.waitForTimeout(250);
+ if(!await panel.isVisible())throw Error("Dropdown closed during pointer travel");
+ await desktop.mouse.move(10,400);
+ await panel.waitFor({state:"detached",timeout:5000});
+ await trigger.locator(".ph-header-arrow-target").click({timeout:5000});
+ await panel.waitFor({timeout:5000});
+ await panel.getByRole("link",{name:"All Classes",exact:true}).click();
+ await desktop.waitForURL(u=>u.pathname==="/class-list/");
+});
 await browser.close();
 if(failures.length){console.error(failures.join("\n"));process.exitCode=1;}

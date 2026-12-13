@@ -86,3 +86,10 @@
 .ph-faq-categories button:hover{background:#f8ecee}
 .ph-faq-category-select{position:absolute;left:20px;top:334px;width:350px;height:48px;border:1px solid #e6e0e0;border-radius:10px;background:white;padding:0 14px;font-size:13px;color:#201c1d;z-index:2}
 .ph-faq-empty{border:1px solid #e6e0e0;border-radius:12px;padding:24px;color:#716a6b;font-size:14px;line-height:1.6}
+
+/* One semantic trigger owns the label, SVG chevron and the gap to the menu. */
+.design-stage .header-menu-trigger{overflow:visible;z-index:2}
+.design-stage .header-menu-trigger .ph-header-arrow-target{position:absolute;left:100%;top:-12px;width:25px;height:calc(100% + 24px);pointer-events:auto;background:transparent}
+.design-stage .header-menu-trigger::before{content:"";position:absolute;inset:-12px -25px -12px -4px;pointer-events:auto}
+.design-stage .header-menu-trigger::after{right:0;bottom:-3px;pointer-events:none}
+.approved-dropdown::before{content:"";position:absolute;left:0;right:0;top:-20px;height:20px;background:transparent}

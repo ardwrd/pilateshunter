@@ -71,23 +71,30 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   const [menuExit,setMenuExit]=useState(false);
   const opener=useRef<HTMLElement|null>(null);
   const closeTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const hoverTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const hoverMode=useRef(false);
+  function cancelHover(){if(hoverTimer.current)clearTimeout(hoverTimer.current);hoverTimer.current=null;}
+  function hoverMenu(name:string){cancelHover();if(closeTimer.current)clearTimeout(closeTimer.current);hoverMode.current=true;setMenuExit(false);setMenu(name);}
+  function leaveMenu(){cancelHover();if(hoverMode.current)hoverTimer.current=setTimeout(()=>closeMenu(false),180);}
   function openMenu(name:string){
-    if(closeTimer.current)clearTimeout(closeTimer.current);
-    if(menu===name&&!menuExit){closeMenu();return;}
+    cancelHover();if(closeTimer.current)clearTimeout(closeTimer.current);
+    if(menu===name&&!menuExit&&!hoverMode.current){closeMenu();return;}
+    hoverMode.current=false;
     opener.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
     setMenuExit(false);setDrawerSection(null);setMenu(name);
   }
   function closeMenu(restore=true){
+    cancelHover();hoverMode.current=false;
     if(closeTimer.current)clearTimeout(closeTimer.current);
     setMenuExit(true);
     closeTimer.current=setTimeout(()=>{setMenu(null);setMenuExit(false);setDrawerSection(null);if(restore)opener.current?.focus({preventScroll:true});},window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:motionTokens.exit);
   }
-  useEffect(()=>()=>{if(closeTimer.current)clearTimeout(closeTimer.current);},[]);
+  useEffect(()=>()=>{if(closeTimer.current)clearTimeout(closeTimer.current);if(hoverTimer.current)clearTimeout(hoverTimer.current);},[]);
   useEffect(()=>{if(menu!=="mobile")return;const saved=document.body.style.overflow;document.body.style.overflow="hidden";return()=>{document.body.style.overflow=saved;};},[menu]);
   useEffect(()=>{if(!menu)return;const handler=(e:KeyboardEvent)=>{if(e.key==="Escape"){e.preventDefault();closeMenu();}};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler);},[menu]);
   useEffect(()=>{
     if(!menu||menu==="mobile")return;
-    const dismiss=()=>{if(closeTimer.current)clearTimeout(closeTimer.current);setMenu(null);setMenuExit(false);setDrawerSection(null);};
+    const dismiss=()=>{cancelHover();hoverMode.current=false;if(closeTimer.current)clearTimeout(closeTimer.current);setMenu(null);setMenuExit(false);setDrawerSection(null);};
     const outside=(e:PointerEvent)=>{const target=e.target;if(target instanceof Element&&!target.closest(".approved-dropdown")&&!target.closest("[aria-haspopup=menu]"))dismiss();};
     window.addEventListener("scroll",dismiss,{passive:true});
     window.addEventListener("wheel",dismiss,{passive:true});
@@ -306,7 +313,7 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
       const cls="design-element design-link "+(box?"design-target ":"")+(active?"active-control ":"")+(headerNav?"header-menu-trigger ":"")+(headerNav&&menu===k?"menu-open":"");
       const kind=motionKind(t,canvas.width>700&&(n.y??100)<90,box);
       if(a.href)return <Link key={id} className={cls} data-motion={kind} style={style} href={a.href.slice((process.env.NEXT_PUBLIC_BASE_PATH??"").length)||"/"} prefetch={false}>{content}</Link>;
-      return <button key={id} type={a.submit?"submit":"button"} className={cls} data-motion={kind} data-ack={feedback.active===id?"true":undefined} style={style} aria-expanded={menus[k]&&(n.y??100)<90?menu===k:undefined} aria-haspopup={menus[k]&&(n.y??100)<90?"menu":undefined} onClick={()=>{feedback.acknowledge(id);a.run();}}>{content}</button>;
+      return <button key={id} type={a.submit?"submit":"button"} className={cls} data-motion={kind} data-ack={feedback.active===id?"true":undefined} style={style} aria-expanded={headerNav?menu===k&&!menuExit:undefined} aria-haspopup={headerNav?"menu":undefined} onPointerEnter={headerNav?e=>{if(e.pointerType==="mouse"&&window.matchMedia("(hover:hover) and (pointer:fine)").matches)hoverMenu(k);}:undefined} onPointerLeave={headerNav?e=>{if(e.pointerType==="mouse")leaveMenu();}:undefined} onKeyDown={headerNav?e=>{if(e.key==="ArrowDown"){e.preventDefault();openMenu(k);requestAnimationFrame(()=>document.querySelector<HTMLElement>(".approved-dropdown a")?.focus());}}:undefined} onClick={()=>{feedback.acknowledge(id);a.run();}}>{content}{headerNav&&<span className="ph-header-arrow-target" aria-hidden="true"/>}</button>;
     }
     return <span key={id} className="design-element design-text" style={s}>{display}</span>;
   }
@@ -338,7 +345,7 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
       </form>
     </div>
     {menu&&menu!=="mobile"&&<div className={"nav-popover-layer"+(menuExit?" closing":"")} onClick={()=>closeMenu()}>
-      <nav className="approved-dropdown" aria-label={menuTitles[menu]} style={{left:"calc(50% - "+(720*scale)+"px + "+((menuLeft[menu]||372)*scale)+"px)",top:72*scale,width:290,height:menuHeight[menu]||196,transform:`scale(${scale})`,transformOrigin:"top left"}} onClick={e=>e.stopPropagation()}>
+      <nav className="approved-dropdown" aria-label={menuTitles[menu]} style={{left:"calc(50% - "+(720*scale)+"px + "+((menuLeft[menu]||372)*scale)+"px)",top:72*scale,width:290,height:menuHeight[menu]||196,transform:`scale(${scale})`,transformOrigin:"top left"}} onPointerEnter={cancelHover} onPointerLeave={leaveMenu} onClick={e=>e.stopPropagation()}>
         <div className="dropdown-heading">{menuTitles[menu]}</div>
         {menus[menu]?.map(([label,r],i)=><Link key={label} className={i===0?"selected":""} href={localPath(r)} onClick={()=>closeMenu(false)}>{label}</Link>)}
       </nav>
