@@ -5,6 +5,7 @@ import type {Screen,DesignNode,VectorNode} from "@/lib/design";
 import {assetPath} from "@/lib/asset-path";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
+import {motionKind, motionTokens, Presence, useTransientFeedback} from "@/components/motion-system";
 const links:Record<string,string>={
   "home":"homepage","about us":"our-background","our background":"our-background","our approach":"our-approach",
   "classes":"class-list","our classes":"class-list","all classes":"class-list","explore classes":"class-list","see all classes":"class-list","view all classes":"class-list",
@@ -61,6 +62,7 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   const [review,setReview]=useState(false);
   const [participant,setParticipant]=useState(true);
   const [heroBusy,setHeroBusy]=useState(false);
+  const feedback=useTransientFeedback();
   useEffect(()=>{setReview(new URLSearchParams(window.location.search).has("review"));},[]);
   const [width,setWidth]=useState(0);
   const [menu,setMenu]=useState<string|null>(null);
@@ -77,7 +79,7 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   function closeMenu(restore=true){
     if(closeTimer.current)clearTimeout(closeTimer.current);
     setMenuExit(true);
-    closeTimer.current=setTimeout(()=>{setMenu(null);setMenuExit(false);setDrawerSection(null);if(restore)opener.current?.focus({preventScroll:true});},window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:180);
+    closeTimer.current=setTimeout(()=>{setMenu(null);setMenuExit(false);setDrawerSection(null);if(restore)opener.current?.focus({preventScroll:true});},window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:motionTokens.exit);
   }
   useEffect(()=>()=>{if(closeTimer.current)clearTimeout(closeTimer.current);},[]);
   useEffect(()=>{if(menu!=="mobile")return;const saved=document.body.style.overflow;document.body.style.overflow="hidden";return()=>{document.body.style.overflow=saved;};},[menu]);
@@ -119,7 +121,10 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   const [hero,setHero]=useState(0);
   const [faqOpen,setFaqOpen]=useState<string|null>(null);
   const [expanded,setExpanded]=useState<string|null>(null);
-  const [heroData,setHeroData]=useState<Screen|null>(null);
+  const [heroSlides,setHeroSlides]=useState<Screen[]>([]);
+  const [heroPaused,setHeroPaused]=useState(false);
+  const [heroVisible,setHeroVisible]=useState(true);
+  const heroRegion=useRef<HTMLDivElement>(null);
   useLayoutEffect(()=>{
     const el=host.current;if(!el)return;
     const measure=()=>{const next=el.clientWidth;if(next>0)setWidth(old=>old===next?old:next);};
@@ -133,19 +138,42 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   const scale=Math.min((width||design.width)/design.width,design.width<700?1.25:1);
   const stageWidth=design.width*scale;
   const go=useCallback((r:string)=>{if(routes.includes(r.split("?")[0])){setMenu(null);router.push(localPath(r));}else setMessage("This preview uses the supplied sample content.");},[routes,router]);
-  const goHero=(i:number)=>setHero((i+3)%3);
+  const goHero=(i:number)=>{if(i===0||heroSlides[(i+3)%3])setHero((i+3)%3);};
+  // Keep the navigation and all following sections mounted. Only the hero
+  // viewport changes. Preload approved alternate screens and decode their photos.
+  const heroBase=route==="homepage"?(isMobile?design.nodes.slice(8,28):design.nodes[0]?.c?.find(n=>n.id==="header-and-hero")?.c?.find(n=>n.id==="hero-slide-1")?.c||[]):[];
   useEffect(()=>{
-    if(route!=="homepage"||hero===0){setHeroData(null);setHeroBusy(false);return;}
+    if(route!=="homepage"||width===0)return;
     const controller=new AbortController();
-    setHeroBusy(true);
-    const name=isMobile?"hero-slide-0"+(hero+1)+"-mobile":"hero-slideshow-desktop";
-    fetch(assetPath("design-data/"+name+".json"),{signal:controller.signal}).then(r=>{if(!r.ok)throw Error();return r.json() as Promise<Screen>;}).then(data=>{
-      if(controller.signal.aborted)return;
-      if(!isMobile){const group=data.nodes[hero+1];if(!group?.c)throw Error();data={...data,nodes:group.c.filter(n=>!n.id?.startsWith("navigation-"))};}
-      setHeroData(data);setHeroBusy(false);
-    }).catch(()=>{if(!controller.signal.aborted){setHeroData(null);setHeroBusy(false);setMessage("Unable to load this slide.");}});
+    setHero(0);setHeroSlides([]);setHeroBusy(true);
+    const load=async(name:string)=>{const r=await fetch(assetPath("design-data/"+name+".json"),{signal:controller.signal});if(!r.ok)throw Error("Slide asset unavailable");return await r.json() as Screen};
+    const images=(nodes:DesignNode[]):string[]=>nodes.flatMap(n=>[...(n.t==="image"&&n.src?[n.src]:[]),...images(n.c||[])]);
+    (async()=>{
+      try{
+        let slides:Screen[];
+        if(isMobile)slides=await Promise.all([load("hero-slide-02-mobile"),load("hero-slide-03-mobile")]);
+        else{
+          const d=await load("hero-slideshow-desktop");
+          slides=[2,3].map(i=>({...d,nodes:d.nodes[i]?.c?.[0]?.c||[],height:720}));
+        }
+        const normalized=slides.map(d=>({...d,nodes:isMobile?d.nodes.slice(8,28):d.nodes}));
+        await Promise.all([...new Set(normalized.flatMap(d=>images(d.nodes)))].map(src=>{const img=new Image();img.src=assetPath(src);return img.decode().catch(()=>{});}));
+        if(!controller.signal.aborted){setHeroSlides([{...design,nodes:heroBase},...normalized]);setHeroBusy(false);}
+      }catch{if(!controller.signal.aborted)setHeroBusy(false);}
+    })();
     return()=>controller.abort();
-  },[hero,isMobile,route]);
+  },[route,isMobile,width>0]);
+  useEffect(()=>{
+    if(route!=="homepage"||!heroRegion.current)return;
+    const observer=new IntersectionObserver(([e])=>setHeroVisible(e.isIntersecting),{threshold:.3});
+    observer.observe(heroRegion.current);
+    return()=>observer.disconnect();
+  },[route,width>0]);
+  useEffect(()=>{
+    if(route!=="homepage"||heroSlides.length!==3||heroPaused||!heroVisible||menu||window.matchMedia("(prefers-reduced-motion: reduce)").matches||document.hidden)return;
+    const timer=window.setTimeout(()=>setHero(v=>(v+1)%3),6500);
+    return()=>clearTimeout(timer);
+  },[route,hero,heroPaused,heroVisible,menu,heroSlides.length]);
   const registration=route.startsWith("workshop-registration")||route.startsWith("registration-")&&!route.includes("confirmation");
   const isContact=route==="contact-us";
   const isSchedule=route.includes("schedule");
@@ -216,6 +244,7 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   }
   function render(n:DesignNode,i:number,prefix:string,siblings:DesignNode[]=design.nodes,canvas:Screen=design,passive=false):ReactNode{
     const id=prefix+"-"+i, s=n.s||{};
+    if(n.t==="group"&&route==="homepage"&&prefix.startsWith("main")&&n.id==="hero-slide-1")return null;
     if(n.t==="group")return <div key={id} className="design-group" style={s}>{n.c?.map((x,j)=>render(x,j,id,n.c||[],canvas,passive))}</div>;
     if(n.t==="vector"&&n.v){
       // Header Schedule is a direct link; remove its original adjacent chevron only.
@@ -271,8 +300,9 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
       const content=box?<span className="target-label" style={{...s,left:Number(s.left)-Number(box.left),top:Number(s.top)-Number(box.top)}}>{display}</span>:display;
       const headerNav=canvas.width>700&&(n.y??100)<90&&!!menus[k];
       const cls="design-element design-link "+(box?"design-target ":"")+(active?"active-control ":"")+(headerNav?"header-menu-trigger ":"")+(headerNav&&menu===k?"menu-open":"");
-      if(a.href)return <Link key={id} className={cls} style={style} href={a.href.slice((process.env.NEXT_PUBLIC_BASE_PATH??"").length)||"/"} prefetch={false}>{content}</Link>;
-      return <button key={id} type={a.submit?"submit":"button"} className={cls} style={style} aria-expanded={menus[k]&&(n.y??100)<90?menu===k:undefined} aria-haspopup={menus[k]&&(n.y??100)<90?"menu":undefined} onClick={a.run}>{content}</button>;
+      const kind=motionKind(t,canvas.width>700&&(n.y??100)<90,box);
+      if(a.href)return <Link key={id} className={cls} data-motion={kind} style={style} href={a.href.slice((process.env.NEXT_PUBLIC_BASE_PATH??"").length)||"/"} prefetch={false}>{content}</Link>;
+      return <button key={id} type={a.submit?"submit":"button"} className={cls} data-motion={kind} data-ack={feedback.active===id?"true":undefined} style={style} aria-expanded={menus[k]&&(n.y??100)<90?menu===k:undefined} aria-haspopup={menus[k]&&(n.y??100)<90?"menu":undefined} onClick={()=>{feedback.acknowledge(id);a.run();}}>{content}</button>;
     }
     return <span key={id} className="design-element design-text" style={s}>{display}</span>;
   }
@@ -286,10 +316,18 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   return <main ref={host} className="design-host" data-layout-ready={width>0?"true":"false"}>
     <div className="design-frame" style={{width:stageWidth,height:design.height*scale,visibility:width>0?"visible":"hidden"}}>
       <form onSubmit={submit} className="design-stage" style={{width:design.width,height:design.height,transform:`scale(${scale})`}}>
-        {design.nodes.map((n,i)=>render(n,i,"main",design.nodes,design,modalPreview&&i<modalIndex))}
-        {heroData&&route==="homepage"&&<div key={hero+"-"+isMobile} className="hero-replacement" style={{width:heroData.width,height:isMobile?682:720,clipPath:`inset(${isMobile?72:88}px 0 0 0)`}}><div className="hero-canvas" style={{width:heroData.width,height:heroData.height}}>{heroData.nodes.map((n,i)=>render(n,i,"hero",heroData.nodes,heroData))}</div></div>}
-        {!modalPreview&&isMobile&&mobile&&mobile.width<700&&!route.includes("drawer")&&<button type="button" aria-label="Open navigation" className="hero-hit-target" style={{left:326,top:14,width:44,height:44,borderRadius:10}} onClick={()=>openMenu("mobile")}/>}
-        {route==="homepage"&&<><button type="button" className="hero-hit-target" style={isMobile?{left:274,top:618,width:44,height:44}:{left:1254,top:641,width:50,height:50}} aria-label="Previous hero" disabled={heroBusy} onClick={()=>goHero(hero-1)}/><button type="button" className="hero-hit-target" style={isMobile?{left:326,top:618,width:44,height:44}:{left:1310,top:641,width:50,height:50}} aria-label="Next hero" disabled={heroBusy} onClick={()=>goHero(hero+1)}/>{[0,1,2].map(i=><button type="button" key={i} aria-label={"Slide "+(i+1)} className="hero-hit-target" style={isMobile?{left:15+i*24,top:620,width:24,height:32}:{left:74+i*36,top:648,width:36,height:32}} onClick={()=>goHero(i)}/>)}</>}
+        {design.nodes.map((n,i)=>route==="homepage"&&isMobile&&i>=8&&i<28?null:render(n,i,"main",design.nodes,design,modalPreview&&i<modalIndex))}
+        {route==="homepage"&&<div className="ph-hero-region" ref={heroRegion} role="region" aria-roledescription="carousel" aria-label="Explore Pilates Hunter" style={{height:isMobile?682:720,clipPath:`inset(${isMobile?72:88}px 0 0 0)`}} onMouseEnter={()=>setHeroPaused(true)} onMouseLeave={()=>setHeroPaused(false)} onFocusCapture={()=>setHeroPaused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setHeroPaused(false);}}>
+          {(heroSlides.length===3?heroSlides:[{...design,nodes:heroBase}]).map((slide,index)=><div key={index} className={"ph-hero-slide"+(index===hero?" is-active":"")+(index===hero&&index>0?" hero-replacement":"")} aria-hidden={index!==hero} inert={index!==hero} style={{width:slide.width,height:isMobile?682:720}}>
+            {slide.nodes.map((n,i)=>render(n,i,"slide-"+index,slide.nodes,{...slide,height:isMobile?682:720},index!==hero))}
+          </div>)}
+          <div className="ph-hero-controls">
+            <button type="button" className="hero-hit-target" data-motion="icon" style={isMobile?{left:274,top:618,width:44,height:44}:{left:1254,top:641,width:50,height:50}} aria-label="Previous hero" disabled={heroBusy} onClick={()=>goHero(hero-1)}/>
+            <button type="button" className="hero-hit-target" data-motion="icon" style={isMobile?{left:326,top:618,width:44,height:44}:{left:1310,top:641,width:50,height:50}} aria-label="Next hero" disabled={heroBusy} onClick={()=>goHero(hero+1)}/>
+            {[0,1,2].map(i=><button type="button" key={i} aria-label={"Slide "+(i+1)} aria-current={hero===i?"true":undefined} className="hero-hit-target" data-motion="indicator" style={isMobile?{left:17+i*24,top:620,width:24,height:32}:{left:74+i*36,top:648,width:36,height:32}} disabled={heroBusy&&i!==0} onClick={()=>goHero(i)}/>)}
+          </div>
+        </div>}
+        {!modalPreview&&isMobile&&mobile&&mobile.width<700&&!route.includes("drawer")&&<button type="button" aria-label="Open navigation" className="hero-hit-target" data-motion="icon" style={{left:326,top:14,width:44,height:44,borderRadius:10}} onClick={()=>openMenu("mobile")}/>}
 
       </form>
     </div>

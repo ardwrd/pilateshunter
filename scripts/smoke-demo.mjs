@@ -104,5 +104,18 @@ await check("refresh uses stable measured layout on desktop and mobile",async()=
  }
 });
 
+await check("hero crossfade keeps header and document geometry stable",async()=>{
+ await nav(desktop);
+ const region=desktop.locator(".ph-hero-region");
+ const before=await region.boundingBox();
+ await desktop.getByRole("button",{name:"Next hero"}).click({timeout:7000});
+ await desktop.locator(".ph-hero-slide.is-active").getByText("Move with Purpose.",{exact:true}).waitFor();
+ await desktop.waitForTimeout(600);
+ const after=await region.boundingBox();
+ if(!before||!after||before.width!==after.width||before.height!==after.height||before.y!==after.y)throw Error("Hero geometry changed");
+ await desktop.locator(".ph-hero-slide.is-active").getByRole("link",{name:"Explore Academy",exact:true}).click();
+ await desktop.waitForURL(u=>u.pathname==="/academy-landing-page/");
+});
+
 await browser.close();
 if(failures.length){console.error(failures.join("\n"));process.exitCode=1;}
