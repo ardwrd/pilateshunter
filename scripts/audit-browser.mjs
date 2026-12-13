@@ -14,6 +14,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
       const response=await page.goto(root+(route==="homepage"?"/":"/"+route+"/"),{waitUntil:"domcontentloaded",timeout:25000});
       if(!response?.ok())throw Error("HTTP "+response?.status());
       await page.locator(".design-stage").waitFor({timeout:12000});
+      await page.evaluate(()=>document.fonts.ready);
       await page.waitForTimeout(350);
       const metrics=await page.evaluate(async()=>{
         const imgs=[...document.querySelectorAll(".design-stage img")];

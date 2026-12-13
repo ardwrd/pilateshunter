@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#fff;color:#201c1d;font-family:"Plus Jakarta Sans",Lato,Arial,sans-serif}
 button,input,select{font:inherit}
@@ -137,3 +136,10 @@ button{cursor:pointer}
 @keyframes drawer-close{from{translate:0 0}to{translate:100% 0}}
 @keyframes fade-out{from{opacity:1}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Preserve label baseline and correct containing block geometry. */
+.design-stage .design-link,.design-stage .design-text{font-family:"Plus Jakarta Sans",Lato,Arial,sans-serif}
+.design-stage .design-target>.target-label{line-height:1.12}
+.design-stage .design-target{margin:0;padding:0}
+.design-stage .design-link:not(.design-target){max-width:none}
+.design-stage .design-link:focus-visible{outline:2px solid #8d1825;outline-offset:3px}

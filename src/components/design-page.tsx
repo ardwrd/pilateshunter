@@ -134,6 +134,7 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
     if(k==="view details"&&isSchedule)return {run:()=>go(isMobile?"unified-schedule-activity-details":"calendar-activity-details-modal")};
     if(k==="past events / gallery")return {run:()=>go("past-workshops-events")};
     if(k==="all workshops")return {run:()=>go("workshop-list")};
+    if(k==="all activities (4)"&&route==="unified-schedule-filter-open")return {run:()=>go("unified-schedule-day-view")};
     if(k==="continue to payment"&&registration)return {run:()=>{},submit:true};
     if((k==="send message"||k==="send enquiry"||k==="submit message")&&isContact)return {run:()=>{},submit:true};
     if((registration||route==="payment-change-method")&&["qris","virtual account","credit / debit card"].includes(k))return {run:()=>setPayment(k)};
@@ -143,12 +144,12 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
     if(k.includes("check payment")||k==="i have paid"||k==="refresh status")return {run:()=>setExpanded("payment")};
     if(k==="change payment method"||k==="change method")return {run:()=>go("payment-change-method")};
     if(k==="try again"||k==="retry")return {run:()=>go(route.includes("contact")?"contact-us":route.includes("payment")?"workshop-payment-qris":"workshop-list")};
-    if(k==="close"||k==="done"||k==="back"||k==="cancel"){return {run:()=>go(route.includes("contact")?"contact-us":route.includes("payment")?"workshop-payment-qris":route.includes("gallery")?"event-gallery":"homepage")};}
+    if(k==="close"||k==="done"||k==="back"||k==="cancel"){return {run:()=>go(route.includes("contact")?"contact-us":route.includes("payment")?"workshop-payment-qris":route.includes("gallery")?"event-gallery":isSchedule||route.includes("calendar-activity")?"unified-schedule-day-view":route.includes("workshop-filter")?"workshop-list":"homepage")};}
     if(k==="filter"&&route==="class-list")return {run:()=>setExpanded("class-filter")};
     if(k==="filter"||k==="filters"||k==="all activities (4)")return {run:()=>go(isSchedule?"unified-schedule-filter-open":"workshop-filter-open")};
     if(k==="reset filters"||k==="clear filters"){return {run:()=>{setQuery("");setChoice({});setMessage("");if(route.includes("filter")||route.includes("results"))go(isSchedule?"unified-schedule-day-view":"workshop-list");}};}
     if(k==="search"&&route.includes("workshop"))return {run:()=>runSearch()};
-    if(k==="apply filters")return {run:()=>go(isSchedule?"unified-schedule-class-filter":"workshop-list")};
+    if(k==="apply filters")return {run:()=>go(isSchedule?(isMobile?"unified-schedule-class-filter":"unified-schedule-day-view"):"workshop-list")};
     if(k==="today"&&isSchedule)return {run:()=>{setDay(23);if(route.includes("month"))go("unified-schedule-day-view");}};
     if(isSchedule&&/^\d{1,2}$/.test(k)&&Number(k)>=1&&Number(k)<=31)return {run:()=>setDay(Number(k))};
     if(isSchedule&&["group reformer class","semi private class","corrective exercise for scoliosis"].includes(k))return {run:()=>go("calendar-activity-details-modal")};
@@ -180,20 +181,21 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
     return siblings.filter(q=>q.t==="rect"&&q.s&&!q.s.transform&&Number(q.s.width)>=36&&Number(q.s.height)>=26&&Number(q.s.height)<=maxHeight&&inside(n,q.s)&&siblings.filter(z=>z.t==="text"&&inside(z,q.s!)).length===1)
       .map(q=>q.s!).sort((a,b)=>Number(a.width)*Number(a.height)-Number(b.width)*Number(b.height))[0];
   }
-  function render(n:DesignNode,i:number,prefix:string,siblings:DesignNode[]=design.nodes,canvas:Screen=design):ReactNode{
+  function render(n:DesignNode,i:number,prefix:string,siblings:DesignNode[]=design.nodes,canvas:Screen=design,passive=false):ReactNode{
     const id=prefix+"-"+i, s=n.s||{};
-    if(n.t==="group")return <div key={id} className="design-group" style={s}>{n.c?.map((x,j)=>render(x,j,id,n.c||[],canvas))}</div>;
+    if(n.t==="group")return <div key={id} className="design-group" style={s}>{n.c?.map((x,j)=>render(x,j,id,n.c||[],canvas,passive))}</div>;
     if(n.t==="vector"&&n.v)return <svg key={id} aria-hidden="true" className="design-vector" viewBox={`0 0 ${canvas.width} ${canvas.height}`}><g fill="none">{vector(n.v,0)}</g></svg>;
     if(n.t==="rect")return <div key={id} className="design-element decoration" style={s}/>;
     if(n.t==="image"&&n.src){
       const src=assetPath(n.src);
-      if(n.src==="images/e5b9a573aa4313dd838d.webp"&&Number(s.top)<72&&Number(s.left)>0)return <Link key={id} href="/" aria-label="Pilates Hunter home" className="design-element brand-link" style={s}><img src={src} alt="Pilates Hunter" style={{width:"100%",height:"100%",objectFit:n.fit||"contain"}}/></Link>;
-      const gallery=route==="event-gallery"&&(Number(s.top)>350)&&Number(s.width)>100;
+      if(!passive&&n.src==="images/e5b9a573aa4313dd838d.webp"&&Number(s.top)<72&&Number(s.left)>0)return <Link key={id} href="/" aria-label="Pilates Hunter home" className="design-element brand-link" style={s}><img src={src} alt="Pilates Hunter" style={{width:"100%",height:"100%",objectFit:n.fit||"contain"}}/></Link>;
+      const gallery=!passive&&route==="event-gallery"&&(Number(s.top)>350)&&Number(s.width)>100;
       const img=<img draggable={false} alt="" src={src} style={{width:"100%",height:"100%",objectFit:n.fit||"cover",borderRadius:"inherit"}}/>;
       return gallery?<button key={id} className="design-element design-photo" style={s} aria-label="Open gallery photo" onClick={()=>setPhoto(src)} type="button">{img}</button>:<div key={id} className="design-element decoration" style={s}>{img}</div>;
     }
     if(n.t!=="text")return null;
     const t=n.text||"", k=key(t), f=controlLabel(t,route);
+    if(passive)return <span key={id} className="design-element design-text" style={s}>{t}</span>;
     const box=boxFor(n,siblings,f==="textarea"?150:72);
     const inputStyle:CSSProperties=box?{...s,left:box.left,top:box.top,width:box.width,height:box.height,paddingLeft:Math.max(8,Number(s.left)-Number(box.left)),paddingRight:8,borderRadius:box.borderRadius,transform:"none"}:{...s,width:Math.max(40,Math.min(160,canvas.width-Number(s.left)-16)),minHeight:20};
     if(f==="search"){
@@ -228,12 +230,19 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
     }
     return <span key={id} className="design-element design-text" style={s}>{display}</span>;
   }
+  // State screens contain intentionally dimmed base artwork. Do not expose
+  // background controls while a dialog or filter sheet owns the interaction.
+  const overlayIndex=design.nodes.findIndex(n=>n.t==="rect"&&Number(n.s?.width)>=design.width*.95&&Number(n.s?.height)>=design.height*.95&&Number(n.s?.opacity)>0&&Number(n.s?.opacity)<1&&["#201C1D","#000000","#000"].includes(String(n.s?.background)));
+  const interactionIndex=design.nodes.findIndex(n=>n.t==="group"&&n.id==="interaction-state");
+  const filterIndex=design.nodes.findIndex(n=>n.t==="group"&&n.id==="activity-filter-open");
+  const modalIndex=overlayIndex>=0?overlayIndex:interactionIndex>=0?interactionIndex:filterIndex;
+  const modalPreview=modalIndex>=0;
   return <main ref={host} className="design-host">
     <div className="design-frame" style={{width:stageWidth,height:design.height*scale}}>
       <form onSubmit={submit} className="design-stage" style={{width:design.width,height:design.height,transform:`scale(${scale})`}}>
-        {design.nodes.map((n,i)=>render(n,i,"main",design.nodes,design))}
+        {design.nodes.map((n,i)=>render(n,i,"main",design.nodes,design,modalPreview&&i<modalIndex))}
         {heroData&&route==="homepage"&&<div key={hero+"-"+isMobile} className="hero-replacement" style={{width:heroData.width,height:isMobile?682:720,clipPath:`inset(${isMobile?72:88}px 0 0 0)`}}><div className="hero-canvas" style={{width:heroData.width,height:heroData.height}}>{heroData.nodes.map((n,i)=>render(n,i,"hero",heroData.nodes,heroData))}</div></div>}
-        {isMobile&&mobile&&mobile.width<700&&!route.includes("drawer")&&<button type="button" aria-label="Open navigation" className="hero-hit-target" style={{left:326,top:14,width:44,height:44,borderRadius:10}} onClick={()=>openMenu("mobile")}/>}
+        {!modalPreview&&isMobile&&mobile&&mobile.width<700&&!route.includes("drawer")&&<button type="button" aria-label="Open navigation" className="hero-hit-target" style={{left:326,top:14,width:44,height:44,borderRadius:10}} onClick={()=>openMenu("mobile")}/>}
         {route==="homepage"&&<><button type="button" className="hero-hit-target" style={isMobile?{left:274,top:618,width:44,height:44}:{left:1254,top:641,width:50,height:50}} aria-label="Previous hero" disabled={heroBusy} onClick={()=>goHero(hero-1)}/><button type="button" className="hero-hit-target" style={isMobile?{left:326,top:618,width:44,height:44}:{left:1310,top:641,width:50,height:50}} aria-label="Next hero" disabled={heroBusy} onClick={()=>goHero(hero+1)}/>{[0,1,2].map(i=><button type="button" key={i} aria-label={"Slide "+(i+1)} className="hero-hit-target" style={isMobile?{left:15+i*24,top:620,width:24,height:32}:{left:74+i*36,top:648,width:36,height:32}} onClick={()=>goHero(i)}/>)}</>}
 
       </form>

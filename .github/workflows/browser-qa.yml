@@ -24,6 +24,7 @@ jobs:
           unzip -o frontend-data-R02-image-fix.zip -d .
           node scripts/validate-design.mjs
           node scripts/fix-homepage-baselines.mjs
+          node scripts/fix-svg-clips.mjs
       - run: npm install --no-audit --no-fund
       - run: npm run build
         env:
@@ -32,8 +33,11 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Audit all exported routes at desktop and mobile widths
         run: |
+          set +e
           python3 -m http.server 4173 --directory out >/tmp/ph-http.log 2>&1 &
-          node scripts/audit-browser.mjs
+          node scripts/smoke-demo.mjs; smoke=$?
+          node scripts/audit-browser.mjs; audit=$?
+          exit $((smoke || audit))
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -32,6 +32,7 @@ jobs:
           fi
           node scripts/validate-design.mjs
           node scripts/fix-homepage-baselines.mjs
+          node scripts/fix-svg-clips.mjs
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: npm run typecheck
