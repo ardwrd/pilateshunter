@@ -26,14 +26,17 @@ Object.assign(links,{
  "explore learning pathway":"instructor-training-list","upcoming workshops":"workshop-list"
 });
 const menus:Record<string,[string,string][]>={
- "about us":[["Our Background","our-background"],["Our Approach","our-approach"],["Articles","article-list"]],
- "classes":[["All Classes","class-list"],["Class Schedule","unified-schedule-class-filter"]],
- "academy":[["Academy","academy-landing-page"],["Instructor Training","instructor-training-list"],["Certification","certification-programs"],["Workshops & Events","workshop-event-landing-page"],["Student Directory","student-directory"],["Student Activities","student-activities"]],
- "schedule":[["All Activities","unified-schedule-day-view"],["Studio Classes","unified-schedule-class-filter"],["Monthly Calendar","unified-schedule-month-view"]]
+ "about us":[["Our Background","our-background"],["Our Approach","our-approach"],["Articles","article-list"],["FAQ","faq"]],
+ "classes":[["All Classes","class-list"],["Private Class","class-details"],["Semi Private Class","class-details?type=semi-private"],["Group Class","class-details?type=group"],["Class Schedule","unified-schedule-day-view?category=classes"],["Studio Policy","studio-policy"]],
+ "academy":[["About Academy","academy-landing-page"],["Instructor Training","instructor-training-list"],["Certification Programs","certification-programs"],["Workshops & Events","workshop-event-landing-page"],["Training Schedule","unified-schedule-day-view?category=academy"],["Student Activities","student-activities"],["Student Directory","student-directory"]],
+ "schedule":[["All Activities","unified-schedule-day-view"],["Studio Classes","unified-schedule-day-view?category=classes"],["Academy & Certification","unified-schedule-day-view?category=academy"],["Workshops","unified-schedule-day-view?category=workshops"],["Special Events","unified-schedule-day-view?category=events"]]
 };
-function localPath(route:string){return route==="homepage"?"/":"/"+route+"/";}
+const menuTitles:Record<string,string>={"about us":"EXPLORE ABOUT US","classes":"EXPLORE CLASSES","academy":"EXPLORE ACADEMY","schedule":"VIEW SCHEDULE"};
+const menuLeft:Record<string,number>={"about us":372,"classes":486,"academy":586,"schedule":700};
+Object.assign(links,{"about academy":"academy-landing-page","all activities":"unified-schedule-day-view","studio classes":"unified-schedule-day-view","academy & certification":"unified-schedule-day-view","special events":"unified-schedule-day-view","private class":"class-details","semi private class":"class-details","group class":"class-details","meet more instructors":"instructors-page-01","meet your instructors":"instructors-page-01","view student directory":"student-directory","back to contact":"contact-us","back to payment":"workshop-payment-qris","register again":"workshop-registration","retry payment":"workshop-payment-qris","find us":"studio-location-details","check what to prepare":"studio-policy","check what to prepare.":"studio-policy"});
+function localPath(route:string){const [p,q]=route.split("?");return (p==="homepage"?"/":"/"+p+"/")+(q?"?"+q:"");}
 function url(route:string){return assetPath(route==="homepage"?"":route+"/");}
-const key=(v:string)=>v.toLowerCase().trim().replace(/\s*→$/,"");
+const key=(v:string)=>v.toLowerCase().trim().replace(/\s*→$/,"").trim();
 function vector(v:VectorNode,i:number):ReactNode {
   const attr:Record<string,string>={};
   const names:Record<string,string>={"stroke-width":"strokeWidth","stroke-linecap":"strokeLinecap","stroke-linejoin":"strokeLinejoin","fill-rule":"fillRule","clip-rule":"clipRule"};
@@ -61,6 +64,24 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   useEffect(()=>{setReview(new URLSearchParams(window.location.search).has("review"));},[]);
   const [width,setWidth]=useState(1440);
   const [menu,setMenu]=useState<string|null>(null);
+  const [drawerSection,setDrawerSection]=useState<string|null>(null);
+  const [menuExit,setMenuExit]=useState(false);
+  const opener=useRef<HTMLElement|null>(null);
+  const closeTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+  function openMenu(name:string){
+    if(closeTimer.current)clearTimeout(closeTimer.current);
+    if(menu===name&&!menuExit){closeMenu();return;}
+    opener.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
+    setMenuExit(false);setDrawerSection(null);setMenu(name);
+  }
+  function closeMenu(restore=true){
+    if(closeTimer.current)clearTimeout(closeTimer.current);
+    setMenuExit(true);
+    closeTimer.current=setTimeout(()=>{setMenu(null);setMenuExit(false);setDrawerSection(null);if(restore)opener.current?.focus({preventScroll:true});},window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:180);
+  }
+  useEffect(()=>()=>{if(closeTimer.current)clearTimeout(closeTimer.current);},[]);
+  useEffect(()=>{if(menu!=="mobile")return;const saved=document.body.style.overflow;document.body.style.overflow="hidden";return()=>{document.body.style.overflow=saved;};},[menu]);
+  useEffect(()=>{if(!menu)return;const handler=(e:KeyboardEvent)=>{if(e.key==="Escape"){e.preventDefault();closeMenu();}};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler);},[menu]);
   const [message,setMessage]=useState("");
   const [photo,setPhoto]=useState<string|null>(null);
   const [qty,setQty]=useState(1);
@@ -75,12 +96,12 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   const [expanded,setExpanded]=useState<string|null>(null);
   const [heroData,setHeroData]=useState<Screen|null>(null);
   useEffect(()=>{const el=host.current;if(!el)return;const obs=new ResizeObserver(([e])=>setWidth(e.contentRect.width));obs.observe(el);return()=>obs.disconnect();},[]);
-  useEffect(()=>{const fn=(e:KeyboardEvent)=>{if(e.key==="Escape"){setMenu(null);setPhoto(null);setExpanded(null);setMessage("");}};document.addEventListener("keydown",fn);return()=>document.removeEventListener("keydown",fn);},[]);
+  useEffect(()=>{const fn=(e:KeyboardEvent)=>{if(e.key==="Escape"){setPhoto(null);setExpanded(null);setMessage("");}};document.addEventListener("keydown",fn);return()=>document.removeEventListener("keydown",fn);},[]);
   const isMobile=width<768;
   const design=(isMobile?mobile||desktop:desktop||mobile)!;
   const scale=Math.min(width/design.width,design.width<700?1.25:1);
   const stageWidth=design.width*scale;
-  const go=useCallback((r:string)=>{if(routes.includes(r)){setMenu(null);router.push(localPath(r));}else setMessage("This preview uses the supplied sample content.");},[routes,router]);
+  const go=useCallback((r:string)=>{if(routes.includes(r.split("?")[0])){setMenu(null);router.push(localPath(r));}else setMessage("This preview uses the supplied sample content.");},[routes,router]);
   const goHero=(i:number)=>setHero((i+3)%3);
   useEffect(()=>{
     if(route!=="homepage"||hero===0){setHeroData(null);setHeroBusy(false);return;}
@@ -89,7 +110,7 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
     const name=isMobile?"hero-slide-0"+(hero+1)+"-mobile":"hero-slideshow-desktop";
     fetch(assetPath("design-data/"+name+".json"),{signal:controller.signal}).then(r=>{if(!r.ok)throw Error();return r.json() as Promise<Screen>;}).then(data=>{
       if(controller.signal.aborted)return;
-      if(!isMobile){const group=data.nodes[hero+1];if(!group?.c)throw Error();data={...data,nodes:group.c};}
+      if(!isMobile){const group=data.nodes[hero+1];if(!group?.c)throw Error();data={...data,nodes:group.c.filter(n=>!n.id?.startsWith("navigation-"))};}
       setHeroData(data);setHeroBusy(false);
     }).catch(()=>{if(!controller.signal.aborted){setHeroData(null);setHeroBusy(false);setMessage("Unable to load this slide.");}});
     return()=>controller.abort();
@@ -105,7 +126,14 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   }
   function action(t:string,n:DesignNode):{run:()=>void;href?:string;submit?:boolean}|null{
     const k=key(t),y=n.y??0;
-    if((y<90&&design.width>700)&&menus[k])return {run:()=>setMenu(menu===k?null:k)};
+    if((y<90&&design.width>700)&&menus[k])return {run:()=>openMenu(k)};
+    if(route.startsWith("navigation-drawer")&&menus[k]&&(n.x??0)<45)return {run:()=>openMenu("mobile")};
+    if(k==="copy number"&&route.includes("virtual-account"))return {run:()=>setMessage("This virtual account is masked for the demo; no real payment number is available.")};
+    if(k==="continue to secure payment")return {run:()=>setExpanded("payment")};
+    if(k==="clear all")return {run:()=>{setChoice({});setQuery("");go("unified-schedule-day-view");}};
+    if(k==="view details"&&isSchedule)return {run:()=>go(isMobile?"unified-schedule-activity-details":"calendar-activity-details-modal")};
+    if(k==="past events / gallery")return {run:()=>go("past-workshops-events")};
+    if(k==="all workshops")return {run:()=>go("workshop-list")};
     if(k==="continue to payment"&&registration)return {run:()=>{},submit:true};
     if((k==="send message"||k==="send enquiry"||k==="submit message")&&isContact)return {run:()=>{},submit:true};
     if((registration||route==="payment-change-method")&&["qris","virtual account","credit / debit card"].includes(k))return {run:()=>setPayment(k)};
@@ -128,7 +156,7 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
       const cur=Number(route.slice(-2));const n=k==="next"?Math.min(3,cur+1):k==="previous"?Math.max(1,cur-1):Number(k);
       return {run:()=>go("instructors-page-0"+n)};
     }
-    if(route==="homepage"&&/^0[1-3] \/ 03$/.test(k))return {run:()=>void goHero((hero+1)%3)};
+    if(route==="homepage"&&/^0[1-3] \/ 03$/.test(k))return null;
     if(route.includes("faq")&&k.endsWith("?"))return {run:()=>setFaqOpen(faqOpen===t?null:t)};
     if(k==="download e-ticket"||k==="download ticket"){return {run:()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["PILATES HUNTER — DEMO TICKET\nNot valid for admission\nPH-DEMO-270123-001"],{type:"text/plain"}));a.download="pilates-hunter-demo-ticket.txt";a.click();URL.revokeObjectURL(a.href);}};}
     if(k==="add to calendar"){return {run:()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Pilates Hunter//Demo//EN\r\nBEGIN:VEVENT\r\nUID:PH-DEMO-270123-001\r\nDTSTAMP:20261213T000000Z\r\nDTSTART:20270123T020000Z\r\nDTEND:20270123T090000Z\r\nSUMMARY:DEMO - Corrective Exercise for Scoliosis\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"],{type:"text/calendar"}));a.download="pilates-hunter-demo.ics";a.click();URL.revokeObjectURL(a.href);}};}
@@ -141,9 +169,15 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
     setMessage(query?"Showing sample records for "+query:"All sample records");
   }
   // Use sibling geometry to make the complete approved button/input clickable.
+  // Assign full rectangle only to a single label. Never claim a whole filter row,
+  // status card, form panel or another control's hit area.
   function boxFor(n:DesignNode,siblings:DesignNode[],maxHeight=96){
-    const x=n.x??Number(n.s?.left), y=n.y??Number(n.s?.top);
-    return siblings.filter(q=>q.t==="rect"&&q.s&&!q.s.transform&&Number(q.s.width)>=40&&Number(q.s.height)>=26&&Number(q.s.height)<=maxHeight&&x>=Number(q.s.left)&&x<=Number(q.s.left)+Number(q.s.width)&&y>=Number(q.s.top)+4&&y<=Number(q.s.top)+Number(q.s.height)-3)
+    const x=n.x??Number(n.s?.left),y=n.y??Number(n.s?.top);
+    const inside=(q:DesignNode,b:CSSProperties)=>{
+      const qx=q.x??Number(q.s?.left),qy=q.y??Number(q.s?.top);
+      return qx>=Number(b.left)+2&&qx<=Number(b.left)+Number(b.width)-2&&qy>=Number(b.top)+4&&qy<=Number(b.top)+Number(b.height)-3;
+    };
+    return siblings.filter(q=>q.t==="rect"&&q.s&&!q.s.transform&&Number(q.s.width)>=36&&Number(q.s.height)>=26&&Number(q.s.height)<=maxHeight&&inside(n,q.s)&&siblings.filter(z=>z.t==="text"&&inside(z,q.s!)).length===1)
       .map(q=>q.s!).sort((a,b)=>Number(a.width)*Number(a.height)-Number(b.width)*Number(b.height))[0];
   }
   function render(n:DesignNode,i:number,prefix:string,siblings:DesignNode[]=design.nodes,canvas:Screen=design):ReactNode{
@@ -153,14 +187,15 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
     if(n.t==="rect")return <div key={id} className="design-element decoration" style={s}/>;
     if(n.t==="image"&&n.src){
       const src=assetPath(n.src);
+      if(n.src==="images/e5b9a573aa4313dd838d.webp"&&Number(s.top)<72&&Number(s.left)>0)return <Link key={id} href="/" aria-label="Pilates Hunter home" className="design-element brand-link" style={s}><img src={src} alt="Pilates Hunter" style={{width:"100%",height:"100%",objectFit:n.fit||"contain"}}/></Link>;
       const gallery=route==="event-gallery"&&(Number(s.top)>350)&&Number(s.width)>100;
       const img=<img draggable={false} alt="" src={src} style={{width:"100%",height:"100%",objectFit:n.fit||"cover",borderRadius:"inherit"}}/>;
       return gallery?<button key={id} className="design-element design-photo" style={s} aria-label="Open gallery photo" onClick={()=>setPhoto(src)} type="button">{img}</button>:<div key={id} className="design-element decoration" style={s}>{img}</div>;
     }
     if(n.t!=="text")return null;
     const t=n.text||"", k=key(t), f=controlLabel(t,route);
-    const box=boxFor(n,siblings,f==="textarea"?150:96);
-    const inputStyle:CSSProperties=box?{...s,left:box.left,top:box.top,width:box.width,height:box.height,paddingInline:Math.max(10,Number(s.left)-Number(box.left)),borderRadius:box.borderRadius,transform:"none"}:{...s,width:Math.min(260,canvas.width-Number(s.left)-16),minHeight:22};
+    const box=boxFor(n,siblings,f==="textarea"?150:72);
+    const inputStyle:CSSProperties=box?{...s,left:box.left,top:box.top,width:box.width,height:box.height,paddingLeft:Math.max(8,Number(s.left)-Number(box.left)),paddingRight:8,borderRadius:box.borderRadius,transform:"none"}:{...s,width:Math.max(40,Math.min(160,canvas.width-Number(s.left)-16)),minHeight:20};
     if(f==="search"){
       return <input key={id} className="design-element design-input" style={{...inputStyle,color:"#201C1D"}} aria-label={t} placeholder={t} value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();if(route.includes("workshop")&&query&&!["scoliosis","foam roller","pilates for runner","pilates"].some(x=>x.includes(query.toLowerCase())))go("workshop-results-empty");else setMessage(query?"Showing sample records for "+query:"All sample records");}}}/>;
     }
@@ -189,7 +224,7 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
       const content=box?<span className="target-label" style={{...s,left:Number(s.left)-Number(box.left),top:Number(s.top)-Number(box.top)}}>{display}</span>:display;
       const cls="design-element design-link "+(box?"design-target ":"")+(active?"active-control":"");
       if(a.href)return <Link key={id} className={cls} style={style} href={a.href.slice((process.env.NEXT_PUBLIC_BASE_PATH??"").length)||"/"} prefetch={false}>{content}</Link>;
-      return <button key={id} type={a.submit?"submit":"button"} className={cls} style={style} onClick={a.run}>{content}</button>;
+      return <button key={id} type={a.submit?"submit":"button"} className={cls} style={style} aria-expanded={menus[k]&&(n.y??100)<90?menu===k:undefined} aria-haspopup={menus[k]&&(n.y??100)<90?"menu":undefined} onClick={a.run}>{content}</button>;
     }
     return <span key={id} className="design-element design-text" style={s}>{display}</span>;
   }
@@ -197,15 +232,30 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
     <div className="design-frame" style={{width:stageWidth,height:design.height*scale}}>
       <form onSubmit={submit} className="design-stage" style={{width:design.width,height:design.height,transform:`scale(${scale})`}}>
         {design.nodes.map((n,i)=>render(n,i,"main",design.nodes,design))}
-        {heroData&&route==="homepage"&&<div key={hero+"-"+isMobile} className="hero-replacement" style={{width:heroData.width,height:isMobile?682:720}}><div className="hero-canvas" style={{width:heroData.width,height:heroData.height}}>{heroData.nodes.map((n,i)=>render(n,i,"hero",heroData.nodes,heroData))}</div></div>}
-        {isMobile&&mobile&&mobile.width<700&&!route.includes("drawer")&&<button type="button" aria-label="Open navigation" className="hero-hit-target" style={{left:326,top:14,width:44,height:44,borderRadius:10}} onClick={()=>setMenu("mobile")}/>}
+        {heroData&&route==="homepage"&&<div key={hero+"-"+isMobile} className="hero-replacement" style={{width:heroData.width,height:isMobile?682:720,clipPath:`inset(${isMobile?72:88}px 0 0 0)`}}><div className="hero-canvas" style={{width:heroData.width,height:heroData.height}}>{heroData.nodes.map((n,i)=>render(n,i,"hero",heroData.nodes,heroData))}</div></div>}
+        {isMobile&&mobile&&mobile.width<700&&!route.includes("drawer")&&<button type="button" aria-label="Open navigation" className="hero-hit-target" style={{left:326,top:14,width:44,height:44,borderRadius:10}} onClick={()=>openMenu("mobile")}/>}
         {route==="homepage"&&<><button type="button" className="hero-hit-target" style={isMobile?{left:274,top:618,width:44,height:44}:{left:1254,top:641,width:50,height:50}} aria-label="Previous hero" disabled={heroBusy} onClick={()=>goHero(hero-1)}/><button type="button" className="hero-hit-target" style={isMobile?{left:326,top:618,width:44,height:44}:{left:1310,top:641,width:50,height:50}} aria-label="Next hero" disabled={heroBusy} onClick={()=>goHero(hero+1)}/>{[0,1,2].map(i=><button type="button" key={i} aria-label={"Slide "+(i+1)} className="hero-hit-target" style={isMobile?{left:15+i*24,top:620,width:24,height:32}:{left:74+i*36,top:648,width:36,height:32}} onClick={()=>goHero(i)}/>)}</>}
 
       </form>
     </div>
-    {menu&&<div className="menu-backdrop" onClick={()=>setMenu(null)}><nav className={"native-menu"+(menu==="mobile"?" drawer":"")} aria-label="Main navigation" onClick={e=>e.stopPropagation()}><button className="close" type="button" aria-label="Close navigation" onClick={()=>setMenu(null)}>×</button>
-      {menu==="mobile"?<>{[["Home","homepage"],["About Us","our-background"],["Classes","class-list"],["Academy","academy-landing-page"],["Schedule","unified-schedule-day-view"],["Instructors","instructors-page-01"],["Locations","studio-locations"],["Contact","contact-us"]].map(([label,r])=><div key={r}>{menus[key(label)]?<details><summary>{label}</summary>{menus[key(label)].map(([l,x])=><Link key={x} href={localPath(x)}>{l}</Link>)}</details>:<Link href={localPath(r)}>{label}</Link>}</div>)}<Link href={localPath("unified-schedule-day-view")} className="menu-cta">Book a Class</Link></>:menus[menu]?.map(([label,r])=><Link key={r} href={localPath(r)}>{label}</Link>)}
-    </nav></div>}
+    {menu&&menu!=="mobile"&&<div className={"nav-popover-layer"+(menuExit?" closing":"")} onClick={()=>closeMenu()}>
+      <nav className={"approved-dropdown"+(menu==="schedule"?" schedule-menu":"")} aria-label={menuTitles[menu]} style={{left:"calc(50% - "+(720*scale)+"px + "+((menuLeft[menu]||372)*scale)+"px)",top:(menu==="schedule"?85:72)*scale,width:(menu==="schedule"?294:290)*scale,padding:8*scale,fontSize:15*scale}} onClick={e=>e.stopPropagation()}>
+        <div className="dropdown-heading">{menuTitles[menu]}</div>
+        {menus[menu]?.map(([label,r],i)=><Link key={label} className={i===0?"selected":""} style={{minHeight:(menu==="schedule"?43:36)*scale}} href={localPath(r)} onClick={()=>closeMenu(false)}>{menu==="schedule"&&<span className="schedule-dot" style={{background:["transparent","#2563EB","#8D1825","#7C3AED","#B45309"][i]}}/>}{label}</Link>)}
+      </nav>
+    </div>}
+    {menu==="mobile"&&<div className={"approved-drawer-layer"+(menuExit?" closing":"")} onClick={()=>closeMenu()}>
+      <nav className="approved-drawer" aria-label="Main navigation" onClick={e=>e.stopPropagation()}>
+        <header className="drawer-header"><Link href="/" onClick={()=>closeMenu(false)}><img src={assetPath("images/e5b9a573aa4313dd838d.webp")} alt="Pilates Hunter"/></Link><Link className="drawer-book" href={localPath("unified-schedule-day-view")} onClick={()=>closeMenu(false)}>Book a Class</Link><button className="drawer-close" type="button" aria-label="Close navigation" onClick={()=>closeMenu()}>×</button></header>
+        <div className="drawer-body">
+          {[["Home","homepage"],["About Us","our-background"],["Classes","class-list"],["Academy","academy-landing-page"],["Schedule","unified-schedule-day-view"],["Instructors","instructors-page-01"],["Locations","studio-locations"],["Contact","contact-us"]].map(([label,r])=>{
+            const k=key(label),sub=menus[k],isOpen=drawerSection===k;
+            return <div key={label} className="drawer-section">{sub?<><button type="button" className={"drawer-row"+(isOpen?" selected":"")} aria-expanded={isOpen} onClick={()=>setDrawerSection(isOpen?null:k)}>{label}<span className={"nav-chevron"+(isOpen?" open":"")}/></button><div className={"drawer-subgrid"+(isOpen?" open":"")} inert={!isOpen}><div>{sub.map(([l,x])=><Link key={l} href={localPath(x)} onClick={()=>closeMenu(false)}>{l}</Link>)}</div></div></>:<Link className="drawer-row" href={localPath(r)} onClick={()=>closeMenu(false)}>{label}</Link>}</div>;
+          })}
+          <Link className="drawer-bottom-cta" href={localPath("unified-schedule-day-view")} onClick={()=>closeMenu(false)}>Book a Class</Link>
+        </div>
+      </nav>
+    </div>}
     {message&&<aside className="demo-toast" role="status">{message}<button type="button" aria-label="Dismiss" onClick={()=>setMessage("")}>×</button></aside>}
     {photo&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Gallery photo" onClick={()=>setPhoto(null)}><button type="button" className="close" onClick={()=>setPhoto(null)} aria-label="Close gallery">×</button><img src={photo} alt="Illustrative event gallery photo" onClick={e=>e.stopPropagation()}/></div>}
     {expanded==="class-filter"&&<div className="menu-backdrop" onClick={()=>setExpanded(null)}><section className="native-menu payment-dialog" role="dialog" aria-modal="true" aria-label="Class filters" onClick={e=>e.stopPropagation()}><h2>Class types</h2>{["All Classes","Private Classes","Semi Private Classes","Group Classes"].map(c=><button key={c} onClick={()=>{setChoice(v=>({...v,classType:c}));setExpanded(null);}}>{c}</button>)}<button onClick={()=>setExpanded(null)}>Close</button></section></div>}
