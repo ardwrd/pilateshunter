@@ -25,7 +25,9 @@ jobs:
           fi
       - name: Import approved frontend assets
         run: |
-          if test -f frontend-data.zip; then
+          if test -f frontend-data-R02-image-fix.zip; then
+            unzip -o frontend-data-R02-image-fix.zip -d .
+          elif test -f frontend-data.zip; then
             unzip -o frontend-data.zip -d .
           fi
           node scripts/validate-design.mjs
