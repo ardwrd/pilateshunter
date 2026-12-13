@@ -29,6 +29,7 @@ jobs:
             unzip -o frontend-data.zip -d .
           fi
           node scripts/validate-design.mjs
+          node scripts/fix-homepage-baselines.mjs
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: npm run typecheck

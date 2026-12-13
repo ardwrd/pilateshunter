@@ -151,7 +151,7 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
         {design.nodes.map((n,i)=>render(n,i,"main"))}
         {heroData&&route==="homepage"&&isMobile&&<div className="hero-replacement" style={{width:heroData.width,height:heroData.height}}>{heroData.nodes.map((n,i)=>render(n,i,"hero"))}</div>}
         {isMobile&&mobile&&mobile.width<700&&!route.includes("drawer")&&<button type="button" aria-label="Open navigation" className="mobile-menu-button" onClick={()=>setMenu("mobile")}>☰</button>}
-        {route==="homepage"&&<div className="hero-controls" style={isMobile?{top:630,left:20}:{top:642,right:80}}>{[0,1,2].map(i=><button key={i} type="button" aria-label={"Hero "+(i+1)} onClick={()=>void goHero(i)} className={hero===i?"selected":""}>{i+1}</button>)}</div>}
+        {route==="homepage"&&!isMobile&&<><button type="button" className="hero-hit-target" style={{left:1254,top:641,width:50,height:50}} aria-label="Previous hero" onClick={()=>void goHero((hero+2)%3)}/><button type="button" className="hero-hit-target" style={{left:1310,top:641,width:50,height:50}} aria-label="Next hero" onClick={()=>void goHero((hero+1)%3)}/></>}
       </form>
     </div>
     {menu&&<div className="menu-backdrop" onClick={()=>setMenu(null)}><nav className={"native-menu"+(menu==="mobile"?" drawer":"")} aria-label="Main navigation" onClick={e=>e.stopPropagation()}><button className="close" type="button" aria-label="Close navigation" onClick={()=>setMenu(null)}>×</button>
