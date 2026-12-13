@@ -9,7 +9,7 @@ const reasons=[
 const classes=[
  {title:"Private Class",slug:"private",img:"989a05aaff62f9f10d57",tags:["1 pax","Session","Tailored"],body:"One-to-one Pilates with an instructor, tailored to your individual goals, schedule and movement needs."},
  {title:"Semi Private Class",slug:"semi-private",img:"062ef666d0066d62239c",tags:["2–6","Session","Together"],body:"Train with your chosen partner or small group of up to six people, with a shared goal and an arranged schedule."},
- {title:"Group Class",slug:"group",img:"c909ea68e1d7da2de904",tags:["Max. 6 pax","Session","Scheduled"],body:"Join a scheduled class of up to six participants and enjoy Pilates together in a supportive studio environment."}
+ {title:"Group Class",slug:"group",img:"c909ea68e1d7da2de904",tags:["Max 6 pax","Session","Scheduled"],body:"Join a scheduled class of up to six participants and enjoy Pilates together in a supportive studio environment."}
 ];
 const posts=[
  {title:"Top 7 Benefits of Regular Pilates Practice",slug:"benefits",img:"50e21d329fd9a0f0dace",body:"Learn how a consistent Pilates routine can enhance your strength, flexibility, and overall well-being both in and out of the studio. From reducing stress to boosting core stability, discover more."},
