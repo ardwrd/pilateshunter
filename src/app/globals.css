@@ -8,7 +8,8 @@ button{cursor:pointer}
 .design-frame{position:relative;margin-inline:auto;overflow:hidden}
 .design-stage{position:absolute;left:0;top:0;transform-origin:top left;overflow:hidden;background:white;isolation:isolate}
 .design-group{position:absolute;inset:0;transform-origin:0 0;pointer-events:none}
-.design-group>*{pointer-events:auto}
+/* Full-canvas SVG groups must never intercept the active controls below. */
+.design-group,.design-vector,.decoration,.design-text{pointer-events:none!important}
 .design-element{position:absolute;margin:0;padding:0;border:0;transform-origin:0 0}
 .design-vector{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .decoration{pointer-events:none}
@@ -58,3 +59,33 @@ button{cursor:pointer}
 
 .hero-hit-target{position:absolute;z-index:3;background:transparent;border:0;border-radius:50%;cursor:pointer}.hero-hit-target:focus-visible{outline:2px solid #8d1825;outline-offset:3px}
 .design-link,.design-input{white-space:pre;max-width:none}
+
+/* Shared interaction system — preserve approved geometry. */
+.design-frame{animation:route-in 240ms cubic-bezier(.2,.75,.25,1) both}
+.design-target,.design-link,.design-input,.design-check-label,.design-photo,.hero-hit-target{pointer-events:auto}
+.design-link{transition:opacity 160ms ease,filter 160ms ease,box-shadow 220ms cubic-bezier(.2,.75,.25,1),background-color 180ms ease;cursor:pointer}
+.design-target{display:block;isolation:isolate;text-decoration:none!important}
+.target-label{position:absolute;pointer-events:none;white-space:pre}
+.design-target:hover,.hero-hit-target:hover{box-shadow:0 0 0 2px #8d18254a,0 4px 16px #201c1d15;background-color:#8d182508}
+.design-target:active,.hero-hit-target:active{box-shadow:inset 0 0 0 2px #8d182570;filter:brightness(.9);opacity:.82}
+.design-link:not(.design-target)::before{content:"";position:absolute;inset:-6px -8px;border-radius:6px}
+.design-target.active-control{box-shadow:inset 0 0 0 2px #8d1825;text-decoration:none}
+.design-input{transition:box-shadow 180ms ease,background-color 180ms ease;max-width:none;white-space:normal}
+.design-input:focus{outline:none!important;box-shadow:inset 0 0 0 2px #8d1825;background-color:#fff}
+.design-check-label{cursor:pointer}
+.design-check-label input{position:absolute;right:calc(100% + 10px);top:0;appearance:auto;width:18px;height:18px;accent-color:#8d1825;cursor:pointer}
+.hero-replacement{pointer-events:none;z-index:1;animation:hero-in 320ms cubic-bezier(.2,.75,.25,1) both}
+.hero-canvas{position:absolute;left:0;top:0;pointer-events:none}
+.hero-hit-target{z-index:5;transition:box-shadow 180ms ease,background-color 180ms ease;touch-action:manipulation}
+.native-menu{animation:panel-in 220ms cubic-bezier(.2,.75,.25,1) both}
+.native-menu.drawer{animation:slide-in 280ms cubic-bezier(.2,.75,.25,1) both}
+.native-menu a,.native-menu summary,.payment-dialog button{transition:background-color 180ms ease,color 180ms ease,transform 160ms ease}
+.native-menu a:hover,.native-menu summary:hover{background:#faf5f5;border-radius:6px}
+.native-menu a:active,.payment-dialog button:active{transform:scale(.98)}
+.demo-toast{animation:toast-in 220ms cubic-bezier(.2,.75,.25,1) both}
+.lightbox img{animation:panel-in 240ms cubic-bezier(.2,.75,.25,1) both}
+@keyframes route-in{from{opacity:.35;translate:0 5px}to{opacity:1;translate:0 0}}
+@keyframes hero-in{from{opacity:.2;translate:6px 0}to{opacity:1;translate:0 0}}
+@keyframes panel-in{from{opacity:0;translate:0 -6px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+@keyframes toast-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
