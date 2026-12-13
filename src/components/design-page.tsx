@@ -1,5 +1,5 @@
 "use client";
-import React,{useState,useEffect,useRef,useCallback,createElement} from "react";
+import React,{useState,useEffect,useLayoutEffect,useRef,useCallback,createElement} from "react";
 import type {CSSProperties,FormEvent,ReactNode} from "react";
 import type {Screen,DesignNode,VectorNode} from "@/lib/design";
 import {assetPath} from "@/lib/asset-path";
@@ -29,7 +29,6 @@ const menus:Record<string,[string,string][]>={
  "about us":[["Our Background","our-background"],["Our Approach","our-approach"],["Articles","article-list"],["FAQ","faq"]],
  "classes":[["All Classes","class-list"],["Private Class","class-details"],["Semi Private Class","class-details?type=semi-private"],["Group Class","class-details?type=group"],["Class Schedule","unified-schedule-day-view?category=classes"],["Studio Policy","studio-policy"]],
  "academy":[["About Academy","academy-landing-page"],["Instructor Training","instructor-training-list"],["Certification Programs","certification-programs"],["Workshops & Events","workshop-event-landing-page"],["Training Schedule","unified-schedule-day-view?category=academy"],["Student Activities","student-activities"],["Student Directory","student-directory"]],
- "schedule":[["All Activities","unified-schedule-day-view"],["Studio Classes","unified-schedule-day-view?category=classes"],["Academy & Certification","unified-schedule-day-view?category=academy"],["Workshops","unified-schedule-day-view?category=workshops"],["Special Events","unified-schedule-day-view?category=events"]]
 };
 const menuTitles:Record<string,string>={"about us":"EXPLORE ABOUT US","classes":"EXPLORE CLASSES","academy":"EXPLORE ACADEMY","schedule":"VIEW SCHEDULE"};
 const menuLeft:Record<string,number>={"about us":372,"classes":486,"academy":586,"schedule":700};
@@ -62,7 +61,7 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   const [participant,setParticipant]=useState(true);
   const [heroBusy,setHeroBusy]=useState(false);
   useEffect(()=>{setReview(new URLSearchParams(window.location.search).has("review"));},[]);
-  const [width,setWidth]=useState(1440);
+  const [width,setWidth]=useState(0);
   const [menu,setMenu]=useState<string|null>(null);
   const [drawerSection,setDrawerSection]=useState<string|null>(null);
   const [menuExit,setMenuExit]=useState(false);
@@ -82,6 +81,16 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   useEffect(()=>()=>{if(closeTimer.current)clearTimeout(closeTimer.current);},[]);
   useEffect(()=>{if(menu!=="mobile")return;const saved=document.body.style.overflow;document.body.style.overflow="hidden";return()=>{document.body.style.overflow=saved;};},[menu]);
   useEffect(()=>{if(!menu)return;const handler=(e:KeyboardEvent)=>{if(e.key==="Escape"){e.preventDefault();closeMenu();}};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler);},[menu]);
+  useEffect(()=>{
+    if(!menu||menu==="mobile")return;
+    const dismiss=()=>{if(closeTimer.current)clearTimeout(closeTimer.current);setMenu(null);setMenuExit(false);setDrawerSection(null);};
+    const outside=(e:PointerEvent)=>{const target=e.target;if(target instanceof Element&&!target.closest(".approved-dropdown")&&!target.closest("[aria-haspopup=menu]"))dismiss();};
+    window.addEventListener("scroll",dismiss,{passive:true});
+    window.addEventListener("wheel",dismiss,{passive:true});
+    window.addEventListener("resize",dismiss,{passive:true});
+    document.addEventListener("pointerdown",outside);
+    return()=>{window.removeEventListener("scroll",dismiss);window.removeEventListener("wheel",dismiss);window.removeEventListener("resize",dismiss);document.removeEventListener("pointerdown",outside);};
+  },[menu]);
   const [message,setMessage]=useState("");
   const [photo,setPhoto]=useState<string|null>(null);
   const [qty,setQty]=useState(route==="registration-two-participants"?2:1);
@@ -110,11 +119,17 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   const [faqOpen,setFaqOpen]=useState<string|null>(null);
   const [expanded,setExpanded]=useState<string|null>(null);
   const [heroData,setHeroData]=useState<Screen|null>(null);
-  useEffect(()=>{const el=host.current;if(!el)return;const obs=new ResizeObserver(([e])=>setWidth(e.contentRect.width));obs.observe(el);return()=>obs.disconnect();},[]);
+  useLayoutEffect(()=>{
+    const el=host.current;if(!el)return;
+    const measure=()=>{const next=el.clientWidth;if(next>0)setWidth(old=>old===next?old:next);};
+    measure();
+    const obs=new ResizeObserver(measure);obs.observe(el);
+    return()=>obs.disconnect();
+  },[]);
   useEffect(()=>{const fn=(e:KeyboardEvent)=>{if(e.key==="Escape"){setPhoto(null);setExpanded(null);setMessage("");}};document.addEventListener("keydown",fn);return()=>document.removeEventListener("keydown",fn);},[]);
-  const isMobile=width<768;
+  const isMobile=width>0&&width<768;
   const design=(isMobile?mobile||desktop:desktop||mobile)!;
-  const scale=Math.min(width/design.width,design.width<700?1.25:1);
+  const scale=Math.min((width||design.width)/design.width,design.width<700?1.25:1);
   const stageWidth=design.width*scale;
   const go=useCallback((r:string)=>{if(routes.includes(r.split("?")[0])){setMenu(null);router.push(localPath(r));}else setMessage("This preview uses the supplied sample content.");},[routes,router]);
   const goHero=(i:number)=>setHero((i+3)%3);
@@ -201,7 +216,13 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   function render(n:DesignNode,i:number,prefix:string,siblings:DesignNode[]=design.nodes,canvas:Screen=design,passive=false):ReactNode{
     const id=prefix+"-"+i, s=n.s||{};
     if(n.t==="group")return <div key={id} className="design-group" style={s}>{n.c?.map((x,j)=>render(x,j,id,n.c||[],canvas,passive))}</div>;
-    if(n.t==="vector"&&n.v)return <svg key={id} aria-hidden="true" className="design-vector" viewBox={`0 0 ${canvas.width} ${canvas.height}`}><g fill="none">{vector(n.v,0)}</g></svg>;
+    if(n.t==="vector"&&n.v){
+      // Header Schedule is a direct link; remove its original adjacent chevron only.
+      const prev=siblings[i-1];
+      const tr=n.v.a?.transform||"";
+      const match=tr.match(/translate\(\s*([\d.]+)[ ,]+([\d.]+)/);
+      if(prev?.t==="text"&&key(prev.text||"")==="schedule"&&(prev.y??100)<90&&match&&Number(match[2])<72&&Number(match[1])>=Number(prev.x??0)&&Number(match[1])-Number(prev.x??0)<120)return null;
+      return <svg key={id} aria-hidden="true" className="design-vector" viewBox={`0 0 ${canvas.width} ${canvas.height}`}><g fill="none">{vector(n.v,0)}</g></svg>;}
     if(n.t==="rect")return <div key={id} className="design-element decoration" style={s}/>;
     if(n.t==="image"&&n.src){
       const src=assetPath(n.src);
@@ -260,8 +281,8 @@ export function DesignPage({route,desktop,mobile,routes}:{route:string;desktop:S
   const filterIndex=design.nodes.findIndex(n=>n.t==="group"&&n.id==="activity-filter-open");
   const modalIndex=overlayIndex>=0?overlayIndex:interactionIndex>=0?interactionIndex:filterIndex;
   const modalPreview=modalIndex>=0;
-  return <main ref={host} className="design-host">
-    <div className="design-frame" style={{width:stageWidth,height:design.height*scale}}>
+  return <main ref={host} className="design-host" data-layout-ready={width>0?"true":"false"}>
+    <div className="design-frame" style={{width:stageWidth,height:design.height*scale,visibility:width>0?"visible":"hidden"}}>
       <form onSubmit={submit} className="design-stage" style={{width:design.width,height:design.height,transform:`scale(${scale})`}}>
         {design.nodes.map((n,i)=>render(n,i,"main",design.nodes,design,modalPreview&&i<modalIndex))}
         {heroData&&route==="homepage"&&<div key={hero+"-"+isMobile} className="hero-replacement" style={{width:heroData.width,height:isMobile?682:720,clipPath:`inset(${isMobile?72:88}px 0 0 0)`}}><div className="hero-canvas" style={{width:heroData.width,height:heroData.height}}>{heroData.nodes.map((n,i)=>render(n,i,"hero",heroData.nodes,heroData))}</div></div>}

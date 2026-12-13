@@ -60,7 +60,7 @@ button{cursor:pointer}
 .design-link,.design-input{white-space:pre;max-width:none}
 
 /* Shared interaction system — preserve approved geometry. */
-.design-frame{animation:route-in 240ms cubic-bezier(.2,.75,.25,1) both}
+.design-frame{animation:none}
 .design-target,.design-link,.design-input,.design-check-label,.design-photo,.hero-hit-target{pointer-events:auto}
 .design-link{transition:opacity 160ms ease,filter 160ms ease,box-shadow 220ms cubic-bezier(.2,.75,.25,1),background-color 180ms ease;cursor:pointer}
 .design-target{display:block;isolation:isolate;text-decoration:none!important}
@@ -147,3 +147,12 @@ button{cursor:pointer}
 /* Selection feedback stays on the selected control, without changing layout. */
 .design-link.active-control{outline:1px solid #8d1825;outline-offset:3px;border-radius:5px;transition:outline-color 180ms ease,background-color 180ms ease}
 .design-input:focus-visible{caret-color:#8d1825}
+
+/* Stable first paint and navigation: never animate the full document. */
+html{scrollbar-gutter:stable;overflow-x:clip}
+.design-host{overflow-x:clip}
+.design-frame{animation:none!important;translate:none;overflow:clip}
+.design-host[data-layout-ready="false"] .design-frame{visibility:hidden}
+.nav-popover-layer{pointer-events:none}
+.nav-popover-layer .approved-dropdown{pointer-events:auto}
+.nav-popover-layer.closing .approved-dropdown{pointer-events:none}

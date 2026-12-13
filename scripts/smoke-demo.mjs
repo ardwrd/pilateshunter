@@ -19,8 +19,7 @@ await check("homepage clipped CTA is clickable",async()=>{
 });
 await check("desktop schedule menu reaches calendar",async()=>{
  await nav(desktop);
- await desktop.getByRole("button",{name:"Schedule",exact:true}).first().click({timeout:5000});
- await desktop.locator(".approved-dropdown").getByRole("link",{name:"All Activities",exact:true}).click({timeout:5000});
+ await desktop.getByRole("link",{name:"Schedule",exact:true}).first().click({timeout:5000});
  await desktop.waitForURL("**/unified-schedule-day-view/");
  await desktop.getByRole("link",{name:"Month",exact:true}).first().click({timeout:5000});
  await desktop.waitForURL(u=>u.pathname==="/unified-schedule-month-view/");
@@ -76,6 +75,33 @@ await check("contact enquiry required fields and confirmation",async()=>{
  await desktop.getByRole("checkbox",{name:/I agree to the Privacy Policy/}).check({timeout:5000});
  await desktop.getByRole("button",{name:"Send Message",exact:true}).click({timeout:5000});
  await desktop.waitForURL("**/contact-success/",{timeout:5000});
+});
+
+await check("desktop dropdown closes when page scrolls",async()=>{
+ await nav(desktop);
+ await desktop.getByRole("button",{name:"Classes",exact:true}).first().click({timeout:5000});
+ await desktop.locator(".approved-dropdown").waitFor();
+ await desktop.evaluate(()=>window.scrollTo(0,400));
+ await desktop.locator(".approved-dropdown").waitFor({state:"detached",timeout:5000});
+});
+await check("mobile Schedule is direct link",async()=>{
+ await nav(mobile);
+ await mobile.getByRole("button",{name:"Open navigation"}).click({timeout:5000});
+ await mobile.locator(".approved-drawer").getByRole("link",{name:"Schedule",exact:true}).click({timeout:5000});
+ await mobile.waitForURL(u=>u.pathname==="/unified-schedule-day-view/");
+});
+await check("refresh uses stable measured layout on desktop and mobile",async()=>{
+ for(const p of [desktop,mobile]){
+  await nav(p);
+  await p.reload();
+  await p.locator('.design-host[data-layout-ready="true"]').waitFor();
+  const before=await p.locator(".design-frame").boundingBox();
+  await p.waitForTimeout(400);
+  const after=await p.locator(".design-frame").boundingBox();
+  if(!before||!after||Math.abs(before.width-after.width)>1||Math.abs(before.height-after.height)>1||Math.abs(before.x-after.x)>1)throw Error("Layout changed after refresh");
+  const animation=await p.locator(".design-frame").evaluate(e=>getComputedStyle(e).animationName);
+  if(animation!=="none")throw Error("Full-page animation still enabled");
+ }
 });
 
 await browser.close();
