@@ -6,8 +6,8 @@ import {Action,Icon,Photo} from "./ui";
 const nav=[
  {label:"Home",href:"/"},
  {label:"About Us",href:"/our-background/",items:[["Our Background","/our-background/"],["Our Approach","/our-approach/"],["Articles","/articles/"],["FAQ","/faq/"]]},
- {label:"Classes",href:"/classes/",items:[["All Classes","/classes/"],["Private Class","/classes/private/"],["Semi Private Class","/classes/semi-private/"],["Group Class","/classes/group/"],["Class Schedule","/schedule/"],["Studio Policy","/studio-policy/"]]},
- {label:"Academy",href:"/academy/",items:[["About Academy","/academy/"],["Instructor Training","/instructor-training/"],["Certification Programs","/certification/"],["Workshops & Events","/workshops/"],["Training Schedule","/schedule/"],["Student Activities","/student-activities/"],["Student Directory","/student-directory/"]]},
+ {label:"Classes",href:"/classes/",items:[["All Classes","/classes/"],["Private Class","/classes/private/"],["Semi Private Class","/classes/semi-private/"],["Group Class","/classes/group/"],["Class Schedule","/class-schedule/"],["Studio Policy","/studio-policy/"]]},
+ {label:"Academy",href:"/academy/",items:[["About Academy","/academy/"],["Instructor Training","/instructor-training/"],["Certification Programs","/certification/"],["Workshops & Events","/workshops/"],["Training Schedule","/schedule/?type=Academy%20%26%20Certification"],["Student Activities","/student-activities/"],["Student Directory","/student-directory/"]]},
  {label:"Schedule",href:"/schedule/"},
  {label:"Instructors",href:"/instructors/"},
  {label:"Locations",href:"/locations/"},
