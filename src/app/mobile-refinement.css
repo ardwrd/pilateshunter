@@ -68,3 +68,37 @@
 .wf-page .ws-trainer>.action{grid-column:1}
 .wf-page .ws-card .ac-card-body>strong{font-size:24px}
 }
+
+/* M01: measured original 390px mobile SVG header and footer.
+   Retain approved flat Option A instead of the older boxed drawer. */
+@media(max-width:960px){
+ .site-header{height:72px}
+ .site-header .header-inner{display:flex;justify-content:flex-start;gap:8px}
+ .site-header .brand{flex:0 0 112px;width:112px}
+ .site-header .brand img{width:112px;height:47px}
+ .site-header .header-book{display:inline-flex;order:1;margin-left:auto;flex:0 0 116px;width:116px;min-width:116px;height:44px;padding:0 8px;font-size:13px;font-weight:700}
+ .site-header .small-nav{order:2;flex:0 0 44px;width:44px;min-height:44px;height:44px;padding:0;gap:0}
+ .mobile-menu-label{display:none}
+ .mobile-menu-icon{width:24px;height:24px}
+ .site-header .main-nav,.site-header .main-nav.expanded{max-height:calc(100dvh - 72px);padding:24px 20px 28px;gap:2px}
+ .site-header .main-nav .nav-link{min-height:48px;padding:12px 14px;font-weight:500}
+ .site-header .main-nav .nav-link.current,.site-header .main-nav .nav-link.active{font-weight:700}
+ .site-header .main-nav .dropdown-content{padding-inline:28px 14px}
+ .site-header .main-nav .dropdown a{font-size:13px;line-height:20px;min-height:44px;padding:10px 0}
+ .site-header .mobile-nav-book{height:48px;font-size:13px;font-weight:700}
+ .footer{min-height:598px;padding:28px 0 20px;color:#F4E5E7}
+ .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;row-gap:24px;padding-bottom:24px;min-height:0}
+ .footer-brand{grid-column:1/-1}
+ .footer-brand img{width:132px;height:55px}
+ .footer-grid .footer-brand p{font-size:14px;line-height:21px;margin-top:12px}
+ .footer-brand p br{display:none}
+ .footer-grid h2{font-size:15px;line-height:21px;margin:0 0 10px}
+ .footer-grid>div:not(.footer-brand) a{font-size:13px;line-height:20px;margin-bottom:6px;max-width:100%}
+ .footer-grid>div:not(.footer-brand) a:last-child{margin-bottom:0}
+ .footer-bottom{border-color:#B7767E;padding-top:20px;font-size:11px}
+}
+@media(max-width:359px){
+ .site-header .brand{flex-basis:96px;width:96px}
+ .site-header .brand img{width:96px}
+ .site-header .header-book{width:108px;min-width:108px;flex-basis:108px}
+}
