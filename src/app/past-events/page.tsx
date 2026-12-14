@@ -1,0 +1,1 @@
+import {WorkshopList} from "@/components/workshop-directory";export default function Page(){return <WorkshopList past/>}

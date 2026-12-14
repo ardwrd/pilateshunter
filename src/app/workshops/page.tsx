@@ -1,0 +1,1 @@
+import {WorkshopLanding} from "@/components/workshop-directory";export default function Page(){return <WorkshopLanding/>}
