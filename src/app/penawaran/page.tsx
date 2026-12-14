@@ -141,7 +141,7 @@ export default function PenawaranPage() {
         <p className="eyebrow">03 / TERMS &amp; SUPPORT</p>
         <h2>Ketentuan &amp; Dukungan</h2>
         <div className="proposal-terms">
-          <div><h3>Termasuk dalam penawaran</h3><ul><li>Implementasi berdasarkan desain dan ruang lingkup yang disepakati, termasuk pembangunan ulang backend, database, sistem booking dan pembayaran baru.</li><li>Penyesuaian tampilan desktop, tablet dan mobile, pengujian serta pelatihan admin.</li><li>Integrasi satu payment gateway sesuai kebutuhan yang disepakati.</li><li>Source code dan akses website diserahkan setelah pelunasan.</li><li>Garansi pengembangan selama 90 hari sejak serah terima website.</li></ul></div>
+          <div><h3>Termasuk dalam penawaran</h3><ul><li>Implementasi berdasarkan desain dan ruang lingkup yang disepakati, termasuk pembangunan ulang backend, database, sistem booking dan pembayaran baru.</li><li>Penyesuaian tampilan desktop, tablet dan mobile, pengujian serta pelatihan admin.</li><li>Integrasi satu payment gateway sesuai kebutuhan yang disepakati.</li><li>Source code dan akses website diserahkan setelah pelunasan.</li><li>Garansi pengembangan selama 90 hari sejak serah terima website serta perbaikan gratis untuk bug yang terbukti berasal dari kesalahan development Astakula.</li></ul></div>
           <div><h3>Ketentuan &amp; biaya terpisah</h3><ul><li>Domain, hosting dan akun pihak ketiga menjadi milik Pilates Hunter. Biaya infrastruktur, API berbayar dan lisensi pihak ketiga tidak termasuk biaya pengembangan.</li><li>Akun merchant payment gateway atas nama perusahaan Pilates Hunter. Dana transaksi masuk langsung ke rekening perusahaan sesuai ketentuan penyedia layanan, bukan melalui Astakula.</li><li>Biaya transaksi payment gateway mengikuti tarif penyedia layanan dan menjadi tanggung jawab klien.</li><li>Fitur tambahan di luar ruang lingkup dikenakan biaya terpisah setelah persetujuan klien.</li></ul></div>
         </div>
       </section>
@@ -154,13 +154,13 @@ export default function PenawaranPage() {
             <article className="proposal-cost-card">
               <h3>Garansi Pengembangan</h3>
               <dl><div><dt>90 hari sejak serah terima</dt><dd>Termasuk</dd></div></dl>
-              <p>Perbaikan kesalahan pemrograman, tampilan atau fungsi yang tidak sesuai dengan ruang lingkup pekerjaan, termasuk kesalahan implementasi integrasi, tidak dikenakan biaya selama masa garansi.</p>
-              <p>Perbaikan dalam garansi tidak mengurangi alokasi waktu maintenance.</p>
+              <p>Selama 90 hari sejak serah terima, perbaikan kesalahan pemrograman, tampilan atau fungsi yang tidak sesuai dengan ruang lingkup pekerjaan, termasuk kesalahan implementasi integrasi, tidak dikenakan biaya. Setelah masa garansi, perbaikan bug yang terbukti berasal dari kesalahan development awal Astakula tetap tidak dikenakan biaya.</p>
+              <p>Perbaikan bug akibat kesalahan development tidak mensyaratkan langganan Maintenance & Technical Support dan tidak mengurangi alokasi waktu maintenance.</p>
             </article>
             <article className="proposal-cost-card">
               <h3>Maintenance &amp; Technical Support</h3>
               <dl><div><dt>Opsional</dt><dd>Rp100.000/bulan</dd></div><div><dt>Alokasi teknis</dt><dd>12 jam/tahun</dd></div></dl>
-              <p>Layanan opsional untuk menjaga website tetap terawat, mendukung kebutuhan visual banner, serta membantu pengelolaan server dan layanan pendukung website.</p><p>Alokasi penanganan teknis dan permintaan desain banner maksimal 12 jam per tahun secara kumulatif. Monitoring berkala bersifat preventif, bukan layanan siaga 24 jam.</p>
+              <p>Layanan opsional untuk menjaga website tetap terawat, mendukung kebutuhan visual banner, serta membantu pengelolaan server dan layanan pendukung website. Biaya bulanan bukan biaya perbaikan bug akibat kesalahan development Astakula.</p><p>Alokasi penanganan teknis dan permintaan desain banner maksimal 12 jam per tahun secara kumulatif. Monitoring berkala bersifat preventif, bukan layanan siaga 24 jam.</p>
             </article>
           </div>
           <div className="proposal-scope">
@@ -169,7 +169,7 @@ export default function PenawaranPage() {
             <article><FontAwesomeIcon icon={faServer} fixedWidth aria-hidden="true"/><h3>Server Monitoring &amp; Management</h3><p>Monitoring berkala ketersediaan website dan penggunaan CPU, RAM serta penyimpanan server; pengelolaan konfigurasi dasar, pembaruan keamanan minor, backup database bulanan, dan penanganan ringan gangguan server sesuai akses yang tersedia.</p></article>
           </div>
           <div className="proposal-terms">
-            <div><h3>Penanganan di luar garansi</h3><p className="proposal-intro">Kendala di luar kesalahan pengembangan, seperti gangguan server, perubahan layanan pihak ketiga atau kesalahan pengoperasian, diperiksa terlebih dahulu dan ditangani sesuai cakupan serta alokasi maintenance. Biaya tambahan dikonfirmasi sebelum pekerjaan di luar cakupan dilakukan.</p></div>
+            <div><h3>Penanganan di luar garansi</h3><p className="proposal-intro">Penyebab kendala diperiksa terlebih dahulu. Bug akibat kesalahan development Astakula diperbaiki gratis. Gangguan server yang bukan akibat development, perubahan layanan pihak ketiga, perubahan kode oleh pihak lain atau kesalahan pengoperasian ditangani sesuai cakupan serta alokasi maintenance. Biaya tambahan dikonfirmasi sebelum pekerjaan di luar cakupan dilakukan.</p></div>
             <div><h3>Pekerjaan tambahan</h3><p className="proposal-intro">Perubahan besar API, pemulihan insiden berat, migrasi atau upgrade server besar, penambahan fitur, redesign halaman, produksi foto/video, desain kampanye di luar banner website, pengelolaan konten rutin selain banner, dan pekerjaan di luar alokasi waktu dikenakan biaya terpisah setelah persetujuan klien. Biaya server, domain dan layanan pihak ketiga tetap ditanggung klien.</p></div>
           </div>
         </div>
