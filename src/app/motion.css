@@ -1,0 +1,11 @@
+/* Pilates Hunter Motion System V1.0 — Reptilezoy Motion V1.4 parity.
+   Static content remains visible with no JS or reduced motion. */
+:root{--ph-motion-entrance:850ms;--ph-motion-stagger:85ms;--ph-motion-distance:8px;--ph-motion-reveal-ease:cubic-bezier(.42,0,.28,1)}
+@keyframes ph-soft-reveal{from{opacity:0;transform:translate3d(0,var(--ph-motion-distance),0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(prefers-reduced-motion:no-preference){
+ [data-ph-reveal="pending"]{opacity:0}
+ [data-ph-reveal="revealed"]{animation:ph-soft-reveal var(--ph-motion-entrance) var(--ph-motion-reveal-ease) backwards;animation-delay:var(--ph-reveal-delay,0ms)}
+ [data-ph-reveal="pending"]:focus-within,[data-ph-reveal="revealed"]:focus-within{opacity:1;transform:none;animation:none}
+}
+@media(prefers-reduced-motion:reduce){[data-ph-reveal]{opacity:1;transform:none;animation:none}}
+@media print{[data-ph-reveal]{opacity:1!important;transform:none!important;animation:none!important}}
