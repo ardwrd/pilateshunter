@@ -65,3 +65,39 @@
 /* Final browser capture polish: source registration section numerals are
    32px circles #F8ECEE with 14px bold #8D1825; leave stepper active state intact. */
 .bf-registration .bk-panel .bk-number{width:32px;height:32px;flex:0 0 32px;background:#f8ecee;color:var(--accent);border:0;font-size:14px;font-weight:700;line-height:1}
+
+/* M09 — actual mobile interaction source dimensions, after desktop overrides. */
+@media(max-width:960px){
+ .wf-list .ws-message-state{background:#FAF8F6;border:0;border-radius:12px;padding:18px 20px;align-items:stretch;justify-content:flex-start;text-align:left;min-height:268px;gap:0}
+ .wf-list .ws-message-state.ws-error-state{min-height:237px}
+ .wf-list .ws-state-icon{width:60px;height:60px;border-radius:16px;margin:0 auto 14px;font-size:26px}
+ .wf-list .ws-error-state .ws-state-icon{background:#FEF3F2;color:#B42318}
+ .wf-list .ws-message-state h3{font-size:21px;line-height:31px;margin:0 0 5px;overflow-wrap:break-word}
+ .wf-list .ws-message-state p{font-size:14px;line-height:21px;margin:0}
+ .wf-list .ws-message-state button.action{width:100%;height:48px;min-height:48px;margin:auto 0 0;font-size:13px}
+ .wf-list .ws-loading-state{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:0;border:0;border-radius:0;min-height:0}
+ .wf-list .ws-skeleton{position:relative;height:315px;padding:12px;border-radius:12px;gap:0;min-width:0}
+ .wf-list .ws-skeleton:nth-child(n+3){display:none}
+ .wf-list .ws-skeleton span{margin-left:4px;max-width:calc(100% - 8px);border-radius:4px}
+ .wf-list .ws-skeleton span:first-child{width:100%;max-width:100%;height:158px;margin:0;border-radius:12px}
+ .wf-list .ws-skeleton span:nth-child(2){width:95px;height:22px;border-radius:11px;margin-top:15px;background:#E9E5E5}
+ .wf-list .ws-skeleton span:nth-child(3){width:265px;height:16px;margin-top:14px;background:#E9E5E5}
+ .wf-list .ws-skeleton span:nth-child(4){width:194px;height:12px;margin-top:11px}
+ .wf-list .ws-skeleton span:nth-child(5){width:calc(100% - 8px);height:28px;border-radius:14px;margin-top:14px}
+ .wf-list .m05-filter-sheet[open]{min-height:min(481px,calc(100dvh - 24px))}
+ .wf-list .m05-filter-sheet form{gap:14px}
+ .wf-list .m05-sheet-head h2{font-size:22px;line-height:28px}
+ .bf-payment.bk-page .bk-modal[open]{min-height:min(357px,calc(100dvh - 24px))}
+ .bf-payment.bk-page .bk-modal-change[open]{min-height:min(446px,calc(100dvh - 24px))}
+ :is(.bf-payment.bk-page .bk-modal,.sf-contact.sf-page .ed-message-dialog)[open]::before{content:"";display:block;width:36px;height:4px;background:#D7CDD0;border-radius:2px;margin:9px auto 0}
+ .bf-payment.bk-page .bk-modal .ed-modal-head,.sf-contact.sf-page .ed-message-dialog .ed-modal-head{padding-top:8px}
+ .bf-payment.bk-page .bk-modal .ed-result-icon,.sf-contact.sf-page .ed-message-dialog .ed-result-icon{width:54px;height:54px;border-radius:15px;margin:0;font-size:25px}
+ .bf-payment.bk-page .bk-modal .ed-result-icon.failed,.sf-contact.sf-page .ed-message-dialog .ed-result-icon.error{background:#FEF3F2;color:#B42318}
+ .bf-payment.bk-page .bk-modal:not(.bk-modal-change) .ed-modal-body,.sf-contact.sf-page .ed-message-dialog .ed-modal-body{text-align:left}
+ .bf-payment.bk-page .bk-modal:not(.bk-modal-change) .ed-modal-body h2{margin:12px 0 6px}
+ .sf-contact.sf-page .ed-message-dialog .ed-modal-body h2{margin:10px 0 6px}
+ .bf-registration.bk-page .bk-panel .bk-number{width:auto;height:auto;flex:0 0 auto;background:none;color:var(--ink);font-size:20px;line-height:26px}
+ .bf-registration.bk-page .bk-participant h3{font-size:18px;line-height:24px}
+ .sf-faq .ed-faq-item>button{padding:14px 20px}
+ .sf-faq .ed-faq-answer p{margin-inline:20px}
+}

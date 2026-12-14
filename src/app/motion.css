@@ -23,3 +23,28 @@
 @media(hover:hover) and (pointer:fine){
  .footer .footer-grid a:hover span:after{transform:none;opacity:1}
 }
+
+/* Mobile press feedback: no sticky hover transform or geometry shifts. */
+@media(max-width:960px) and (pointer:coarse){
+ :is(main,header,footer) :is(a,button,input,select,textarea){-webkit-tap-highlight-color:transparent}
+ :is(main,header,footer) :is(a,button){touch-action:manipulation}
+ :is(main,header,footer) :is(a,button):active:not(:disabled){filter:brightness(.95);transition-duration:var(--press)}
+ .site-header .main-nav :is(.nav-link,.dropdown a):active{filter:none;color:var(--accent)}
+ .footer a:active{filter:none;opacity:.8}
+ .wf-gallery .ws-gallery-photo:hover img{transform:none}
+ .action:active,.icon-button:active:not(:disabled){transform:none}
+}
+@media(max-width:960px){
+ html:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
+ dialog[open]{overscroll-behavior:contain}
+}
+@keyframes ph-mobile-sheet-in{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes ph-mobile-backdrop-in{from{opacity:0}to{opacity:1}}
+@media(max-width:960px) and (prefers-reduced-motion:no-preference){
+ :is(.m05-filter-sheet,.m07-filter-sheet,.bk-modal,.cal-modal,.sf-contact .ed-message-dialog)[open]{animation:ph-mobile-sheet-in 260ms var(--panel-ease) both}
+ :is(.m05-filter-sheet,.m07-filter-sheet,.bk-modal,.cal-modal,.sf-contact .ed-message-dialog)[open]::backdrop{animation:ph-mobile-backdrop-in 200ms var(--ease) both}
+}
+@media(prefers-reduced-motion:reduce){
+ .ws-skeleton span,.bk-page .bk-modal .ed-result-icon.checking svg{animation:none}
+ .site-header .main-nav,.site-header .main-nav .dropdown,.ed-faq-answer,.mobile-menu-icon i{transition:none!important}
+}
