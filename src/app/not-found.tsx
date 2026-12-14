@@ -1,0 +1,1 @@
+import {MissingPage} from "@/components/editorial";export default function NotFound(){return <MissingPage/>}

@@ -1,0 +1,1 @@
+import {Contact} from "@/components/support";export default function Page(){return <Contact/>}

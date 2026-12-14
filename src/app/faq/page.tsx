@@ -1,0 +1,1 @@
+import {FAQ} from "@/components/support";export default function Page(){return <FAQ/>}

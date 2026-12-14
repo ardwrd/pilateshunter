@@ -1,0 +1,1 @@
+import {ArticleList} from "@/components/support";export default function Page(){return <ArticleList/>}

@@ -1,0 +1,1 @@
+import {LegalPage} from "@/components/editorial";import {legal} from "@/lib/editorial";export default function Page(){return <LegalPage item={legal["privacy-policy"]}/>}
