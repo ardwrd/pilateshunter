@@ -1,0 +1,159 @@
+/* Pass 04: Training / Certification / Students. Scoped native fidelity rules.
+   Source viewBox 1440, normal-flow sizes with adaptive desktop breakpoints. */
+.af-page .ac-page-intro{background:#faf8f6}
+.af-page .ac-crumb{color:var(--accent);font-weight:500;line-height:22px}
+.af-page .ac-eyebrow{letter-spacing:1.5px}
+.af-page h1{letter-spacing:0}
+.af-page .ac-status{background:#e6f4ea;color:#17663a;font-size:12px;line-height:18px;height:28px;min-width:136px;font-weight:500;padding:0 12px;border-radius:14px}
+.af-page .ac-next{background:var(--accent);border:0;color:#fff;border-radius:16px;min-height:148px;padding:32px;gap:24px}
+.af-page .ac-next h2{font-size:28px;line-height:36px;margin:0 0 12px}
+.af-page .ac-next p{font-size:16px;line-height:24px;color:#f8ecee}
+.af-page .ac-next .action{width:204px;min-width:204px;height:48px;background:#fff;border-color:#fff;color:var(--accent);font-size:15px}
+.af-page .ac-next .action:hover{background:#f8ecee}
+.af-page .ac-filters input,.af-page .ac-filters select{border-radius:10px;height:48px}
+.af-page .ac-card{border-radius:16px;padding:11px}
+.af-page .ac-training-image .ac-status{top:12px;left:12px}
+.af-training-list .ac-training-image .ac-card-photo{height:172px;border-radius:14px}
+.af-training-list .ac-training .ac-card-body h3{min-height:0;font-size:19px;line-height:26px;margin:0;white-space:normal}
+.af-training-list .ac-training:first-child .ac-card-body h3{font-size:17px}
+.af-training-list .ac-training .ac-card-body strong{font-size:24px;line-height:32px;color:var(--accent)}
+.af-training-list .ac-training .ac-card-body p:not(.ac-eyebrow){font-size:15px;line-height:27px}
+.af-training-list .af-training-link{font-weight:600;font-size:15px;line-height:24px}
+.af-students .ac-status{min-width:106px}
+.af-students .ac-table-wrap{border-radius:14px}
+.af-students .ac-table td{color:var(--muted)}
+.af-students .ac-table td:first-child{color:var(--ink);font-weight:600}
+.af-students .ac-table th{color:var(--muted);font-weight:500}
+.af-students .ac-page-number{border-radius:50%;line-height:1}
+.af-activities .ac-activity-grid .ac-card-photo{height:190px;border-radius:12px}
+.af-activities .ac-activity-grid .ac-card-body h3{font-size:20px;line-height:28px}
+.af-activities .ac-activity-grid .ac-card-body p:not(.ac-eyebrow){font-size:14px;line-height:22px}
+.af-activities .ac-text-button{font-size:15px;line-height:24px}
+.af-certification .ac-content>.ac-three .ac-card-body .ac-eyebrow{font-size:28px;line-height:36px;font-weight:700;letter-spacing:0}
+.af-certification .ac-content>.ac-three .ac-card-body h3{font-size:25px;line-height:34px}
+.af-cert-feature{position:relative;isolation:isolate}
+.af-cert-feature:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax)}
+.af-cert-feature .ac-figure img{border-radius:14px}
+.af-cert-faq .ac-bordered{border-radius:12px}
+.af-cert-faq .ac-card-body h3{font-size:19px;line-height:26px}
+.af-cert-faq .ac-card-body p:not(.ac-eyebrow){font-size:15px;line-height:24px}
+.af-training-detail .ac-split h1 span{color:var(--ink)}
+.af-training-detail .ac-split figure img{border-radius:14px}
+.af-training-detail .ac-booking{border-radius:16px}
+.af-training-detail .ac-booking h2{color:var(--accent);font-size:33px;line-height:43px}
+.af-training-detail .ac-booking dt{color:var(--muted);font-size:14px}
+.af-training-detail .ac-booking dd{font-size:15px}
+.af-training-detail .ac-checklist li{color:var(--ink);border:0}
+.af-training-curriculum .ac-bordered{background:var(--soft);border:0;border-radius:14px}
+.af-training-curriculum .ac-agenda li{border:0}
+.af-training-next .ac-card{border-radius:14px}
+.af-training-next .ac-card-body>.ac-eyebrow{display:none}
+@media(min-width:1260px){
+.af-page:not(.af-training-detail) .ac-page-intro{height:290px;padding:32px 0 0}
+.af-page:not(.af-training-detail) .ac-page-intro .ac-crumb{margin:0 0 42px}
+.af-page:not(.af-training-detail) .ac-page-intro .ac-eyebrow{font-size:13px;line-height:20px;margin-bottom:20px}
+.af-page:not(.af-training-detail) .ac-page-intro h1{font-size:49px;line-height:64px}
+.af-page:not(.af-training-detail) .ac-page-intro .ac-lead{margin-top:10px;font-size:18px;line-height:28px}
+.af-page:not(.af-training-detail) .ac-content{padding-top:46px;padding-bottom:32px}
+.af-page .ac-content>.ac-section-title{margin-bottom:24px}
+.af-page .ac-section-title .ac-eyebrow{font-size:13px;line-height:20px;margin-bottom:18px}
+.af-page .ac-section-title h2{font-size:34px;line-height:44px;margin:0}
+.af-page .ac-filters{gap:16px;margin-bottom:24px}
+.af-training-list .ac-filters{grid-template-columns:minmax(0,394fr) minmax(0,252fr) minmax(0,252fr) minmax(0,334fr)}
+.af-students .ac-filters{grid-template-columns:minmax(0,488fr) minmax(0,270fr) minmax(0,220fr) minmax(0,254fr)}
+.af-activities .ac-filters{grid-template-columns:minmax(0,440fr) minmax(0,300fr) minmax(0,240fr) minmax(0,252fr)}
+.af-page .ac-results{margin:0 0 24px;min-height:24px;line-height:24px}
+.af-page .ac-three{column-gap:16px}
+.af-training-list .ac-three{row-gap:30px}
+.af-training-list .ac-training{min-height:470px}
+.af-training-list .ac-training .ac-card-body{min-height:0;padding:18px 12px 12px}
+.af-training-list .ac-training .ac-card-body .ac-eyebrow{line-height:18px;margin:0 0 12px}
+.af-training-list .ac-training .ac-card-body p:not(.ac-eyebrow){margin-top:12px}
+.af-training-list .ac-training .ac-card-body strong{margin-top:8px}
+.af-training-list .ac-training .ac-card-body strong+p{font-size:14px;line-height:22px;margin-top:0}
+.af-training-list .ac-training .af-training-link{margin-top:31px}
+.af-training-list .af-training-note{margin-top:10px;line-height:20px;font-size:12px}
+.af-training-list .ac-next{margin-top:20px}
+.af-students .ac-table{table-layout:fixed}
+.af-students .ac-table th,.af-students .ac-table td{padding:0 24px}
+.af-students .ac-table th{height:58px}
+.af-students .ac-table tbody tr{height:72px}
+.af-students .ac-table th:nth-child(1){width:23.125%}
+.af-students .ac-table th:nth-child(2){width:24.21875%}
+.af-students .ac-table th:nth-child(3){width:12.890625%}
+.af-students .ac-table th:nth-child(4){width:16.015625%}
+.af-students .ac-table th:nth-child(5){width:11.71875%}
+.af-students .ac-table th:nth-child(6){width:12.03125%;padding-left:18px}
+.af-students .ac-table td:last-child{padding-left:18px;padding-right:20px}
+.af-students .ac-table-wrap+.ac-results{margin:28px 0 0;min-height:44px}
+.af-students .ac-note{margin-top:20px;line-height:22px}
+.af-students .ac-next{margin-top:44px}
+.af-activities .ac-content{padding-top:44px!important}
+.af-activities .ac-filters{margin-bottom:40px}
+.af-activities .ac-activity-grid{row-gap:26px}
+.af-activities .ac-activity-grid .ac-card{min-height:354px}
+.af-activities .ac-activity-grid .ac-card-body{padding:14px 12px 12px}
+.af-activities .ac-activity-grid .ac-card-body .ac-eyebrow{margin-bottom:8px;line-height:18px}
+.af-activities .ac-activity-grid .ac-card-body h3{margin-bottom:0}
+.af-activities .ac-activity-grid .ac-card-body .ac-text-button{margin-top:22px}
+.af-activities .ac-note{margin-top:16px;line-height:22px}
+.af-activities .ac-next{margin-top:42px}
+.af-certification .ac-content{padding-top:51px!important}
+.af-certification .ac-content>.ac-section-title{margin-bottom:47px}
+.af-certification .ac-content>.ac-three .ac-card{min-height:246px;padding:0}
+.af-certification .ac-content>.ac-three .ac-card-body{padding:20px 23px}
+.af-certification .ac-content>.ac-three .ac-card-body .ac-eyebrow{margin:0 0 20px}
+.af-certification .ac-content>.ac-three .ac-card-body h3{margin-bottom:8px}
+.af-certification .ac-content>.ac-three .ac-card-body p:not(.ac-eyebrow){max-width:310px;line-height:28px;min-height:56px}
+.af-certification .ac-content>.ac-three .ac-card-body .text-link{margin-top:12px;font-size:15px;font-weight:600}
+.af-cert-feature{margin-top:64px;min-height:470px;grid-template-columns:minmax(0,620fr) minmax(0,616fr);gap:44px;padding:40px 0 52px;align-items:start}
+.af-cert-feature .ac-figure img{height:378px}
+.af-cert-feature>div{padding-top:28px}
+.af-cert-feature .ac-section-title h2{max-width:480px;font-size:36px;line-height:46px}
+.af-cert-feature .ac-copy{font-size:17px;line-height:29px;max-width:510px;margin-top:30px;margin-bottom:44px}
+.af-cert-feature .action{width:210px}
+.af-cert-faq{margin-top:74px}
+.af-cert-faq .ac-section-title{margin-bottom:32px}
+.af-cert-faq .ac-faq-list{gap:16px}
+.af-cert-faq .ac-bordered{min-height:88px;padding:14px 23px}
+.af-cert-faq .ac-card-body h3{margin-bottom:4px}
+.af-certification .ac-next{margin-top:44px}
+.af-training-detail .ac-split-grid{grid-template-columns:minmax(0,596fr) minmax(0,636fr);gap:48px;min-height:525px;padding:32px 0 0}
+.af-training-detail .ac-split-copy .ac-crumb{margin-bottom:43px}
+.af-training-detail .ac-split-copy>.ac-eyebrow{margin-bottom:25px;line-height:20px}
+.af-training-detail .ac-split h1{font-size:43px;line-height:56px}
+.af-training-detail .ac-split-copy>p:not(.ac-eyebrow){font-size:18px;line-height:29px;margin-top:36px;max-width:520px}
+.af-training-detail .ac-split .actions{margin-top:43px}
+.af-training-detail .ac-split .action{width:192px}
+.af-training-detail .ac-split figure img{height:450px}
+.af-training-detail .ac-content{padding-top:37px;padding-bottom:32px}
+.af-training-detail .ac-detail-grid{grid-template-columns:minmax(0,824fr) minmax(0,408fr);gap:48px}
+.af-training-detail .ac-detail-grid>div{padding-top:18px}
+.af-training-detail .ac-detail-grid .ac-section-title{margin-bottom:26px}
+.af-training-detail .ac-detail-grid .ac-copy{font-size:17px;line-height:30px;max-width:700px}
+.af-training-detail .ac-booking{min-height:522px;padding:23px}
+.af-training-detail .ac-booking h2{margin:20px 0 4px}
+.af-training-detail .ac-booking p:not(.ac-eyebrow){font-size:15px;margin:0}
+.af-training-detail .ac-booking dl{margin:22px 0 24px}
+.af-training-detail .ac-booking dl>div{min-height:49px;padding:14px 0}
+.af-training-detail .ac-booking .action{margin-bottom:20px}
+.af-training-detail .ac-booking .text-link{display:flex;margin:auto;font-size:14px}
+.af-training-detail .ac-detail-grid .ac-section{margin-top:62px}
+.af-training-detail .ac-checklist{margin:0}
+.af-training-detail .ac-checklist li{height:46px;padding:11px 0}
+.af-training-curriculum{margin-top:92px}
+.af-training-curriculum .ac-section-title,.af-training-next .ac-section-title{margin-bottom:32px}
+.af-training-curriculum .ac-two,.af-training-next .ac-two{gap:16px}
+.af-training-curriculum .ac-bordered{min-height:242px;padding:18px 24px}
+.af-training-curriculum .ac-bordered h3{font-size:21px;line-height:29px}
+.af-training-curriculum .ac-agenda{margin:18px 0 0}
+.af-training-curriculum .ac-agenda li{padding:6px 0;line-height:24px}
+.af-training-next{margin-top:94px}
+.af-training-next .ac-card{min-height:144px;padding:0}
+.af-training-next .ac-card-body{padding:18px 23px}
+.af-training-next .ac-card-body h3{font-size:22px;line-height:30px;margin-bottom:6px}
+.af-training-next .ac-card-body .text-link{margin-top:10px;font-size:15px}
+.af-training-detail .ac-next{margin-top:61px}
+}
+@media(max-width:1259px){.af-page .ac-next{min-height:132px}.af-page .ac-next .actions{flex-shrink:1}.af-cert-feature{padding:40px 0}.af-training-list .ac-training .ac-card-body{min-height:278px}}
+@media(max-width:960px){.af-page .ac-next{flex-wrap:wrap}.af-training-list .ac-training .ac-card-body h3{min-height:0}}
