@@ -61,3 +61,7 @@
 }
 @media(max-width:960px){.ws-loading-state{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wf-list .ws-message-state{min-height:340px;padding:56px 20px}.sf-contact .ed-message-dialog .ed-modal-head h3,.bk-page .bk-modal .ed-modal-head h3{font-size:22px;line-height:30px}}
 @media(max-width:600px){.ws-loading-state{grid-template-columns:1fr}.wf-list .ws-message-state h3{font-size:22px}.sf-contact .ed-message-dialog,.bk-page .bk-modal{min-height:0}.sf-contact .ed-message-dialog .ed-modal-body,.bk-page .bk-modal .ed-modal-body{padding-inline:20px}.sf-contact .ed-message-dialog .ed-modal-body>.action,.bk-page .bk-modal .ed-modal-body>.action{white-space:normal;text-align:center}}
+
+/* Final browser capture polish: source registration section numerals are
+   32px circles #F8ECEE with 14px bold #8D1825; leave stepper active state intact. */
+.bf-registration .bk-panel .bk-number{width:32px;height:32px;flex:0 0 32px;background:#f8ecee;color:var(--accent);border:0;font-size:14px;font-weight:700;line-height:1}
