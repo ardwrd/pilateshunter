@@ -11,3 +11,24 @@ for name in e5b9a573aa4313dd838d 24b0b61d4eaa2ccb8fac b60759514ad04f970287 e82d5
  unzip -p "$tmp/images.zip" "public/images/$name.webp" > "public/images/$name.webp"
  test -s "public/images/$name.webp"
 done
+
+# M02 mobile source photo hashes. The prior archive may not contain the
+# separately exported mobile crop. Keep the desktop photo as a safe fallback;
+# explicit warning means exact mobile imagery still requires asset transfer.
+while read -r mobile desktop; do
+ if unzip -p "$tmp/images.zip" "public/images/$mobile.webp" > "public/images/$mobile.webp" 2>/dev/null && test -s "public/images/$mobile.webp"; then
+  echo "M02 source photo found: $mobile"
+ else
+  cp "public/images/$desktop.webp" "public/images/$mobile.webp"
+  echo "::warning::M02 mobile source photo $mobile missing; temporary desktop photo $desktop used"
+ fi
+done <<'MOBILE_PHOTOS'
+8eb5630da6e1cf3abf83 b60759514ad04f970287
+f42d4ae87a16c188cedb e82d5097a50357d3cd4a
+ce98b497450bd9313621 5cb110d78d3a582ee24a
+3b4d7d3b669f9a466f17 989a05aaff62f9f10d57
+15c5b6f4fb6cb11067dd 062ef666d0066d62239c
+092045ccef6c36f8d1d3 c909ea68e1d7da2de904
+5313eca7245d87e0facc 50e21d329fd9a0f0dace
+fbc1cd867879274c316b 7bf376f255172f378cb0
+MOBILE_PHOTOS
