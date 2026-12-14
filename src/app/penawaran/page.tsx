@@ -19,7 +19,7 @@ const scope = [
   { icon: faCalendarCheck, title: "Booking System", description: "Pengembangan sistem reservasi kelas, jadwal, ketersediaan dan pengelolaan booking melalui admin panel." },
   { icon: faCreditCard, title: "Payment System", description: "Pengembangan alur pembayaran baru dan integrasi payment gateway sesuai kebutuhan yang disepakati." },
   { icon: faWandMagicSparkles, title: "Motion & Micro-interaction", description: "Hover, transition, feedback tombol dan interaksi antarmuka yang halus dan konsisten." },
-  { icon: faCircleCheck, title: "Testing & Deployment", description: "Pengecekan layout, navigasi, responsivitas, perbaikan bug implementasi dan publikasi website." },
+  { icon: faCircleCheck, title: "Testing & Deployment", description: "Pengujian tampilan, navigasi, fungsi, responsivitas dan integrasi, deployment, pelatihan admin serta serah terima akses dan source code." },
 ];
 
 const breakdown = [
@@ -98,7 +98,7 @@ export default function PenawaranPage() {
             <p>Biaya proyek satu kali · Full website redesign & development</p>
             <hr/>
             <ul>
-              {["Frontend desktop & mobile","Admin panel, backend & database","Sistem booking & pembayaran baru","Testing, deployment & garansi bug 30 hari"].map(item=><li key={item}><FontAwesomeIcon icon={faCircleCheck} fixedWidth aria-hidden="true"/><span>{item}</span></li>)}
+              {["Frontend desktop & mobile","Admin panel, backend & database","Sistem booking & pembayaran baru","Testing, deployment & garansi 90 hari"].map(item=><li key={item}><FontAwesomeIcon icon={faCircleCheck} fixedWidth aria-hidden="true"/><span>{item}</span></li>)}
             </ul>
           </aside>
         </div>
@@ -115,7 +115,7 @@ export default function PenawaranPage() {
         <div className="container">
           <p className="eyebrow">02 / PROJECT INVESTMENT</p>
           <h2>Rincian Penawaran</h2>
-          <p className="proposal-intro">Satu paket pengerjaan dengan harga khusus untuk Pilates Hunter.</p>
+          <p className="proposal-intro">Satu paket pengerjaan dengan harga khusus untuk Pilates Hunter. Penawaran diterbitkan 14 Desember 2026 dan berlaku selama 30 hari sejak tanggal penerbitan.</p>
           <div className="proposal-cost-grid">
             <div className="proposal-cost-card">
               <h3>Biaya Pengerjaan</h3>
@@ -141,11 +141,35 @@ export default function PenawaranPage() {
         <p className="eyebrow">03 / TERMS &amp; SUPPORT</p>
         <h2>Ketentuan &amp; Dukungan</h2>
         <div className="proposal-terms">
-          <div><h3>Termasuk dalam penawaran</h3><ul><li>Implementasi berdasarkan desain dan ruang lingkup yang disepakati.</li><li>Pembangunan ulang backend, database, sistem booking dan pembayaran baru.</li><li>Penyesuaian tampilan desktop, tablet dan mobile.</li><li>Handover hasil pekerjaan dan garansi perbaikan bug implementasi selama 30 hari setelah serah terima.</li></ul></div>
-          <div><h3>Di luar ruang lingkup</h3><ul><li>Hosting, domain, lisensi dan layanan pihak ketiga.</li><li>Biaya transaksi payment gateway dan biaya layanan pihak ketiga (jika ada).</li><li>Fitur tambahan dan maintenance jangka panjang; dapat ditawarkan secara terpisah.</li></ul></div>
+          <div><h3>Termasuk dalam penawaran</h3><ul><li>Implementasi berdasarkan desain dan ruang lingkup yang disepakati, termasuk pembangunan ulang backend, database, sistem booking dan pembayaran baru.</li><li>Penyesuaian tampilan desktop, tablet dan mobile, pengujian serta pelatihan admin.</li><li>Integrasi satu payment gateway sesuai kebutuhan yang disepakati.</li><li>Source code dan akses website diserahkan setelah pelunasan.</li><li>Garansi pengembangan selama 90 hari sejak serah terima website.</li></ul></div>
+          <div><h3>Ketentuan &amp; biaya terpisah</h3><ul><li>Domain, hosting dan akun pihak ketiga menjadi milik Pilates Hunter. Biaya infrastruktur, API berbayar dan lisensi pihak ketiga tidak termasuk biaya pengembangan.</li><li>Akun merchant payment gateway atas nama perusahaan Pilates Hunter. Dana transaksi masuk langsung ke rekening perusahaan sesuai ketentuan penyedia layanan, bukan melalui Astakula.</li><li>Biaya transaksi payment gateway mengikuti tarif penyedia layanan dan menjadi tanggung jawab klien.</li><li>Fitur tambahan di luar ruang lingkup dikenakan biaya terpisah setelah persetujuan klien.</li><li>Ketentuan pajak, jika berlaku, mengikuti kesepakatan final.</li></ul></div>
         </div>
       </section>
-      <div className="container">
+      <section className="proposal-section proposal-soft" id="garansi-maintenance">
+        <div className="container">
+          <p className="eyebrow">04 / WARRANTY &amp; MAINTENANCE</p>
+          <h2>Garansi &amp; Biaya Operasional</h2>
+          <p className="proposal-intro">Dukungan setelah serah terima dengan ketentuan yang jelas dan biaya pemeliharaan yang terpisah dari biaya pengembangan.</p>
+          <div className="proposal-cost-grid">
+            <article className="proposal-cost-card">
+              <h3>Garansi Pengembangan</h3>
+              <dl><div><dt>90 hari sejak serah terima</dt><dd>Termasuk</dd></div></dl>
+              <p>Perbaikan kesalahan pemrograman, tampilan atau fungsi yang tidak sesuai dengan ruang lingkup pekerjaan, termasuk kesalahan implementasi integrasi, tidak dikenakan biaya selama masa garansi.</p>
+              <p>Perbaikan dalam garansi tidak mengurangi alokasi waktu maintenance.</p>
+            </article>
+            <article className="proposal-cost-card">
+              <h3>Maintenance &amp; Technical Support</h3>
+              <dl><div><dt>Opsional</dt><dd>Rp100.000/bulan</dd></div><div><dt>Alokasi teknis</dt><dd>12 jam/tahun</dd></div></dl>
+              <p>Pemeliharaan berkala, pemeriksaan keamanan dasar, backup database bulanan, pembaruan minor, troubleshooting ringan serta bantuan konfigurasi domain, hosting dan layanan pihak ketiga. Alokasi penanganan teknis maksimal 12 jam per tahun.</p>
+            </article>
+          </div>
+          <div className="proposal-terms">
+            <div><h3>Penanganan di luar garansi</h3><p className="proposal-intro">Layanan berbayar berlaku untuk kendala di luar kesalahan pengembangan, misalnya gangguan server, perubahan layanan pihak ketiga atau kesalahan pengoperasian. Penyebab kendala diperiksa terlebih dahulu.</p></div>
+            <div><h3>Pekerjaan tambahan</h3><p className="proposal-intro">Perubahan besar API, pemulihan insiden berat, penambahan fitur, redesign, pengelolaan konten rutin dan penanganan di luar alokasi waktu dikenakan biaya terpisah setelah persetujuan klien.</p></div>
+          </div>
+        </div>
+      </section>
+      <div className="container" style={{paddingTop: "clamp(32px,5vw,72px)"}}>
         <section className="proposal-closing">
           <div><h2>See the redesign in action.</h2><p>Jelajahi demo Pilates Hunter untuk melihat arah visual dan pengalaman pengguna yang diusulkan.</p></div>
           <Link className="action primary" href="/">Explore Website <FontAwesomeIcon icon={faArrowRight} aria-hidden="true"/></Link>
