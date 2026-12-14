@@ -1,14 +1,65 @@
-# Desktop coverage — 59 SVG
-Batch 01: Homepage, Hero Slideshow (2 source files); shared navigation implemented, dropdown reference not separately visually accepted.
-Batch 02: Class List, Class Details, Studio Locations, Studio Location Details, Instructors pages 01–03, Instructor Details (8 source files). Native components, real search/filter/pagination and static detail URLs. Only Private Class, Kelapa Gading and Venven have source detail examples. Remaining detail URLs reuse layout with verified source list data. Studio assignments unavailable; location filter options disabled until confirmed. Google Maps external directions only. Visual acceptance pending.
-Remaining 49 source files: pending including workshop, academy, schedule, articles, contact, policies, forms, payment and other states. Schedule Dropdown is superseded by direct link per owner instruction. No completion claim for remaining designs.
+# Desktop source coverage — Pilates Hunter Desktop.zip (59 SVG)
+Source reopened directly and inspected. All 41 desktop designs and 18 interaction-state designs listed below. Status means native component implementation exists; it does not mean visual pixel-match or official production content has been accepted.
+| SVG design | Native implementation |
+|---|---|
+| Homepage | / |
+| Hero Slideshow | Hero component, 3 slides |
+| Class List | /classes/ |
+| Class Details | /classes/private/ and other source list slugs |
+| Studio Locations | /locations/ |
+| Studio Location Details | /locations/kelapa-gading/ and source list slugs |
+| Instructors Page 01 | /instructors/, page 1 |
+| Instructors Page 02 | /instructors/, page 2 |
+| Instructors Page 03 | /instructors/, page 3 |
+| Instructor Details | /instructors/venven/ and list slugs |
+| Class Schedule | /class-schedule/ |
+| Our Background | /our-background/ |
+| Our Approach | /our-approach/ |
+| Academy Landing Page | /academy/ |
+| Workshop Event Landing Page | /workshops/ |
+| Workshop List | /workshops/all/ |
+| Workshop Details | /workshops/scoliosis/ and other list slugs |
+| Workshop Registration | /workshops/scoliosis/register/ |
+| Workshop Payment QRIS | /workshops/scoliosis/payment/, QRIS |
+| Workshop Payment Virtual Account | same, VA method |
+| Registration Confirmation | /workshops/scoliosis/confirmation/ |
+| Past Workshops Events | /past-events/ |
+| Event Gallery Lightbox | /past-events/scoliosis/, modal |
+| Event Gallery | /past-events/scoliosis/ |
+| Instructor Training List | /instructor-training/ |
+| Instructor Training Details | /instructor-training/abc/ |
+| Certification Programs | /certification/ |
+| Unified Schedule Day View | /schedule/, Day |
+| Unified Schedule Filter Open | /schedule/, category popover |
+| Unified Schedule Month View | /schedule/, Month |
+| Schedule Dropdown | Intentionally superseded by direct link per owner |
+| Student Directory | /student-directory/ |
+| Student Activities | /student-activities/ |
+| Article List | /articles/ |
+| Article Details | /articles/getting-started-with-reformer-pilates/ |
+| Contact Us | /contact/ |
+| FAQ | /faq/ |
+| Studio Policy | /studio-policy/ |
+| Terms Conditions | /terms-and-conditions/ |
+| Privacy Policy | /privacy-policy/ |
+| 404 Page | /404.html (Next.js not-found) |
+| Navigation Dropdown States | native header, About Us / Classes / Academy |
+| Workshop Results Empty | /workshops/all/, no results |
+| Workshop Results Error | /workshops/all/, demo result state Error |
+| Workshop Results Loading | /workshops/all/, demo result state Loading |
+| Contact Error | /contact/, demo error dialog |
+| Contact Success | /contact/, demo success dialog |
+| Registration Ready | registration, all required fields valid |
+| Registration Two Participants | registration, increase quantity |
+| Registration Validation | registration, submit invalid fields |
+| Registration Voucher Error | registration, invalid demo voucher |
+| Payment Card Handoff | payment, card method |
+| Payment Change Method | payment, change method dialog |
+| Payment Checking | payment, demo outcome Checking |
+| Payment Expired | payment, demo outcome Expired |
+| Payment Failed | payment, demo outcome Failed |
+| Calendar Activity Details Modal | /schedule/, click event |
+| Unified Schedule List View | /schedule/, List |
+| Unified Schedule Week View | /schedule/, Week |
 
-Batch 03: Our Background, Our Approach, Academy Landing, Instructor Training List/Details, Certification Programs, Student Directory and Student Activities (8 SVG). Native editorial and directory components using source copy and matched photo assets. Training and graduate records remain demo data; additional program details reuse the source ABC layout with confirmed list fields only. Student activity gallery uses the supplied single image per activity. Contact/schedule/workshop destinations are still pending until subsequent batches. Visual acceptance pending. Current total 18/59 source designs, 1 superseded, 40 remaining.
-
-Support batch: Article List, Article Details, Contact Us and Success/Error states, FAQ, Studio Policy, Terms & Conditions, Privacy Policy, Custom 404 (10 designs). Full editorial detail exists only for Reformer Pilates; other source list and homepage articles link to honest previews. FAQ closed answers use provisional routing guidance, not official policy. Contact uses browser validation and local demo outcomes only. Legal text is explicitly draft as in SVG. Total 28/59 source designs, 1 superseded, 30 remaining. Visual acceptance pending.
-
-Workshop catalogue batch: Workshop & Event Landing, Workshop List, Workshop Details, Past Workshops & Events, Event Gallery, Event Gallery Lightbox, Workshop Results Empty/Error/Loading (9 designs). Native filters and modal, sample events. Full detail and six-photo gallery supplied for Scoliosis only. Other event details and gallery use source fields and one supplied photo. Registration/payment links pending next commit. 37/59 designs implemented, 1 superseded, 21 remaining. Visual acceptance pending.
-
-Booking batch: Workshop Registration, QRIS and VA Payment, Registration Confirmation; Registration Ready, Two Participants, Validation, Voucher Error; Payment Card Handoff, Change Method, Checking, Expired, Failed (13 SVG). Native forms, dynamic participant count, demo method/status flow, sample ticket and calendar file. Only quantity/method/demo expiry/status stored in sessionStorage; no personal details, card data, actual payment, reservation or messages. Current 50/59 source designs, 1 superseded, 8 remaining (calendar 7 + navigation state review). Visual acceptance pending.
-
-Calendar batch: Class Schedule, Unified Schedule Day/Week/Month/List, Filter Open, Activity Details Modal (7 SVG). Date controls, activity category filters, month/day navigation and detail links use sample dates only. Studio/instructor assignments unavailable except where the SVG explicitly supplies them; actual app destination and booking backend not connected. Navigation Dropdown States already implemented as native dropdown menus with source menu labels; route destinations connected and tested. Schedule Dropdown superseded by direct link. All 58 applicable SVG designs now have native component implementations, 1 intentionally superseded. This is source coverage, not visual acceptance; CI and visual review still required. Extra detail pages use the source list records rather than invented full copy.
+58 applicable source designs have native implementations. One deliberately superseded. The approved Homepage is retained. Full visual comparison against all SVGs remains to be completed, including source card sizing/spacing, typography, image crops and all states. No actual booking, payment gateway, email delivery, certificate verification, instructor/studio assignment system, or official app URL is connected. Prices, records, dates, photo captions and policies are illustrative/draft when indicated by source. Full detail only exists for the supplied source example; additional list records reuse the template with source fields and explicit limitations. Mobile is a responsive fallback, not approved mobile design. Check latest CI result and Pages deployment separately.

@@ -18,7 +18,11 @@ export function Header(){
  const path=usePathname(),ref=useRef<HTMLElement>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null),hoverOpened=useRef(false);
  function cancel(){if(timer.current)clearTimeout(timer.current)}
  function show(label:string){cancel();hoverOpened.current=true;setOpen(label)}
- function isActive(item:(typeof nav)[number]){return path===item.href||(item.items?.some(([,href])=>href!=="/schedule/"&&path===href)??false)||(item.href!=="/"&&path.startsWith(item.href));}
+ function isActive(item:(typeof nav)[number]){
+  const groups:Record<string,string[]>={"About Us":["/our-background/","/our-approach/","/articles/","/faq/"],"Classes":["/classes/","/class-schedule/","/studio-policy/"],"Academy":["/academy/","/instructor-training/","/certification/","/workshops/","/past-events/","/student-activities/","/student-directory/"]};
+  if(item.href==="/")return path==="/";
+  return (groups[item.label]||[item.href]).some(h=>path===h||path.startsWith(h));
+ }
  function leave(){cancel();timer.current=setTimeout(()=>setOpen(null),150)}
  useEffect(()=>{setOpen(null);setDrawer(false)},[path]);
  useEffect(()=>{function close(){cancel();setOpen(null)}function outside(e:PointerEvent){if(!ref.current?.contains(e.target as Node))close()}function key(e:KeyboardEvent){if(e.key==="Escape"){close();setDrawer(false)}}window.addEventListener("scroll",close,{passive:true});document.addEventListener("pointerdown",outside);document.addEventListener("keydown",key);return()=>{cancel();window.removeEventListener("scroll",close);document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",key)}},[]);

@@ -18,6 +18,7 @@ jobs:
       - run: bash scripts/prepare-images.sh
       - run: npm install --no-audit --no-fund
       - run: npm run build
+      - run: node scripts/audit-links.mjs
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test
       - uses: actions/upload-artifact@v4

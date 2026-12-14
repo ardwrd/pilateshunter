@@ -23,6 +23,7 @@ jobs:
       - run: bash scripts/prepare-images.sh
       - run: npm install --no-audit --no-fund
       - run: npm run build
+      - run: node scripts/audit-links.mjs
       - name: Verify browser QA
         run: |
           npx playwright install --with-deps chromium
