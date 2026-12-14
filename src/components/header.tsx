@@ -7,7 +7,8 @@ const nav=[
  {label:"Home",href:"/"},
  {label:"About Us",href:"/our-background/",items:[["Our Background","/our-background/"],["Our Approach","/our-approach/"],["Articles","/articles/"],["FAQ","/faq/"]]},
  {label:"Classes",href:"/classes/",items:[["All Classes","/classes/"],["Private Class","/classes/private/"],["Semi Private Class","/classes/semi-private/"],["Group Class","/classes/group/"],["Class Schedule","/class-schedule/"],["Studio Policy","/studio-policy/"]]},
- {label:"Academy",href:"/academy/",items:[["About Academy","/academy/"],["Instructor Training","/instructor-training/"],["Certification Programs","/certification/"],["Workshops & Events","/workshops/"],["Training Schedule","/schedule/?type=Academy%20%26%20Certification"],["Student Activities","/student-activities/"],["Student Directory","/student-directory/"]]},
+ {label:"Academy",href:"/academy/",items:[["About Academy","/academy/"],["Instructor Training","/instructor-training/"],["Certification Programs","/certification/"],["Training Schedule","/schedule/?type=Academy%20%26%20Certification"],["Student Activities","/student-activities/"],["Student Directory","/student-directory/"]]},
+ {label:"Workshops & Events",href:"/workshops/"},
  {label:"Schedule",href:"/schedule/"},
  {label:"Instructors",href:"/instructors/"},
  {label:"Locations",href:"/locations/"},
@@ -19,7 +20,7 @@ export function Header(){
  function cancel(){if(timer.current)clearTimeout(timer.current)}
  function show(label:string){cancel();hoverOpened.current=true;setOpen(label)}
  function isActive(item:(typeof nav)[number]){
-  const groups:Record<string,string[]>={"About Us":["/our-background/","/our-approach/","/articles/","/faq/"],"Classes":["/classes/","/class-schedule/","/studio-policy/"],"Academy":["/academy/","/instructor-training/","/certification/","/workshops/","/past-events/","/student-activities/","/student-directory/"]};
+  const groups:Record<string,string[]>={"About Us":["/our-background/","/our-approach/","/articles/","/faq/"],"Classes":["/classes/","/class-schedule/","/studio-policy/"],"Academy":["/academy/","/instructor-training/","/certification/","/student-activities/","/student-directory/"],"Workshops & Events":["/workshops/","/past-events/"]};
   if(item.href==="/")return path==="/";
   return (groups[item.label]||[item.href]).some(h=>path===h||path.startsWith(h));
  }
