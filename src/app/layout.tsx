@@ -5,6 +5,7 @@ import "@fontsource/plus-jakarta-sans/600.css";
 import "@fontsource/plus-jakarta-sans/700.css";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "./globals.css";
+import "./academy.css";
 import {Header} from "@/components/header";
 import {Footer} from "@/components/footer";
 export const metadata:Metadata={title:"Pilates Hunter",description:"Find your flow with Pilates Hunter."};
