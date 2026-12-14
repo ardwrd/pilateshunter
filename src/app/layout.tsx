@@ -11,6 +11,7 @@ import "./workshops.css";
 import "./booking.css";
 import "./schedule.css";
 import "./directory-fidelity.css";
+import "./detail-fidelity.css";
 import {Header} from "@/components/header";
 import {Footer} from "@/components/footer";
 export const metadata:Metadata={title:"Pilates Hunter",description:"Find your flow with Pilates Hunter."};
