@@ -9,3 +9,17 @@
 }
 @media(prefers-reduced-motion:reduce){[data-ph-reveal]{opacity:1;transform:none;animation:none}}
 @media print{[data-ph-reveal]{opacity:1!important;transform:none!important;animation:none!important}}
+
+/* Footer navigation: preserve link geometry and text rasterization on hover.
+   Footer columns retain staggered opacity but never translate. */
+@keyframes ph-footer-reveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .footer [data-ph-reveal="revealed"]{animation-name:ph-footer-reveal}
+}
+.footer .footer-grid a span:after{
+ transform:none;opacity:0;transition:opacity var(--hover) var(--ease);
+}
+.footer .footer-grid a:focus-visible span:after{transform:none;opacity:1}
+@media(hover:hover) and (pointer:fine){
+ .footer .footer-grid a:hover span:after{transform:none;opacity:1}
+}

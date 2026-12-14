@@ -84,7 +84,7 @@ export function ViewportReveal(){
    if(!(event.target instanceof HTMLElement))return;
    for(let el:HTMLElement|null=event.target;el;el=el.parentElement)if(el.dataset.phReveal)settle(el)
   }
-  function end(event:AnimationEvent){if(event.animationName==="ph-soft-reveal"&&event.target instanceof HTMLElement&&event.target.dataset.phReveal==="revealed")settle(event.target)}
+  function end(event:AnimationEvent){if((event.animationName==="ph-soft-reveal"||event.animationName==="ph-footer-reveal")&&event.target instanceof HTMLElement&&event.target.dataset.phReveal==="revealed")settle(event.target)}
   function clearMotion(){for(const el of tracked)settle(el)}
   function motionChange(){if(media.matches)clearMotion();else schedule()}
   function visibilityChange(){if(document.hidden)clearMotion()}
