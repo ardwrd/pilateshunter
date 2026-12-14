@@ -1,0 +1,73 @@
+/* Fidelity pass 01: original desktop list designs, 1440 / 1280 content.
+   Relative flow dimensions derived from SVG geometry; no SVG runtime or page-sized absolute positioning. */
+.directory-page .directory-intro{height:212px;background:#fff;display:block;padding-top:52px}
+.directory-page .directory-intro h1{font-size:40px;line-height:52px;font-weight:700;letter-spacing:0}
+.directory-page .directory-intro p{font-size:17px;line-height:26px;margin-top:8px}
+.directory-page .directory-toolbar input,.directory-page .directory-toolbar select{border-radius:24px;font-size:15px}
+.directory-page .directory-tabs{gap:12px}
+.directory-page .directory-tabs button{border-color:transparent;min-height:40px;height:40px;padding:0 20px;color:var(--accent);font-weight:600;line-height:20px;white-space:nowrap}
+.directory-page .directory-tabs button[aria-pressed=true]{background:var(--accent);color:#fff}
+.directory-page .directory-tabs button:not([aria-pressed=true]):hover{background:#f8ecee;color:var(--accent);border-color:transparent}
+.directory-page .directory-filter{width:110px;height:40px;min-height:40px;justify-content:space-between;border-color:var(--accent);color:var(--accent);font-size:14px;font-weight:600}
+.directory-search{position:relative;width:min(360px,100%);height:48px;flex-shrink:0}
+.directory-page .directory-search input{width:100%;height:48px;padding:0 20px 0 44px;min-width:0}
+.directory-search>svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;pointer-events:none}
+.directory-page .directory-help{min-height:132px;border-radius:16px;margin-top:27px;padding:32px}
+.directory-page .directory-help h2{font-size:24px;line-height:32px}
+.directory-page .directory-help p{font-size:16px;line-height:24px;margin-top:8px}
+.directory-page .directory-help-action{width:191px;min-width:191px;height:42px;border-radius:21px;font-size:14px;justify-content:space-between;padding:0 18px}
+.directory-page .results-count{font-size:14px;line-height:22px;font-weight:500}
+.classes-directory .directory-content{padding-top:72px;padding-bottom:71px}
+.classes-directory .directory-grid{margin-top:64px;row-gap:43px}
+.classes-directory .class-card h3{margin-top:24px;font-size:22px;line-height:30px}
+.classes-directory .class-card p{margin-top:8px;line-height:24px;min-height:72px}
+.classes-directory .class-card .reviews{margin-top:12px;height:24px;line-height:24px}
+.classes-directory .class-card .see-more{margin-top:23px;min-width:139px;width:139px;height:40px;justify-content:space-between;padding:0 20px}
+.locations-directory .directory-content{padding-top:53px;padding-bottom:28px}
+.locations-directory .results-count{margin-top:20px}
+.locations-directory .directory-grid{margin-top:23px;row-gap:40px}
+.locations-directory .studio-card .directory-photo>span{top:16px;bottom:auto;left:16px;display:flex;align-items:center;justify-content:center;gap:8px;min-width:118px;height:28px;padding:0 12px;background:#201c1d99;border-radius:14px}
+.locations-directory .studio-card small{font-size:14px;line-height:20px;font-weight:600;margin-top:20px}
+.locations-directory .studio-card h3{font-size:24px;line-height:32px;margin:8px 0 6px}
+.locations-directory .studio-card p{font-size:15px;line-height:23px;min-height:69px}
+.locations-directory .studio-card .actions{margin-top:17px;gap:20px}
+.locations-directory .studio-card .action{width:151px;min-width:151px;height:42px;font-size:14px;justify-content:space-between;padding:0 18px;border-radius:21px}
+.locations-directory .directory-help{margin-top:70px}
+.instructors-page .directory-content{padding-top:24px;padding-bottom:28px}
+.instructors-page .instructors-directory>h2{font-size:18px;line-height:24px;margin-bottom:12px}
+.instructors-page .directory-toolbar .actions select:first-child{width:304px;min-width:0}
+.instructors-page .directory-toolbar .actions select:nth-child(2){width:224px;min-width:0}
+.instructors-page .results-count{margin-top:24px}
+.instructors-page .directory-grid{margin-top:24px;row-gap:43px}
+.instructors-page .portrait{height:auto;aspect-ratio:384/318;border-radius:16px}
+.instructors-page .instructor-card small{margin-top:20px;font-size:12px;line-height:16px;font-weight:700}
+.instructors-page .instructor-card h3{font-size:26px;line-height:34px;margin:6px 0 11px}
+.instructors-page .instructor-card .action{width:164px;min-width:164px;height:42px;border-radius:21px;font-size:14px;padding:0 18px;justify-content:space-between}
+.instructors-page .directory-pagination{margin-top:18px}
+.instructors-page .directory-pagination>div{gap:8px}
+.instructors-page .directory-pagination .page-number{width:40px;height:40px;min-width:40px;min-height:40px;flex-basis:40px;border-radius:20px}
+.instructors-page .directory-pagination button:not(.page-number){border:none;background:transparent;min-height:40px;height:40px;min-width:78px;padding:0 12px;border-radius:20px;font-size:14px;color:var(--accent)}
+.instructors-page .directory-pagination button:not(.page-number):disabled{color:#a29b9c;opacity:1}
+.instructors-page .directory-pagination button:not(.page-number):not(:disabled):hover{background:#f8ecee}
+.instructors-page .portrait img[src$="6b9a2ff490ab144f513c.webp"]{object-position:50% 41.080%}
+.instructors-page .portrait img[src$="199130e727a6f51f7ade.webp"]{object-position:50% 3.269%}
+.instructors-page .portrait img[src$="72d5ea12c06103bb55e8.webp"]{object-position:50% 56.981%}
+.instructors-page .portrait img[src$="73c8a32f75ef46ca2230.webp"]{object-position:50% 40.275%}
+.instructors-page .portrait img[src$="057f4b77aab9335a53da.webp"]{object-position:50% 47.953%}
+.instructors-page .portrait img[src$="a04fc1676c40d38a4ea2.webp"]{object-position:50% 56.548%}
+.instructors-page .portrait img[src$="933eb0938a51cc6c9218.webp"]{object-position:50% 36.592%}
+.instructors-page .portrait img[src$="e5066ee7d2a3c102139a.webp"]{object-position:50% 20.309%}
+.instructors-page .portrait img[src$="1730dff4bd07b92cceaf.webp"]{object-position:50% 25.080%}
+.instructors-page .portrait img[src$="88f9558b37da8cfe3353.webp"]{object-position:50% 40.990%}
+.instructors-page .portrait img[src$="4ff4fbdd935d08b3155f.webp"]{object-position:50% 53.891%}
+.instructors-page .portrait img[src$="632f37cd046337d119ab.webp"]{object-position:50% 39.018%}
+.instructors-page .portrait img[src$="4bfd4ffa94e574f5dd2e.webp"]{object-position:50% 28.728%}
+.instructors-page .portrait img[src$="c5f0c9e010f6dfd9341a.webp"]{object-position:50% 54.549%}
+.instructors-page .portrait img[src$="d50a6fe904e7f1c59705.webp"]{object-position:50% 39.191%}
+.instructors-page .portrait img[src$="fd106be76db60dcfd740.webp"]{object-position:50% 45.262%}
+.instructors-page .portrait img[src$="b4cde1da1bb777390b0b.webp"]{object-position:50% 50.152%}
+.instructors-page .portrait img[src$="9b66d443dc5cfa9770e1.webp"]{object-position:50% 57.444%}
+@media(max-width:1250px){.instructors-page .directory-toolbar .actions select:first-child{width:250px}.instructors-page .directory-toolbar .actions select:nth-child(2){width:180px}.directory-search{width:min(320px,100%)}}
+@media(max-width:1050px){.instructors-page .directory-toolbar .actions select:first-child{width:220px}.instructors-page .directory-toolbar .actions select:nth-child(2){width:155px}.directory-search{width:min(280px,100%)}}
+@media(max-width:960px){.directory-page .directory-intro{height:auto;padding:40px 0}.directory-page .directory-intro h1{font-size:32px;line-height:42px}.directory-page .directory-content{padding-block:40px}.directory-page .directory-grid{margin-top:32px;row-gap:36px}.directory-page .directory-help{margin-top:40px}.instructors-page .directory-toolbar .actions{flex-wrap:wrap}.instructors-page .directory-toolbar .actions select{max-width:100%}}
+@media(max-width:600px){.directory-page .directory-intro h1{font-size:30px}.directory-page .directory-tabs{gap:6px}.directory-page .directory-tabs button{padding-inline:12px;font-size:13px}.directory-search{width:100%}.directory-page .directory-help{padding:24px}.instructors-page .directory-pagination>div{gap:4px}.instructors-page .directory-pagination button:not(.page-number){min-width:66px;padding:0 8px}}
