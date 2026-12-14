@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDesktop, faMobileScreenButton, faLayerGroup, faSliders, faWandMagicSparkles, faCircleCheck, faArrowDown, faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import { faDesktop, faMobileScreenButton, faLayerGroup, faSliders, faWandMagicSparkles, faCircleCheck, faArrowDown, faArrowRight, faServer, faDatabase, faCalendarCheck, faCreditCard } from "@fortawesome/free-solid-svg-icons";
 
 export const metadata: Metadata = {
   title: "Website Redesign — Penawaran | Pilates Hunter",
@@ -13,16 +13,22 @@ const scope = [
   { icon: faDesktop, title: "Frontend Desktop", description: "Redesign halaman website sesuai desain yang disepakati, dengan struktur konten dan navigasi yang lebih konsisten." },
   { icon: faMobileScreenButton, title: "Responsive Mobile", description: "Penyesuaian layout, navigasi dan interaksi untuk layar mobile dan tablet." },
   { icon: faLayerGroup, title: "Frontend Development", description: "Implementasi UI ke website, termasuk halaman kelas, lokasi, instruktur, academy dan halaman pendukung existing." },
-  { icon: faSliders, title: "Admin Panel Redesign", description: "Penyegaran antarmuka admin untuk modul pengelolaan yang sudah tersedia, tanpa pembangunan ulang backend." },
+  { icon: faSliders, title: "Admin Panel Redesign", description: "Redesign dan implementasi admin panel untuk pengelolaan data, konten, booking, dan pembayaran sesuai kebutuhan operasional." },
+  { icon: faServer, title: "Backend Development", description: "Pembangunan ulang backend dan business logic untuk mendukung operasional website dan admin panel." },
+  { icon: faDatabase, title: "Database Development", description: "Pembangunan ulang struktur database dan integrasi penyimpanan data dengan sistem website." },
+  { icon: faCalendarCheck, title: "Booking System", description: "Pengembangan sistem reservasi kelas, jadwal, ketersediaan dan pengelolaan booking melalui admin panel." },
+  { icon: faCreditCard, title: "Payment System", description: "Pengembangan alur pembayaran baru dan integrasi payment gateway sesuai kebutuhan yang disepakati." },
   { icon: faWandMagicSparkles, title: "Motion & Micro-interaction", description: "Hover, transition, feedback tombol dan interaksi antarmuka yang halus dan konsisten." },
   { icon: faCircleCheck, title: "Testing & Deployment", description: "Pengecekan layout, navigasi, responsivitas, perbaikan bug implementasi dan publikasi website." },
 ];
 
 const breakdown = [
-  ["UI/UX redesign desktop & mobile", "Rp1.250.000"],
-  ["Frontend development", "Rp1.000.000"],
-  ["Admin panel redesign", "Rp750.000"],
-  ["Motion, testing & deployment", "Rp500.000"],
+  ["UI/UX redesign desktop & mobile", "Rp750.000"],
+  ["Frontend development", "Rp750.000"],
+  ["Admin panel redesign & development", "Rp500.000"],
+  ["Backend & database development", "Rp600.000"],
+  ["Booking & payment system", "Rp650.000"],
+  ["Motion, testing & deployment", "Rp250.000"],
 ];
 
 export default function PenawaranPage() {
@@ -89,10 +95,10 @@ export default function PenawaranPage() {
           <aside className="proposal-price" aria-label="Ringkasan penawaran">
             <p className="eyebrow">SPECIAL PROJECT OFFER</p>
             <strong>Rp3.000.000</strong>
-            <p>Biaya proyek satu kali · Redesign sistem existing</p>
+            <p>Biaya proyek satu kali · Full website redesign & development</p>
             <hr/>
             <ul>
-              {["Frontend desktop & mobile","Implementasi UI dan redesign admin","Testing, deployment & garansi bug 30 hari"].map(item=><li key={item}><FontAwesomeIcon icon={faCircleCheck} fixedWidth aria-hidden="true"/><span>{item}</span></li>)}
+              {["Frontend desktop & mobile","Admin panel, backend & database","Sistem booking & pembayaran baru","Testing, deployment & garansi bug 30 hari"].map(item=><li key={item}><FontAwesomeIcon icon={faCircleCheck} fixedWidth aria-hidden="true"/><span>{item}</span></li>)}
             </ul>
           </aside>
         </div>
@@ -100,7 +106,7 @@ export default function PenawaranPage() {
       <section className="proposal-section container" id="ruang-lingkup">
         <p className="eyebrow">01 / SCOPE OF WORK</p>
         <h2>Ruang Lingkup Pekerjaan</h2>
-        <p className="proposal-intro">Fokus pada pembaruan visual dan usability website, dengan mempertahankan fungsi bisnis existing yang dapat digunakan kembali.</p>
+        <p className="proposal-intro">Pembaruan visual dan pengembangan ulang sistem website secara menyeluruh, meliputi frontend, admin panel, backend, database, booking dan pembayaran.</p>
         <div className="proposal-scope">
           {scope.map(item=><article key={item.title}><FontAwesomeIcon icon={item.icon} fixedWidth aria-hidden="true"/><h3>{item.title}</h3><p>{item.description}</p></article>)}
         </div>
@@ -135,8 +141,8 @@ export default function PenawaranPage() {
         <p className="eyebrow">03 / TERMS &amp; SUPPORT</p>
         <h2>Ketentuan &amp; Dukungan</h2>
         <div className="proposal-terms">
-          <div><h3>Termasuk dalam penawaran</h3><ul><li>Implementasi berdasarkan desain dan ruang lingkup yang disepakati.</li><li>Penyesuaian tampilan desktop, tablet dan mobile.</li><li>Handover hasil pekerjaan dan garansi perbaikan bug implementasi selama 30 hari setelah serah terima.</li></ul></div>
-          <div><h3>Di luar ruang lingkup</h3><ul><li>Hosting, domain, lisensi dan layanan pihak ketiga.</li><li>Pembangunan ulang backend, database, sistem booking atau pembayaran baru.</li><li>Fitur tambahan dan maintenance jangka panjang; dapat ditawarkan secara terpisah.</li></ul></div>
+          <div><h3>Termasuk dalam penawaran</h3><ul><li>Implementasi berdasarkan desain dan ruang lingkup yang disepakati.</li><li>Pembangunan ulang backend, database, sistem booking dan pembayaran baru.</li><li>Penyesuaian tampilan desktop, tablet dan mobile.</li><li>Handover hasil pekerjaan dan garansi perbaikan bug implementasi selama 30 hari setelah serah terima.</li></ul></div>
+          <div><h3>Di luar ruang lingkup</h3><ul><li>Hosting, domain, lisensi dan layanan pihak ketiga.</li><li>Biaya transaksi payment gateway dan biaya layanan pihak ketiga (jika ada).</li><li>Fitur tambahan dan maintenance jangka panjang; dapat ditawarkan secara terpisah.</li></ul></div>
         </div>
       </section>
       <div className="container">
