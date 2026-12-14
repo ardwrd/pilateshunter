@@ -1,0 +1,158 @@
+/* Visual fidelity pass 03 — three original editorial SVGs, normal-flow layout.
+   Reference geometry at 1440px viewport; intrinsic height allowed for narrower screens. */
+.ef-page .ac-eyebrow{letter-spacing:2px}
+.ef-page .ac-split h1{letter-spacing:0}
+.ef-page .ac-split .ac-crumb{color:var(--accent);font-weight:500}
+.ef-background .ac-split h1 span,.ef-approach .ac-split h1 span{color:var(--ink)}
+.ef-page .ac-split figure img,.ef-page .ac-figure img{border-radius:14px;object-position:center}
+.ef-page .ac-section-title h2{letter-spacing:0}
+.ef-page .ac-content{padding-top:0}
+.ef-page .ac-feature{border-radius:14px}
+.ef-page .ac-next{border-radius:14px;padding:16px 28px;min-height:100px}
+.ef-page .ac-next h2{font-size:25px;line-height:34px;margin:0 0 2px}
+.ef-page .ac-next p{font-size:16px;line-height:24px}
+.ef-page .ac-next .actions{gap:12px}
+.ef-page .ac-next .action{height:48px}
+.ef-background .ef-origins .ac-feature,.ef-academy .ef-master .ac-feature:first-child{background:#f2eeec;border-color:transparent}
+.ef-background .ef-origins .ac-feature small{color:var(--accent);font-weight:600}
+.ef-background .ef-indonesia .ac-feature,.ef-academy .ef-master .ac-feature:nth-child(2){background:white}
+.ef-approach .ef-philosophy .ac-feature{background:transparent;border:0;padding:0}
+.ef-approach .ef-philosophy .ac-feature h2{color:var(--accent);font-size:28px}
+.ef-academy .ac-next{background:var(--accent);border-color:var(--accent);color:#fff;min-height:96px}
+.ef-academy .ac-next p{color:#f0d9dd}
+.ef-academy .ac-next .action.outline{background:transparent;color:#fff;border-color:#fff}
+.ef-academy .ac-next .action.outline:hover{background:#ffffff17}
+.ef-academy .ac-next .action.primary{background:#fff;color:var(--accent);border-color:#fff}
+.ef-academy .ac-next .action.primary:hover{background:#f8ecee}
+.ef-timeline-band,.ef-principles,.ef-curriculum{position:relative;isolation:isolate}
+.ef-timeline-band:before,.ef-principles:before,.ef-curriculum:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax)}
+.ef-timeline-band .ac-timeline{position:relative;border:0}
+.ef-timeline-band .ac-timeline:before{content:"";position:absolute;top:0;left:28px;right:28px;height:1px;background:#d8c0c3}
+.ef-timeline-band .ac-timeline article{position:relative}
+.ef-timeline-band .ac-timeline article:before{content:"";position:absolute;left:21px;top:-39px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.ef-principles .ac-card,.ef-pathways .ac-card,.ef-workshops .ac-card{border-radius:14px}
+.ef-principles .ac-card-body p:not(.ac-eyebrow){font-size:15px;line-height:24px;max-width:240px}
+.ef-principles .ac-card-body h3{font-size:24px;line-height:32px;margin-bottom:4px}
+.ef-principles .ac-card-body .ac-eyebrow{font-size:14px}
+.ef-pathways .ac-card-photo{border-radius:14px}
+.ef-workshops .ac-card-body p:empty{display:none}
+.ef-workshops .ac-card-body h3{font-size:19px;line-height:26px}
+.ef-practice .ac-figure figcaption{text-align:left}
+.ef-practice .ac-steps li:before{width:30px;height:30px}
+@media(min-width:1260px){
+ .ef-page .ac-split-grid{grid-template-columns:minmax(0,596fr) minmax(0,636fr);gap:48px;padding:34px 0 0;min-height:528px}
+ .ef-page .ac-split-copy .ac-crumb{height:22px;line-height:22px;margin-bottom:54px}
+ .ef-page .ac-split-copy>.ac-eyebrow{font-size:13px;line-height:20px;margin-bottom:21px}
+ .ef-background .ac-split h1,.ef-approach .ac-split h1{font-size:43px;line-height:55px}
+ .ef-page .ac-split-copy>p:not(.ac-eyebrow){font-size:18px;line-height:30px;margin-top:36px;max-width:520px}
+ .ef-page .ac-split .actions{margin-top:43px;gap:12px}
+ .ef-background .ac-split .actions .action:first-child{width:192px}.ef-background .ac-split .actions .action:nth-child(2){width:158px}
+ .ef-approach .ac-split .actions .action:first-child{width:166px}.ef-approach .ac-split .actions .action:nth-child(2){width:190px}
+ .ef-page .ac-split figure img{height:444px}.ef-page .ac-split figcaption{margin-top:10px;line-height:18px}
+ .ef-page .ac-content{padding-bottom:0}
+ .ef-background .ac-content{padding-top:68px}
+ .ef-background .ef-origins,.ef-background .ef-indonesia,.ef-approach .ef-philosophy{grid-template-columns:minmax(0,640fr) minmax(0,580fr);gap:60px}
+ .ef-background .ef-origins{min-height:316px}
+ .ef-background .ef-origins .ac-section-title,.ef-approach .ef-philosophy .ac-section-title{margin-bottom:28px}
+ .ef-background .ef-origins .ac-section-title h2,.ef-approach .ef-philosophy .ac-section-title h2{font-size:35px;line-height:44px}
+ .ef-background .ef-origins .ac-section-title .ac-eyebrow{margin-bottom:32px}
+ .ef-background .ef-origins .ac-copy{max-width:600px;line-height:30px;margin-bottom:29px}
+ .ef-background .ef-origins .ac-feature{min-height:316px;padding:36px 31px 24px}
+ .ef-background .ef-origins .ac-feature h2{font-size:39px;line-height:48px;margin:26px 0 22px}
+ .ef-background .ef-origins .ac-feature p:not(.ac-eyebrow){font-size:17px;line-height:28px;margin-bottom:24px}
+ .ef-background .ef-timeline-band{margin-top:60px;padding:46px 0 42px;min-height:440px}
+ .ef-timeline-band .ac-section-title .ac-eyebrow{margin-bottom:25px}
+ .ef-timeline-band .ac-section-title h2{font-size:32px;line-height:40px;margin-bottom:8px}
+ .ef-timeline-band .ac-section-title>p:not(.ac-eyebrow){font-size:16px;line-height:24px}
+ .ef-timeline-band .ac-timeline{margin-top:54px;padding-top:32px;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+ .ef-timeline-band .ac-timeline article>span{display:block;line-height:46px}
+ .ef-timeline-band .ac-timeline h3{margin:4px 0 8px;line-height:26px}
+ .ef-timeline-band .ac-timeline p{max-width:260px;line-height:24px}
+ .ef-background .ef-indonesia{margin-top:50px;min-height:278px}
+ .ef-indonesia>div{padding-top:18px}
+ .ef-indonesia .ac-section-title{margin-bottom:26px}.ef-indonesia .ac-section-title h2{font-size:32px;line-height:40px;max-width:460px}
+ .ef-indonesia .ac-copy{font-size:17px;line-height:28px;max-width:600px}
+ .ef-indonesia .ac-feature{min-height:278px;padding:32px 31px 18px}
+ .ef-indonesia .ac-feature h2{font-size:34px;line-height:44px;margin:20px 0 14px}
+ .ef-indonesia .ac-feature p:not(.ac-eyebrow){max-width:440px;line-height:28px;margin-bottom:24px}
+ .ef-background .ac-next{margin-top:52px;margin-bottom:40px}
+ .ef-background .ac-next .action:first-child{width:174px}.ef-background .ac-next .action:nth-child(2){width:182px}
+ .ef-approach .ac-content{padding-top:60px}
+ .ef-approach .ef-philosophy{min-height:228px;border-bottom:1px solid var(--line);padding-bottom:36px}
+ .ef-approach .ef-philosophy .ac-section-title .ac-eyebrow{margin-bottom:30px}
+ .ef-approach .ef-philosophy .ac-copy{max-width:560px;line-height:29px}
+ .ef-approach .ef-philosophy .ac-feature{padding-top:38px}
+ .ef-approach .ef-philosophy .ac-feature h2{margin:0 0 22px;line-height:38px}
+ .ef-approach .ef-philosophy .ac-feature p:not(.ac-eyebrow){max-width:510px;line-height:28px}
+ .ef-principles{margin-top:48px;min-height:558px;padding:43px 0 56px}
+ .ef-principles .ac-section-title{margin-bottom:24px}
+ .ef-principles .ac-section-title h2{font-size:34px;line-height:44px;margin-bottom:8px}
+ .ef-principles .ac-section-title>p:not(.ac-eyebrow){font-size:16px;line-height:24px}
+ .ef-principles .ac-three{gap:20px 16px}
+ .ef-principles .ac-card{min-height:152px;padding:0}
+ .ef-principles .ac-card-body{padding:20px 21px 16px}
+ .ef-principles .ac-card-body .ac-eyebrow{margin-bottom:12px;line-height:20px}
+ .ef-practice{margin-top:62px;grid-template-columns:minmax(0,600fr) minmax(0,616fr);gap:64px;align-items:start;min-height:390px}
+ .ef-practice .ac-figure img{height:365px}
+ .ef-practice>div{padding-top:10px}
+ .ef-practice .ac-section-title{margin-bottom:26px}
+ .ef-practice .ac-section-title h2{font-size:32px;line-height:40px}
+ .ef-practice .ac-steps{margin:0;gap:28px}
+ .ef-practice .ac-steps li{min-height:55px}
+ .ef-practice .ac-steps strong{line-height:26px}
+ .ef-practice .ac-steps p{line-height:24px;margin-top:4px}
+ .ef-approach .ac-next{margin:50px 0 28px}
+ .ef-approach .ac-next .action:first-child{width:164px}.ef-approach .ac-next .action:nth-child(2){width:174px}
+ .ef-academy .ac-split-grid{padding-top:32px;min-height:540px}
+ .ef-academy .ac-split h1{font-size:49px;line-height:59px}
+ .ef-academy .ac-split figure img{height:454px}
+ .ef-academy .ac-split-copy>p:not(.ac-eyebrow){margin-top:34px}
+ .ef-academy .ac-split .actions{margin-top:40px}
+ .ef-academy .ac-split .actions .action:first-child{width:188px}.ef-academy .ac-split .actions .action:nth-child(2){width:178px}
+ .ef-pathways{padding:60px 0 45px;min-height:692px}
+ .ef-pathways .ac-section-title .ac-eyebrow{margin-bottom:28px}
+ .ef-pathways .ac-section-title h2{font-size:36px;line-height:46px}
+ .ef-pathways .ac-section-title>p:not(.ac-eyebrow){font-size:16px;line-height:24px}
+ .ef-pathways .ac-section-title{margin-bottom:28px}
+ .ef-pathways .ac-three{gap:16px}
+ .ef-pathways .ac-card{min-height:410px;padding:11px}
+ .ef-pathways .ac-card-photo{height:194px}
+ .ef-pathways .ac-card-body{padding:24px 11px 15px}
+ .ef-pathways .ac-card-body h3{font-size:25px;line-height:32px;margin-bottom:8px}
+ .ef-pathways .ac-card-body .ac-eyebrow{margin-bottom:10px;line-height:17px}
+ .ef-pathways .ac-card-body p:not(.ac-eyebrow){font-size:16px;line-height:26px;max-width:326px;min-height:52px}
+ .ef-pathways .ac-card-body .text-link{font-size:15px;margin-top:20px}
+ .ef-pathways .ac-note{font-size:12px;line-height:18px;margin-top:10px}
+ .ef-curriculum{grid-template-columns:minmax(0,584fr) minmax(0,648fr);gap:48px;margin-top:0;padding:50px 0 68px;min-height:460px}
+ .ef-curriculum .ac-section-title{margin-bottom:24px}
+ .ef-curriculum .ac-section-title h2{font-size:34px;line-height:44px}
+ .ef-curriculum .ac-copy{font-size:17px;line-height:29px;max-width:490px;margin-bottom:65px}
+ .ef-curriculum>div>.action{width:184px}
+ .ef-curriculum .ac-compact{gap:18px 8px}
+ .ef-curriculum .ac-mini-card{min-height:102px;padding:17px 19px}
+ .ef-curriculum .ac-mini-card h3{font-size:17px;font-weight:600;line-height:24px}
+ .ef-curriculum .ac-mini-card:last-child h3{font-size:15px}
+ .ef-workshops{margin-top:60px;min-height:380px}
+ .ef-workshops .ac-section-title{margin-bottom:24px}
+ .ef-workshops .ac-section-title h2{font-size:34px;line-height:44px}
+ .ef-workshops .ac-section-title>p:not(.ac-eyebrow){font-size:16px;line-height:24px}
+ .ef-workshops .ac-heading-row>.action{width:186px}
+ .ef-workshops .ac-three{gap:16px}
+ .ef-workshops .ac-card{padding:0;min-height:142px}
+ .ef-workshops .ac-card-body{padding:20px 19px 18px}
+ .ef-workshops .ac-card-body .ac-eyebrow{font-size:11px;line-height:16px;margin-bottom:14px}
+ .ef-workshops .ac-card-body h3{font-size:19px;line-height:26px;margin-bottom:0}
+ .ef-workshops .ac-card-body .text-link{margin-top:12px;font-size:14px;font-weight:600}
+ .ef-workshops .ac-note{font-size:14px;line-height:22px;margin-top:24px}
+ .ef-master{margin-top:0;grid-template-columns:minmax(0,620fr) minmax(0,636fr);gap:24px}
+ .ef-master .ac-feature{min-height:222px;padding:25px}
+ .ef-master .ac-feature .ac-eyebrow{font-size:12px;margin-bottom:22px}
+ .ef-master .ac-feature h2{font-size:34px;line-height:44px;margin:0 0 12px}
+ .ef-master .ac-feature:nth-child(2) h2{font-size:29px}
+ .ef-master .ac-feature p:not(.ac-eyebrow){font-size:16px;line-height:26px;max-width:450px;margin-bottom:12px}
+ .ef-master .text-link{font-size:14px}
+ .ef-academy .ac-next{margin:38px 0 24px;min-height:96px}
+ .ef-academy .ac-next .action:first-child{width:180px}.ef-academy .ac-next .action:nth-child(2){width:176px}
+}
+@media(max-width:1259px){.ef-page .ac-content{padding-top:48px;padding-bottom:40px}.ef-timeline-band,.ef-principles,.ef-curriculum{padding:40px 0}.ef-page .ac-next{margin-top:40px}.ef-page .ac-next .actions{flex-shrink:1}.ef-pathways .ac-card{height:100%}}
+@media(max-width:960px){.ef-timeline-band .ac-timeline:before,.ef-timeline-band .ac-timeline article:before{display:none}.ef-page .ac-split .actions{flex-wrap:wrap}.ef-practice{align-items:start}.ef-page .ac-next .actions{flex-wrap:wrap}}
