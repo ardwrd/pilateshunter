@@ -298,3 +298,136 @@
  .fd-profile .detail-grid>aside .action{margin-top:16px}
  .fd-profile .detail-section .directory-grid{margin-top:12px}
 }
+
+/* M04: eight academy/about mobile SVGs, 390px reference.
+   Scoped to editorial and academy modules; desktop and workshop routes unchanged. */
+.m04-only{display:none}
+@media(max-width:960px){
+ :is(.ef-page,.af-page) .m04-only{display:block}
+ :is(.ef-page,.af-page) .ac-split,:is(.ef-page,.af-page) .ac-page-intro{background:#fff}
+ :is(.ef-page,.af-page) .ac-split-grid{grid-template-columns:minmax(0,1fr);gap:0;padding:20px 0 24px;min-height:0}
+ :is(.ef-page,.af-page) .ac-split-copy{display:contents}
+ :is(.ef-page,.af-page) .ac-crumb{font-size:12px;line-height:18px;margin:0 0 24px;color:var(--accent);height:auto}
+ :is(.ef-page,.af-page) .ac-split-copy>.ac-eyebrow,:is(.ef-page,.af-page) .ac-page-intro .ac-eyebrow{display:none}
+ :is(.ef-page,.af-page) .ac-split h1,:is(.ef-page,.af-page) .ac-page-intro h1{font-size:29px;line-height:35px;letter-spacing:0}
+ :is(.ef-background,.ef-approach) .ac-split h1{font-size:30px;line-height:36px}
+ :is(.ef-page,.af-page) .ac-split-copy>p:not(.ac-eyebrow),:is(.ef-page,.af-page) .ac-lead{font-size:14px;line-height:21px;margin:8px 0 16px;max-width:none}
+ :is(.ef-page,.af-page) .ac-split figure{grid-row:4;margin:0}
+ :is(.ef-page,.af-page) .ac-split figure img{width:100%;height:230px;border-radius:12px;object-fit:cover}
+ :is(.ef-page,.af-page) .ac-split figcaption{font-size:11px;line-height:16px;margin:4px 0 0}
+ :is(.ef-page,.af-page) .ac-split .actions{grid-row:5;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:16px 0 0}
+ :is(.ef-page,.af-page) .ac-split .actions:empty{display:none}
+ :is(.ef-page,.af-page) .ac-split .actions .action:nth-child(n){width:100%;min-width:0;height:48px;font-size:13px;padding-inline:12px}
+ :is(.ef-page,.af-page) .ac-page-intro{height:auto;padding:20px 0 0}
+ :is(.ef-page,.af-page) .ac-page-intro .ac-lead{margin-bottom:0}
+ :is(.ef-page,.af-page) .ac-content{padding:24px 0 40px}
+ :is(.ef-page,.af-page) .ac-two,:is(.ef-page,.af-page) .ac-three,:is(.ef-page,.af-page) .ac-four,:is(.ef-page,.af-page) .ac-detail-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ :is(.ef-page,.af-page) .ac-section{margin-top:36px;min-height:0}
+ :is(.ef-page,.af-page) .ac-section-title{margin:0 0 12px}
+ :is(.ef-page,.af-page) .ac-section-title>.ac-eyebrow{display:none}
+ :is(.ef-page,.af-page) .ac-section-title h2{font-size:23px;line-height:29px;margin:0 0 8px}
+ :is(.ef-page,.af-page) .ac-section-title>p:not(.ac-eyebrow),:is(.ef-page,.af-page) .ac-copy{font-size:14px;line-height:21px;margin:0 0 12px;max-width:none}
+ :is(.ef-page,.af-page) .ac-feature{padding:16px;border-radius:12px;min-height:0}
+ :is(.ef-page,.af-page) .ac-feature h2{font-size:19px;line-height:25px;margin:0 0 6px}
+ :is(.ef-page,.af-page) .ac-feature p:not(.ac-eyebrow){font-size:14px;line-height:21px;margin:0 0 10px}
+ :is(.ef-page,.af-page) .ac-feature .ac-eyebrow{font-size:11px;line-height:16px;letter-spacing:0;margin:0 0 6px}
+ :is(.ef-page,.af-page) .ac-feature .action,:is(.ef-page,.af-page) .ac-content .action{max-width:100%;min-width:0;height:48px;font-size:13px;white-space:normal;text-align:center}
+ :is(.ef-page,.af-page) .ac-next{display:block;min-height:0;padding:24px 16px 20px;margin:36px 0 0;border-radius:14px;background:var(--accent);color:white}
+ :is(.ef-page,.af-page) .ac-next h2{font-size:22px;line-height:28px;margin:0 0 6px}
+ :is(.ef-page,.af-page) .ac-next p{font-size:14px;line-height:21px;color:white}
+ :is(.ef-page,.af-page) .ac-next .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;margin-top:16px}
+ :is(.ef-page,.af-page) .ac-next .actions .action:nth-child(n){width:100%;min-width:0;background:white;color:var(--accent);border-color:white;height:48px;font-size:13px}
+ .ef-background .ac-next,.ef-approach .ac-next{background:white;color:var(--ink);border:0;padding:0}
+ .ef-background .ac-next p,.ef-approach .ac-next p{color:var(--muted)}
+ .ef-background .ac-next .actions .action:first-child,.ef-approach .ac-next .actions .action:last-child{background:var(--accent);color:white;border-color:var(--accent)}
+ .ef-background .ac-next .actions .action:last-child,.ef-approach .ac-next .actions .action:first-child{border-color:var(--accent)}
+ .ef-background .ef-origins .ac-feature,.ef-background .ef-indonesia .ac-feature,.ef-approach .ef-philosophy .ac-feature{background:var(--soft);border:0;padding:16px}
+ .ef-background .ef-origins .ac-feature h2 br{display:none}
+ .ef-background .ef-origins .ac-feature small,.ef-background .ef-origins .ac-feature>.ac-eyebrow{display:none}
+ .ef-background .ef-indonesia .ac-feature .action{width:100%}
+ .ef-page :is(.ef-timeline-band,.ef-principles,.ef-curriculum):before{display:none}
+ .ef-background .ac-timeline{margin-top:12px;padding:0;gap:18px}
+ .ef-background .ac-timeline:before,.ef-background .ac-timeline article:before{display:none}
+ .ef-background .ac-timeline article>span{display:inline-block;padding:4px 10px;background:#f8ecee;border-radius:12px;font-size:11px;line-height:16px}
+ .ef-background .ac-timeline h3{font-size:19px;line-height:25px;margin:6px 0 4px}
+ .ef-background .ac-timeline p{font-size:14px;line-height:21px}
+ .ef-approach .ef-philosophy .ac-feature h2{font-size:19px;line-height:25px}
+ .ef-approach .ef-principles .ac-card{border:0;padding:0}
+ .ef-approach .ef-principles .ac-card-body{padding:0}
+ .ef-approach .ef-principles .ac-card-body .ac-eyebrow{font-size:11px;line-height:16px;letter-spacing:0;margin-bottom:4px}
+ .ef-approach .ef-principles .ac-card-body h3{font-size:19px;line-height:25px}
+ .ef-approach .ef-principles .ac-card-body p:not(.ac-eyebrow){font-size:14px;line-height:21px;max-width:none}
+ .ef-approach .ef-practice .ac-figure{display:none}
+ .ef-approach .ac-steps{gap:12px}
+ .ef-approach .ac-steps li{padding:16px;background:var(--soft);border-radius:12px;min-height:106px}
+ .ef-approach .ac-steps li:before{display:none}
+ .ef-approach .ac-steps strong{font-size:19px;line-height:25px}
+ .ef-approach .ac-steps p{font-size:14px;line-height:21px}
+ :is(.ef-page,.af-page) .ac-card{padding:12px;border-radius:14px;min-height:0}
+ :is(.ef-page,.af-page) .ac-card-body{padding:12px 4px 4px;min-height:0}
+ :is(.ef-page,.af-page) .ac-card-body h3{font-size:19px;line-height:25px;margin:0 0 6px;min-height:0}
+ :is(.ef-page,.af-page) .ac-card-body p:not(.ac-eyebrow){font-size:14px;line-height:21px;min-height:0;max-width:none}
+ :is(.ef-page,.af-page) .ac-card-body .ac-eyebrow{font-size:11px;line-height:16px;letter-spacing:0;margin:0 0 6px}
+ :is(.ef-page,.af-page) .ac-card-body .text-link,:is(.ef-page,.af-page) .ac-card-body .ac-text-button{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;height:48px;border:1px solid var(--accent);border-radius:24px;margin:14px 0 0;font-size:13px;font-weight:700;padding:0 10px}
+ :is(.ef-page,.af-page) .ac-card-body .text-link svg,:is(.ef-page,.af-page) .ac-card-body .ac-text-button svg{display:none}
+ .ef-academy .ef-pathways .ac-card-photo{display:none}
+ .ef-academy .ef-pathways .ac-card-body .ac-eyebrow,.ef-academy .ef-pathways .ac-note{display:none}
+ .ef-academy .ef-pathways .ac-card-body{padding:16px 4px 4px}
+ .ef-academy .ef-curriculum>div:first-child>.ac-copy,.ef-academy .ef-curriculum>div:first-child>.action{display:none}
+ .ef-academy .ef-curriculum .ac-compact{gap:14px}
+ .ef-academy .ac-mini-card{padding:16px;min-height:94px;border-radius:14px}
+ .ef-academy .ac-mini-card .ac-eyebrow{font-size:19px;line-height:25px;color:var(--ink);letter-spacing:0;margin:0 0 4px}
+ .ef-academy .ac-mini-card h3{font-size:14px;line-height:21px;font-weight:400;color:var(--muted)}
+ .ef-academy .m04-program-abc{order:-1}
+ .ef-academy .m04-course-cta .action{width:100%}
+ .ef-academy .ef-workshops .ac-heading-row>.action{display:none}
+ .ef-academy .ef-workshops .ac-card-photo{height:180px;border-radius:12px}
+ .ef-academy .ef-workshops .ac-card-body .ac-eyebrow{display:none}
+ .ef-academy .ef-master .ac-feature{background:white;border:0;padding:0}
+ .ef-academy .ef-master .ac-feature .text-link{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border:1px solid var(--accent);border-radius:24px;margin-top:12px;font-size:13px}
+ .ef-academy .ef-master .ac-feature .text-link svg{display:none}
+ .af-page .ac-filters{grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 10px}
+ .af-page .ac-filters input,.af-page .ac-filters select{font-size:14px;height:48px;border-radius:10px}
+ .af-training-list .ac-content>.ac-section-title,.af-students .ac-content>.ac-section-title{display:none}
+ .af-training-list .ac-results,.af-students .ac-results{display:flex;flex-direction:column-reverse;align-items:stretch;gap:12px;margin:0 0 12px;font-size:12px}
+ .af-training-list .ac-results label,.af-students .ac-results label{display:flex;align-items:center;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:10px;gap:4px;font-size:14px}
+ .af-training-list .ac-results select,.af-students .ac-results select{font-size:14px;flex:1;min-width:0;height:44px}
+ .af-training-list .ac-training-image .ac-card-photo,.af-activities .ac-activity-grid .ac-card-photo{height:180px;border-radius:12px}
+ .af-training-list .ac-training .ac-card-body{min-height:0}
+ .af-training-list .ac-training:first-child .ac-card-body h3{font-size:19px}
+ .af-training-list .ac-training .ac-card-body strong{font-size:24px;line-height:32px;margin:8px 0 0}
+ .af-training-list .ac-training .ac-card-body p:not(.ac-eyebrow){font-size:14px;line-height:21px}
+ .af-training-detail .ac-split .actions{display:none}
+ .af-training-detail .ac-content{padding-top:0}
+ .af-training-detail .ac-detail-grid{display:flex;flex-direction:column;gap:32px}
+ .af-training-detail .ac-detail-grid>aside{order:-1;width:100%;background:white;border:1px solid var(--line);border-radius:14px;padding:16px}
+ .af-training-detail .ac-booking h2{font-size:27px;line-height:35px;margin:12px 0 0;color:var(--accent)}
+ .af-training-detail .ac-booking dl{margin:12px 0}
+ .af-training-detail .ac-booking dl>div{padding:4px 0;border:0;min-height:24px}
+ .af-training-detail .ac-booking dt,.af-training-detail .ac-booking dd{font-size:13px;line-height:20px}
+ .af-training-detail .ac-booking .action{width:100%;margin:8px 0 0}
+ .af-training-detail .ac-booking .text-link{display:none}
+ .af-training-detail .ac-checklist li,.af-training-detail .ac-agenda li{font-size:14px;line-height:21px;padding:6px 0;height:auto}
+ .af-training-curriculum .ac-bordered{padding:0;background:white;border:0}
+ .af-training-curriculum .ac-bordered h3{font-size:17px;line-height:24px}
+ .af-certification .m04-cert-cover{margin:0 0 32px}
+ .af-certification .m04-cert-cover img{width:100%;height:220px;border-radius:12px;object-fit:cover}
+ .af-certification .ac-content>.ac-three .ac-card-body .ac-eyebrow{font-size:11px;line-height:16px;margin:0 0 6px}
+ .af-certification .ac-content>.ac-three .ac-card-body h3{font-size:19px;line-height:25px}
+ .af-cert-feature{padding:0;min-height:0}
+ .af-cert-feature:before,.af-cert-feature .ac-figure{display:none}
+ .af-cert-feature .action{width:100%}
+ .af-cert-faq .ac-bordered{padding:16px}
+ .af-students .ac-table-wrap,.af-students .m04-student-pagination{display:none}
+ .af-students .m04-student-cards{display:grid;gap:14px}
+ .m04-student-card{min-height:157px;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+ .m04-student-card h3{font-size:19px;line-height:25px;margin-bottom:6px}
+ .m04-student-card .ac-status{font-size:11px;min-width:0;margin-bottom:8px}
+ .m04-student-card p{font-size:14px;line-height:21px}
+ .m04-student-card small{display:block;font-size:13px;line-height:20px;color:var(--muted);overflow-wrap:anywhere}
+ .af-activities .ac-content{display:flex;flex-direction:column}
+ .af-activities .ac-content>.ac-filters{order:-1;margin-bottom:28px}
+ .af-activities .ac-activity-grid .ac-card-body .ac-eyebrow{display:none}
+ .af-activities .ac-activity-grid .ac-card-body h3{font-size:19px;line-height:25px}
+ :is(.ef-page,.af-page) .ac-note{font-size:12px;line-height:19px;margin-top:16px}
+}

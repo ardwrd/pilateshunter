@@ -32,3 +32,22 @@ ce98b497450bd9313621 5cb110d78d3a582ee24a
 5313eca7245d87e0facc 50e21d329fd9a0f0dace
 fbc1cd867879274c316b 7bf376f255172f378cb0
 MOBILE_PHOTOS
+
+# M04: mobile academy assets, source SHA-256 prefixes. Keep explicit fallback warning.
+while read -r mobile desktop; do
+ if unzip -p "$tmp/images.zip" "public/images/$mobile.webp" > "public/images/$mobile.webp" 2>/dev/null && test -s "public/images/$mobile.webp"; then
+  echo "M04 source photo found: $mobile"
+ else
+  cp "public/images/$desktop.webp" "public/images/$mobile.webp"
+  echo "::warning::M04 mobile source photo $mobile missing; temporary desktop photo $desktop used"
+ fi
+done <<'M04_PHOTOS'
+0c9c7c6e15e9ad7abb1f 1a9e08c05cc09ddbfb8a
+39d5d55764b34d7df069 1a9e08c05cc09ddbfb8a
+28855a24f83465f76aeb 8d2d4d7bafc310056255
+31267db8a70667db4734 8d2d4d7bafc310056255
+50a497e468263ba18543 f8e14104566ec9e70f82
+4deae435b99782aaebf7 6976877c47de7569508e
+226225ce89c6f94d8f33 6973799d49dca06f7b89
+315ba12fb64029534a3d 9167d103b8400c084488
+M04_PHOTOS

@@ -1,0 +1,13 @@
+import {test,expect} from "@playwright/test";
+const routes=["/our-background/","/our-approach/","/academy/","/instructor-training/","/instructor-training/abc/","/certification/","/student-directory/","/student-activities/"];
+for(const width of [320,390,414])test("M04 native mobile academy "+width,async({browser})=>{
+ const context=await browser.newContext({viewport:{width,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:"reduce"});
+ try{const page=await context.newPage();const noOverflow=async()=>expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ for(const route of routes){await page.goto(route);await page.evaluate(()=>document.fonts.ready);await expect(page.locator("main h1")).toBeVisible();await noOverflow();const broken=await page.locator("main img:visible").evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>(i as HTMLImageElement).decode().catch(()=>{})));return imgs.filter(i=>!(i as HTMLImageElement).naturalWidth).length});expect(broken,route).toBe(0);await page.screenshot({path:"test-results/m04-"+width+route.replaceAll("/","-")+".png",fullPage:true});}
+ await page.goto("/academy/");await expect(page.locator(".ac-split figure img")).toHaveCSS("height","230px");const hero=await page.locator(".ac-split figure").boundingBox(),action=await page.locator(".ac-split .action").first().boundingBox();expect(action!.y).toBeGreaterThanOrEqual(hero!.y+hero!.height);
+ await page.goto("/student-directory/");await expect(page.locator(".ac-table-wrap")).not.toBeVisible();await expect(page.locator(".m04-student-card")).toHaveCount(6);await expect(page.locator(".m04-student-card").first()).toBeVisible();await page.getByLabel("Search name or certificate ID").fill("DEMO-26002");await expect(page.locator(".m04-student-card")).toHaveCount(1);await expect(page.locator(".m04-student-card").first()).toContainText("Nadia Wijaya");
+ await page.goto("/instructor-training/");await expect(page.locator(".ac-training-image img").first()).toHaveCSS("height","180px");await page.getByLabel("All categories",{exact:true}).selectOption("Equipment");await expect(page.locator(".ac-training")).toHaveCount(4);
+ await page.goto("/instructor-training/abc/");const booking=await page.locator(".ac-booking").boundingBox(),body=await page.locator(".ac-detail-grid>div").boundingBox();expect(booking!.y).toBeLessThan(body!.y);
+ await page.goto("/student-activities/");await page.getByRole("button",{name:"View Activity Gallery"}).first().tap();await expect(page.locator("dialog")).toBeVisible();await page.getByRole("button",{name:"Close gallery"}).tap();await expect(page.locator("dialog")).not.toBeVisible();
+ }finally{await context.close()}
+});
