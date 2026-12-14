@@ -40,6 +40,7 @@ export function ViewportReveal(){
   if(!("IntersectionObserver" in window)||media.matches)return;
   const seen=new WeakSet<HTMLElement>(),pending=new Set<HTMLElement>(),tracked=new Set<HTMLElement>();
   let disposed=false,frame=0;
+  const stagger=Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ph-motion-stagger"))||85;
   const settle=(el:HTMLElement)=>{
    pending.delete(el);observer.unobserve(el);
    el.dataset.phReveal="settled";el.style.removeProperty("--ph-reveal-delay");
@@ -53,7 +54,7 @@ export function ViewportReveal(){
   const groupReveal=(elements:HTMLElement[])=>{
    const counts=new Map<Element,number>();
    elements.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top||a.getBoundingClientRect().left-b.getBoundingClientRect().left);
-   for(const el of elements){const group=el.parentElement||el,i=counts.get(group)||0;counts.set(group,i+1);reveal(el,Math.min(i,3)*85)}
+   for(const el of elements){const group=el.parentElement||el,i=counts.get(group)||0;counts.set(group,i+1);reveal(el,Math.min(i,3)*stagger)}
   };
   const observer=new IntersectionObserver(entries=>{
    groupReveal(entries.filter(e=>e.isIntersecting).map(e=>e.target as HTMLElement));
@@ -85,19 +86,21 @@ export function ViewportReveal(){
   }
   function end(event:AnimationEvent){if(event.animationName==="ph-soft-reveal"&&event.target instanceof HTMLElement&&event.target.dataset.phReveal==="revealed")settle(event.target)}
   function clearMotion(){for(const el of tracked)settle(el)}
-  function motionChange(){if(media.matches)clearMotion()}
+  function motionChange(){if(media.matches)clearMotion();else schedule()}
+  function visibilityChange(){if(document.hidden)clearMotion()}
   function hashReveal(){const hash=window.location.hash.slice(1);if(!hash)return;let target:HTMLElement|null=null;try{target=document.getElementById(decodeURIComponent(hash))}catch{}for(let el=target;el;el=el.parentElement)if(el.dataset.phReveal)settle(el)}
   const mutations=new MutationObserver(schedule);
   mutations.observe(document.body,{childList:true,subtree:true});
   document.addEventListener("focusin",focus);
   document.addEventListener("animationend",end);
+  document.addEventListener("visibilitychange",visibilityChange);
   window.addEventListener("resize",schedule,{passive:true});
   window.addEventListener("hashchange",hashReveal);
   window.addEventListener("beforeprint",clearMotion);
   media.addEventListener("change",motionChange);
   register();hashReveal();
   return ()=>{disposed=true;if(frame)cancelAnimationFrame(frame);observer.disconnect();mutations.disconnect();
-   document.removeEventListener("focusin",focus);document.removeEventListener("animationend",end);
+   document.removeEventListener("focusin",focus);document.removeEventListener("animationend",end);document.removeEventListener("visibilitychange",visibilityChange);
    window.removeEventListener("resize",schedule);window.removeEventListener("hashchange",hashReveal);
    window.removeEventListener("beforeprint",clearMotion);media.removeEventListener("change",motionChange);
    for(const el of tracked){delete el.dataset.phReveal;el.style.removeProperty("--ph-reveal-delay")}
