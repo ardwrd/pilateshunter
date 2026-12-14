@@ -1,0 +1,180 @@
+/* Pass 07 — calendar source geometry, native controls, dynamic time grids.
+Reference: 1440px Desktop SVG; responsive panels expand for extra activities. */
+.cal-page .ac-page-intro{background:#faf8f6}
+.cal-page .ac-crumb{color:var(--accent);font-weight:500;line-height:22px}
+.cal-page .ac-page-intro .ac-eyebrow{letter-spacing:1px}
+.cal-page .ac-page-intro h1{letter-spacing:0}
+.cal-page :is(.studio,.academy,.workshop,.special){--kind:#3564a3;--kind-bg:#eff6ff}
+.cal-page .academy{--kind:#8d1825;--kind-bg:#f8ecee}
+.cal-page .workshop{--kind:#7952a4;--kind-bg:#f3e8ff}
+.cal-page .special{--kind:#b67837;--kind-bg:#fff7ed}
+.cal-modal .studio{--kind:#3564a3;--kind-bg:#eff6ff}
+.cal-modal .academy{--kind:#8d1825;--kind-bg:#f8ecee}
+.cal-modal .workshop{--kind:#7952a4;--kind-bg:#f3e8ff}
+.cal-modal .special{--kind:#b67837;--kind-bg:#fff7ed}
+.cal-page .cal-side,.cal-page .cal-board{border-radius:14px}
+.cal-page .cal-select,.cal-page .cal-toolbar>select{height:46px;border-radius:9px;font-size:15px}
+.cal-page .cal-views{height:46px;border-radius:9px;gap:0;padding:3px}
+.cal-page .cal-views button{flex:1;min-width:0;padding:0 12px;height:38px;font-size:14px}
+.cal-page .cal-views button[aria-pressed=true]:hover{background:var(--accent);color:white}
+.cal-page .cal-filter-panel{width:320px;max-width:calc(100vw - 32px);min-height:268px;border-radius:12px;padding:16px;box-shadow:4px 4px 16px #201c1d18}
+.cal-page .cal-filter-panel h3{font-size:15px;line-height:22px;margin:0 0 12px}
+.cal-page .cal-filter-panel .cal-types{gap:17px}
+.cal-page .cal-filter-panel .cal-types label{font-size:14px;line-height:22px}
+.cal-page .cal-filter-actions{padding-top:12px;margin-top:16px}
+.cal-page .cal-filter-actions .action{width:120px;min-width:120px;height:36px;min-height:36px;border-radius:8px}
+.cal-page .cal-types input{width:17px;height:17px}
+.cal-page .cal-dot{width:10px;height:10px}
+.cal-page .cal-mini-grid button[aria-pressed=true]:hover{background:var(--accent);color:white}
+.cal-page .cal-board-head h3{font-size:21px;line-height:29px}
+.cal-page .cal-board-head p{font-size:14px;line-height:22px;margin-top:4px}
+.cal-page .cal-today{width:84px;height:38px;font-size:14px}
+.cal-page .cal-arrow{width:38px;height:38px}
+.cal-page .cal-day-grid,.cal-page .cal-week-grid{border-radius:0;border:0;min-width:0}
+.cal-page .cal-hour{font-size:13px;padding-top:0;align-items:flex-start;justify-content:flex-end;padding-right:12px;border-right:0;line-height:20px}
+.cal-page .cal-event{border-left:0;border-radius:7px;color:var(--ink)}
+.cal-page .cal-event>span{font-size:12px;line-height:16px}
+.cal-page .cal-event strong{font-size:15px;line-height:19px}
+.cal-page .cal-event small{font-size:13px;line-height:17px}
+.cal-page .cal-day-grid .cal-event.studio{padding:4px 14px;gap:0 8px}
+.cal-page .cal-day-grid .cal-event.studio small{font-size:12px;line-height:16px}
+.cal-page .cal-day-grid .cal-event.workshop{padding:5px 14px}
+.cal-page .cal-day-grid .cal-event-link{font-size:13px;margin-top:7px}
+.cal-page .cal-week-grid .cal-event{padding:4px 8px;border-radius:5px;gap:0}
+.cal-page .cal-week-grid .cal-event span,.cal-page .cal-week-grid .cal-event small{font-size:10px;line-height:14px}
+.cal-page .cal-week-grid .cal-event strong{font-size:12px;line-height:17px}
+.cal-page .cal-week-grid .cal-event.studio strong{font-size:10px;line-height:14px}
+.cal-page .cal-week-grid .cal-overlap{padding:3px;overflow-wrap:anywhere}
+.cal-page .cal-week-title{font-size:14px;background:#faf8f6;font-weight:500}
+.cal-page .cal-week-title.selected{background:#f8ecee;color:var(--accent)}
+.cal-page .cal-month-grid{border-radius:0}
+.cal-page .cal-month-weekday{background:white;font-size:14px;padding:0;display:grid;place-items:center;height:40px}
+.cal-page .cal-month-cell{height:100px;min-height:100px;padding:12px 14px}
+.cal-page .cal-month-cell.other{background:#faf8f6;opacity:1}
+.cal-page .cal-month-cell.selected{background:#f8ecee}
+.cal-page .cal-day-number{width:28px;height:28px;font-size:17px;border-radius:50%}
+.cal-page .cal-month-cell.selected .cal-day-number{background:transparent;color:var(--accent);font-weight:600}
+.cal-page .cal-month-cell.selected .cal-day-number:hover{background:var(--accent);color:white}
+.cf-month-events{display:flex;gap:6px;flex-wrap:wrap}
+.cal-page .cal-month-event{padding:3px;display:grid;place-items:center;background:transparent;width:20px;height:20px;border-radius:50%}
+.cal-page .cal-month-event:hover{background:var(--kind-bg)}
+.cal-page .cal-month-event .cal-dot{width:12px;height:12px}
+.cal-page .cal-list{gap:14px}
+.cal-page .cal-list-row{grid-template-columns:94px minmax(0,1fr) auto;gap:24px;min-height:80px;padding:9px 12px;border-radius:9px}
+.cf-list-date{background:var(--kind-bg);border-radius:8px;height:60px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:var(--kind)}
+.cf-list-date strong{font-size:14px;font-weight:600;line-height:20px}
+.cf-list-date small{font-size:11px;line-height:16px;margin:0;color:var(--kind)}
+.cal-page .cal-list-row h3{font-size:18px;line-height:24px}
+.cal-page .cal-list-row p{font-size:14px;line-height:20px;margin-top:3px}
+.cal-page .cal-list-row .ac-text-button{font-size:14px;margin-right:14px}
+.cal-page .ac-next{min-height:116px;padding:24px 32px;background:var(--accent);border:0;border-radius:16px;color:white}
+.cal-page .ac-next h2{font-size:26px;line-height:34px;margin-bottom:3px}
+.cal-page .ac-next p{font-size:16px;line-height:24px;color:#f8ecee}
+.cal-page .ac-next .action{width:204px;min-width:204px;height:48px;background:white;border-color:white;color:var(--accent)}
+.cal-page .ac-next .action:hover{background:#f8ecee}
+.cal-page .cal-modal{width:min(640px,calc(100vw - 32px));min-height:476px;max-height:calc(100dvh - 32px);border-radius:16px;margin:auto}
+.cal-page .cal-modal::backdrop{background:#201c1d99}
+.cal-page .cal-modal .ed-modal-head{padding:24px 28px 0;border:0}
+.cal-page .cal-modal .ed-modal-head h3{font-size:25px;line-height:32px}
+.cal-page .cal-modal .ed-modal-head button{width:36px;height:36px;display:grid;place-items:center;font-size:27px}
+.cal-page .cal-modal-body{padding:10px 28px 24px}
+.cal-page .cal-modal-body .cal-pill{height:28px;min-width:118px;justify-content:center;font-size:12px;border-radius:14px;align-items:center}
+.cal-page .cal-modal-body h2{font-size:30px;line-height:39px;margin:14px 0 24px}
+.cal-page .cf-modal-meta{display:flex;gap:12px;align-items:center;font-size:17px;line-height:25px;margin:10px 0}
+.cal-page .cf-modal-meta svg{color:var(--accent);width:17px;flex:none}
+.cal-page .cal-modal-body h3{font-size:29px;line-height:38px;margin-top:28px}
+.cal-page .cal-modal-body h3+p{font-size:15px;margin:3px 0 0}
+.cal-page .cal-modal-body .action{margin-top:34px;height:48px}
+.cal-page .cal-modal-body .ac-note{font-size:12px;line-height:18px;margin:10px 0 0}
+.cal-class-page .directory-intro{height:212px;background:white;text-align:center;display:flex;align-items:center;padding:0}
+.cal-class-page .directory-intro h1{font-size:40px;line-height:52px;letter-spacing:0}
+.cal-class-page .directory-intro p{font-size:17px;line-height:26px;margin-top:8px}
+.cal-class-page .cal-class-filter select{height:48px;border-radius:24px;font-size:15px}
+.cal-class-page .cal-class-filter .action{height:48px;border-radius:24px;background:var(--soft);color:var(--accent)}
+.cal-class-page .cal-class-table{border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden}
+.cal-class-page .cal-class-table th,.cal-class-page .cal-class-table td{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cal-class-page .cal-class-table tr>:last-child{border-right:0}
+.cal-class-page .cal-class-table tbody tr:last-child>*{border-bottom:0}
+.cal-class-page .cal-class-table thead th{height:81px;font-weight:500}
+.cal-class-page .cf-class-weekday{display:block;font-size:12px;line-height:20px;font-weight:600;color:var(--muted)}
+.cal-class-page .cf-class-date{display:block;font-size:23px;line-height:30px;color:var(--ink)}
+.cal-class-page .cal-class-table th:first-child{width:90px}
+.cal-class-page .cal-class-table tbody th{vertical-align:top;padding-top:20px;font-size:15px;font-weight:500}
+.cal-class-page .cal-class-table tbody td{height:139px;padding:9px;vertical-align:top}
+.cal-class-page .cal-class-card{height:121px;min-height:121px;border:0;border-radius:10px;padding:10px 12px;gap:3px}
+.cal-class-page .studio{--kind:#6b6260;--kind-bg:#f2eeec}
+.cal-class-page .academy{--kind:#8d1825;--kind-bg:#f8ecee}
+.cal-class-page .special{--kind:#a36f79;--kind-bg:#f6eff0}
+.cal-class-page .cal-class-card strong{font-size:15px;line-height:21px}
+.cal-class-page .cal-class-card small{font-size:12px;line-height:18px}
+.cal-class-page .cal-class-card .text-link{font-size:12px;font-weight:600;margin-top:8px;color:var(--accent)}
+.cal-class-page .cal-info{background:white;padding:0;border-radius:0;margin-top:18px;align-items:flex-end}
+.cal-class-page .cal-info h3{font-size:22px;line-height:30px}
+.cal-class-page .cal-info p{font-size:15px;line-height:24px;margin-top:2px}
+.cal-class-page .ac-next{min-height:166px;background:var(--soft);border:0;border-radius:16px;padding:32px}
+.cal-class-page .ac-next h2{font-size:26px;line-height:36px}
+.cal-class-page .ac-next p{font-size:16px;line-height:24px}
+.cal-class-page .ac-next .action{width:216px;height:48px}
+@media(min-width:1260px){
+.cal-page .ac-page-intro{height:252px;padding:32px 0 0}
+.cal-page .ac-page-intro .ac-crumb{margin:0 0 31px}
+.cal-page .ac-page-intro .ac-eyebrow{font-size:13px;line-height:20px;margin-bottom:14px}
+.cal-page .ac-page-intro h1{font-size:48px;line-height:61px}
+.cal-page .ac-page-intro .ac-lead{margin:10px 0 0;font-size:18px;line-height:28px}
+.cal-page .ac-content{padding:24px 0 32px}
+.cal-page .ac-content>h2{font-size:32px;line-height:42px}
+.cal-page .cal-description{margin:0 0 22px;font-size:16px;line-height:24px}
+.cal-page .cal-toolbar{grid-template-columns:minmax(0,288fr) minmax(0,232fr) minmax(0,232fr) minmax(0,130fr) minmax(0,334fr);gap:16px;margin-bottom:30px}
+.cal-page .cal-toolbar>.ac-text-button{font-size:14px;justify-self:start;white-space:nowrap;padding-left:8px}
+.cal-page .cal-layout{grid-template-columns:minmax(0,318fr) minmax(0,940fr);gap:22px}
+.cal-page .cal-layout.full{grid-template-columns:1fr}
+.cal-page .cal-side,.cal-page .cal-board{min-height:625px;padding:0}
+.cal-page .cal-board{padding:17px 23px 14px}
+.cal-page .cal-mini{padding:17px 23px 25px}
+.cal-page .cal-month-head{margin-bottom:18px;min-height:42px}
+.cal-page .cal-month-head h3{font-size:18px;line-height:26px}
+.cal-page .cal-month-head .cal-arrow{width:30px;height:30px;min-width:30px}
+.cal-page .cal-mini-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px 0}
+.cal-page .cal-mini-grid>span{height:39px}
+.cal-page .cal-mini-grid button{height:39px;width:34px;justify-self:center;border-radius:8px}
+.cal-page .cal-side-types{padding:25px 23px 18px;min-height:266px}
+.cal-page .cal-side-types h3{font-size:15px;line-height:22px;margin:0 0 12px}
+.cal-page .cal-side-types .cal-types{gap:15px}
+.cal-page .cal-side-types .cal-types label{font-size:13px;line-height:22px}
+.cal-page .cal-side-types p{font-size:12px;line-height:18px;margin-top:56px}
+.cal-page .cal-board-head{margin:0 0 30px;min-height:50px;flex-wrap:nowrap}
+.cal-page .cal-board-actions{flex:none;gap:8px}
+.cal-page .cal-day-grid{grid-template-columns:78px minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(10,49px);padding-right:8px}
+.cal-page .cal-day-grid .cal-event{margin:3px}
+.cal-page .cal-day-grid .cal-event.studio{height:43px}
+.cal-page .cal-board-note{font-size:13px;line-height:20px;margin:18px 0 0}
+.cal-page .cal-week-grid{grid-template-columns:56px repeat(7,minmax(0,1fr));grid-template-rows:40px repeat(10,46px);padding-right:10px}
+.cal-page .cal-week-grid .cal-event{margin:5px 4px 1px}
+.cal-page .cal-view-week .cal-board-head,.cal-page .cal-view-list .cal-board-head{margin-bottom:24px}
+.cal-page .cal-view-month .cal-board{min-height:696px}
+.cal-page .cal-view-month .cal-board-head{margin-bottom:34px;min-height:40px}
+.cal-page .cal-view-month .cal-board-head h3{font-size:22px}
+.cal-page .cal-view-month .cal-legend{margin:31px 0 0}
+.cal-page .cal-view-month .cal-legend span{flex:1}
+.cal-page .ac-next{margin-top:63px}
+.cal-page .cal-view-month+.ac-next{margin-top:42px}
+.cal-page .ac-content>.ac-note{font-size:13px;line-height:20px;margin-top:14px}
+.cal-class-page .directory-intro{padding-top:0}
+.cal-class-page .ac-content{padding:16px 0 32px}
+.cal-class-page .ac-content>.ac-results{margin:0 0 16px;min-height:40px}
+.cal-class-page .ac-content>.ac-results h3{font-size:23px;line-height:31px}
+.cal-class-page .cal-class-filter{grid-template-columns:minmax(0,396fr) minmax(0,336fr) minmax(0,336fr) minmax(0,164fr);gap:16px;margin-bottom:32px}
+.cal-class-page .cal-class-filter label{gap:4px;line-height:20px}
+.cal-class-page .cal-board-head{margin-bottom:0;align-items:flex-start}
+.cal-class-page .cal-board-head h3{font-size:26px;line-height:36px}
+.cal-class-page .cal-board-head p{margin-top:6px;font-size:14px;line-height:22px}
+.cal-class-page .cal-board-actions{gap:8px}
+.cal-class-page .cal-today{width:104px;height:44px;border-radius:22px}
+.cal-class-page .cal-board-actions .cal-arrow{width:44px;height:44px;border-radius:50%}
+.cal-class-page .cal-board-actions select{width:140px;height:44px;border-radius:22px;background:var(--accent);color:white;border-color:var(--accent)}
+.cal-class-page .cal-legend{justify-content:flex-end;gap:44px;margin:-22px 0 22px}
+.cal-class-page .ac-next{margin-top:40px}
+}
+@media(max-width:1259px){.cal-page .ac-next .actions{flex-shrink:1}.cal-page .cal-week-grid{min-width:780px}.cal-page .cal-list-row{gap:12px}.cal-page .cal-day-grid .cal-event strong{font-size:13px}.cal-class-page .cal-class-table{min-width:1150px}}
+@media(max-width:960px){.cal-page .cal-day-grid .cal-event.studio{display:grid;padding:4px 8px}.cal-page .cal-day-grid .cal-event.studio strong{font-size:12px}.cal-page .cal-day-grid .cal-event.studio small{font-size:10px}.cal-page .cal-board-head{flex-wrap:wrap}.cal-page .ac-next{flex-wrap:wrap}.cal-class-page .directory-intro{height:auto;min-height:180px}.cal-class-page .directory-intro h1{font-size:32px}.cal-class-page .cal-legend{justify-content:flex-start}}
+@media(max-width:600px){.cal-page .cal-list-row{grid-template-columns:80px minmax(0,1fr);gap:10px}.cal-page .cal-list-row>.ac-text-button{grid-column:2}.cal-page .cal-modal-body h2{font-size:24px;line-height:32px}.cal-page .cal-modal{min-height:0}.cal-page .cal-day-grid .cal-event.studio small{display:none}.cal-class-page .cal-class-table{min-width:1100px}}
