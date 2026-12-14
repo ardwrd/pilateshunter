@@ -71,3 +71,7 @@
 @media(max-width:1050px){.instructors-page .directory-toolbar .actions select:first-child{width:220px}.instructors-page .directory-toolbar .actions select:nth-child(2){width:155px}.directory-search{width:min(280px,100%)}}
 @media(max-width:960px){.directory-page .directory-intro{height:auto;padding:40px 0}.directory-page .directory-intro h1{font-size:32px;line-height:42px}.directory-page .directory-content{padding-block:40px}.directory-page .directory-grid{margin-top:32px;row-gap:36px}.directory-page .directory-help{margin-top:40px}.instructors-page .directory-toolbar .actions{flex-wrap:wrap}.instructors-page .directory-toolbar .actions select{max-width:100%}}
 @media(max-width:600px){.directory-page .directory-intro h1{font-size:30px}.directory-page .directory-tabs{gap:6px}.directory-page .directory-tabs button{padding-inline:12px;font-size:13px}.directory-search{width:100%}.directory-page .directory-help{padding:24px}.instructors-page .directory-pagination>div{gap:4px}.instructors-page .directory-pagination button:not(.page-number){min-width:66px;padding:0 8px}}
+
+/* Final screenshot audit: source uses original-photo-0 with white .80 overlay, not a solid band. */
+.directory-page .directory-intro{background-image:linear-gradient(#ffffffcc,#ffffffcc),url('/images/bb77d349dc83a3b30943.webp');background-position:center;background-size:cover;background-repeat:no-repeat}
+.directory-page .class-photo img,.directory-page .studio-card .directory-photo img{object-position:50% 50%}

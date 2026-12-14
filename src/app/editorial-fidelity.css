@@ -156,3 +156,6 @@
 }
 @media(max-width:1259px){.ef-page .ac-content{padding-top:48px;padding-bottom:40px}.ef-timeline-band,.ef-principles,.ef-curriculum{padding:40px 0}.ef-page .ac-next{margin-top:40px}.ef-page .ac-next .actions{flex-shrink:1}.ef-pathways .ac-card{height:100%}}
 @media(max-width:960px){.ef-timeline-band .ac-timeline:before,.ef-timeline-band .ac-timeline article:before{display:none}.ef-page .ac-split .actions{flex-wrap:wrap}.ef-practice{align-items:start}.ef-page .ac-next .actions{flex-wrap:wrap}}
+
+/* Source approach second heading line is burgundy (#8D1825). */
+.ef-approach .ac-split h1 span{color:var(--accent)}
