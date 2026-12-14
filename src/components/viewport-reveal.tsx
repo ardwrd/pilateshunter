@@ -13,7 +13,7 @@ const content=[
  "main .fd-heading>.container","main .fd-class .detail-grid>div>section",
  "main .fd-studio .studio-gallery>.directory-photo","main .fd-studio .detail-grid>div>section",
  "main .fd-studio-classes>article","main .fd-studio-instructors","main .fd-map-grid",
- "main .fd-profile .instructor-hero>img","main .fd-profile .instructor-hero>div",
+ "main .fd-profile .instructor-hero img","main .fd-profile .instructor-hero>div",
  "main .fd-profile .detail-grid>div>section",
  "main .ac-page-intro>.container","main .ac-split-copy","main .ac-split figure",
  "main .ac-section-title","main .ac-card","main .ac-feature","main .ac-mini-card",
@@ -30,6 +30,7 @@ const content=[
  "footer .footer-grid>div","footer .footer-bottom",
  "[data-ph-entrance]"
 ].join(",");
+const mobileContent="main .m04-student-card,main .m03-class-lead,main .m03-ready";
 const excluded="header,nav,dialog,form,.hero,.cal-board,.cal-side,.cal-toolbar,.cal-class-filter,.ed-faq-list,.ed-faq-cats,.ed-toc,.ws-result-state,.bk-modal,[inert],[aria-hidden=true],[data-ph-motion=off]";
 export function ViewportReveal(){
  const pathname=usePathname();
@@ -61,7 +62,7 @@ export function ViewportReveal(){
   },{rootMargin:"0px 0px 16px 0px",threshold:0});
   function register(){
    if(disposed||media.matches)return;
-   const candidates=Array.from(document.querySelectorAll<HTMLElement>(content)),candidateSet=new Set(candidates);
+   const candidates=Array.from(document.querySelectorAll<HTMLElement>(content+(window.matchMedia("(max-width:960px)").matches?","+mobileContent:""))),candidateSet=new Set(candidates);
    const initial:HTMLElement[]=[];
    for(const el of candidates){
     if(seen.has(el)||el.closest(excluded))continue;

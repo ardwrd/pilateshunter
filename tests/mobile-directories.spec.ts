@@ -10,7 +10,7 @@ for(const width of [320,390,414])test("M03 mobile directory layouts and detail n
  await page.goto("/locations/");await expect(page.locator(".studio-card")).toHaveCount(5);await page.getByRole("combobox",{name:"Filter studio region"}).selectOption("Tangerang");await expect(page.locator(".studio-card")).toHaveCount(1);await noOverflow();
  await page.goto("/locations/kelapa-gading/");await expect(page.locator(".studio-gallery .directory-photo").first()).toHaveCSS("height","232px");await expect(page.locator(".m03-studio-book")).toBeVisible();await noOverflow();
  await page.goto("/instructors/");await expect(page.locator(".instructor-card")).toHaveCount(6);const boxes=await page.locator(".instructor-card").evaluateAll(els=>els.slice(0,2).map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y})));expect(boxes[0].y).toBeCloseTo(boxes[1].y,0);expect(boxes[1].x).toBeGreaterThan(boxes[0].x);for(const n of [2,3,1]){await page.getByRole("button",{name:String(n),exact:true}).tap();await expect(page.locator(".instructor-card").first()).toContainText(n===2?"Olivi":n===3?"Dee":"Venven");await noOverflow()}
- await page.goto("/instructors/venven/");await expect(page.locator(".instructor-hero>img")).toHaveCSS("border-radius","12px");await noOverflow();
+ await page.goto("/instructors/venven/");await expect(page.locator(".instructor-hero img")).toHaveCSS("border-radius","12px");await noOverflow();
  for(const route of ["/classes/","/classes/private/","/locations/","/locations/kelapa-gading/","/instructors/","/instructors/venven/"]){await page.goto(route);await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:"test-results/m03-"+width+route.replaceAll("/","-")+".png",fullPage:true})}
  }finally{await context.close()}
 });

@@ -51,3 +51,37 @@ done <<'M04_PHOTOS'
 226225ce89c6f94d8f33 6973799d49dca06f7b89
 315ba12fb64029534a3d 9167d103b8400c084488
 M04_PHOTOS
+
+# M10 mobile directory photos matched to original SVG SHA-256 prefixes.
+while read -r mobile desktop; do
+ if unzip -p "$tmp/images.zip" "public/images/$mobile.webp" > "public/images/$mobile.webp" 2>/dev/null && test -s "public/images/$mobile.webp"; then
+  echo "M10 source photo found: $mobile"
+ else
+  cp "public/images/$desktop.webp" "public/images/$mobile.webp"
+  echo "::warning::M10 mobile source photo $mobile missing; temporary desktop photo $desktop used"
+ fi
+done <<'M10_PHOTOS'
+a365560eb8417d506371 61331f417c0dede90bec
+73f520e4198465920f98 bb77d349dc83a3b30943
+59557ca66334f12e6891 b74b74674a82e0509924
+75ae97be0a4d192f6b78 eed683becfe33637f21d
+334bfc203eb8439e4605 2772e11a15d517e8728c
+6ce18337cb39fc7b398a 6b9a2ff490ab144f513c
+4793326bab500104dae8 199130e727a6f51f7ade
+c845f7556bb83be8a5ff 72d5ea12c06103bb55e8
+95a509e97a0cfb5e0ce6 73c8a32f75ef46ca2230
+c0d3823053b076835178 057f4b77aab9335a53da
+390ae347b128d2b800a2 a04fc1676c40d38a4ea2
+407815595d6cd80614c0 933eb0938a51cc6c9218
+14c584b00fe2035a72b0 e5066ee7d2a3c102139a
+23a9cbc7125cc6ca8e9a 1730dff4bd07b92cceaf
+d202e69cd298f468985f 88f9558b37da8cfe3353
+0a4baf6406ae7579c44f 4ff4fbdd935d08b3155f
+3f84052531624e10d188 632f37cd046337d119ab
+b410be6e4af8980e0655 4bfd4ffa94e574f5dd2e
+12bca831669c78bb3f4b c5f0c9e010f6dfd9341a
+5bb7e6eb17d1c2ebacf8 d50a6fe904e7f1c59705
+a05a46fbee7546effae3 fd106be76db60dcfd740
+2b4cd72e30d85913daf0 b4cde1da1bb777390b0b
+d71c85668025718fed8f 9b66d443dc5cfa9770e1
+M10_PHOTOS
