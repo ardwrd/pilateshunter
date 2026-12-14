@@ -127,12 +127,12 @@ export default function PenawaranPage() {
               </dl>
             </div>
             <div className="proposal-cost-card">
-              <h3>Usulan Pembayaran</h3>
+              <h3>Termin Pembayaran</h3>
               <dl>
-                <div><dt>50% · Awal proyek</dt><dd>Rp1.500.000</dd></div>
-                <div><dt>50% · Handover</dt><dd>Rp1.500.000</dd></div>
+                <div><dt>DP · Awal proyek</dt><dd>Rp2.000.000</dd></div>
+                <div><dt>Pelunasan · Handover</dt><dd>Rp1.000.000</dd></div>
               </dl>
-              <p>Termin dan jadwal pengerjaan dapat disepakati bersama sebelum pekerjaan final.</p>
+              <p>Pembayaran awal Rp2.000.000 dan pelunasan Rp1.000.000 saat serah terima hasil pekerjaan.</p>
             </div>
           </div>
         </div>
