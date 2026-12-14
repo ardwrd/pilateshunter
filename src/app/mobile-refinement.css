@@ -852,3 +852,6 @@
  .cal-page .cal-day-grid{grid-template-columns:40px repeat(2,minmax(0,1fr));grid-template-rows:repeat(10,88px)}
  .cal-page .cal-day-grid .cal-event.studio{padding:5px}
 }
+
+/* Keep mobile-only detail metadata hidden despite desktop detail selector specificity. */
+@media(min-width:961px){.cal-page .m07-only{display:none}}
