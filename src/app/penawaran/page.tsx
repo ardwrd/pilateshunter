@@ -160,12 +160,17 @@ export default function PenawaranPage() {
             <article className="proposal-cost-card">
               <h3>Maintenance &amp; Technical Support</h3>
               <dl><div><dt>Opsional</dt><dd>Rp100.000/bulan</dd></div><div><dt>Alokasi teknis</dt><dd>12 jam/tahun</dd></div></dl>
-              <p>Pemeliharaan berkala, pemeriksaan keamanan dasar, backup database bulanan, pembaruan minor, troubleshooting ringan serta bantuan konfigurasi domain, hosting dan layanan pihak ketiga. Alokasi penanganan teknis maksimal 12 jam per tahun.</p>
+              <p>Layanan opsional untuk menjaga website tetap terawat, mendukung kebutuhan visual banner, serta membantu pengelolaan server dan layanan pendukung website.</p><p>Alokasi penanganan teknis dan permintaan desain banner maksimal 12 jam per tahun secara kumulatif. Monitoring berkala bersifat preventif, bukan layanan siaga 24 jam.</p>
             </article>
           </div>
+          <div className="proposal-scope">
+            <article><FontAwesomeIcon icon={faWandMagicSparkles} fixedWidth aria-hidden="true"/><h3>Banner Design Support</h3><p>Pembuatan dan penyesuaian desain banner website untuk promosi, workshop, event dan pengumuman sesuai brief serta materi yang disediakan klien. Termasuk penyesuaian ukuran desktop dan mobile serta pemasangan atau penggantian banner pada website.</p></article>
+            <article><FontAwesomeIcon icon={faSliders} fixedWidth aria-hidden="true"/><h3>Website Maintenance</h3><p>Pemeriksaan fungsi website, booking dan integrasi pembayaran dasar, pembaruan minor, pemeriksaan keamanan dasar, troubleshooting ringan serta bantuan konfigurasi domain, SSL dan layanan pihak ketiga.</p></article>
+            <article><FontAwesomeIcon icon={faServer} fixedWidth aria-hidden="true"/><h3>Server Monitoring &amp; Management</h3><p>Monitoring berkala ketersediaan website dan penggunaan CPU, RAM serta penyimpanan server; pengelolaan konfigurasi dasar, pembaruan keamanan minor, backup database bulanan, dan penanganan ringan gangguan server sesuai akses yang tersedia.</p></article>
+          </div>
           <div className="proposal-terms">
-            <div><h3>Penanganan di luar garansi</h3><p className="proposal-intro">Layanan berbayar berlaku untuk kendala di luar kesalahan pengembangan, misalnya gangguan server, perubahan layanan pihak ketiga atau kesalahan pengoperasian. Penyebab kendala diperiksa terlebih dahulu.</p></div>
-            <div><h3>Pekerjaan tambahan</h3><p className="proposal-intro">Perubahan besar API, pemulihan insiden berat, penambahan fitur, redesign, pengelolaan konten rutin dan penanganan di luar alokasi waktu dikenakan biaya terpisah setelah persetujuan klien.</p></div>
+            <div><h3>Penanganan di luar garansi</h3><p className="proposal-intro">Kendala di luar kesalahan pengembangan, seperti gangguan server, perubahan layanan pihak ketiga atau kesalahan pengoperasian, diperiksa terlebih dahulu dan ditangani sesuai cakupan serta alokasi maintenance. Biaya tambahan dikonfirmasi sebelum pekerjaan di luar cakupan dilakukan.</p></div>
+            <div><h3>Pekerjaan tambahan</h3><p className="proposal-intro">Perubahan besar API, pemulihan insiden berat, migrasi atau upgrade server besar, penambahan fitur, redesign halaman, produksi foto/video, desain kampanye di luar banner website, pengelolaan konten rutin selain banner, dan pekerjaan di luar alokasi waktu dikenakan biaya terpisah setelah persetujuan klien. Biaya server, domain dan layanan pihak ketiga tetap ditanggung klien.</p></div>
           </div>
         </div>
       </section>
