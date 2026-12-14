@@ -1,0 +1,70 @@
+/* Approved option A: flat editorial mobile navigation.
+   No page-level overflow masking: actual grid tracks and buttons fit. */
+.mobile-nav-book{display:none}
+@media(max-width:960px){
+.site-header :is(a,button){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.site-header .small-nav{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 4px 0 12px;background:transparent;border:0;border-radius:0;color:var(--ink);font-size:14px;font-weight:600}
+.site-header .small-nav[aria-expanded=true]{color:var(--accent)}
+.mobile-menu-icon{position:relative;width:24px;height:24px;display:block;flex:none}
+.mobile-menu-icon i{position:absolute;left:2px;right:2px;height:1.5px;border-radius:2px;background:currentColor;top:8px;transition:transform var(--icon) var(--ease),top var(--icon) var(--ease)}
+.mobile-menu-icon i+i{top:15px}
+.small-nav[aria-expanded=true] .mobile-menu-icon i{top:11.5px;transform:rotate(45deg)}
+.small-nav[aria-expanded=true] .mobile-menu-icon i+i{transform:rotate(-45deg)}
+.site-header .main-nav,.site-header .main-nav.expanded{position:absolute;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;top:100%;left:0;right:0;width:100%;max-height:calc(100dvh - 88px);overflow-y:auto;overscroll-behavior:contain;background:#fff;padding:12px 24px 28px;box-shadow:0 12px 24px #201c1d0d;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity 200ms var(--ease),transform 260ms var(--panel-ease),visibility 0s linear 260ms}
+.site-header .main-nav.expanded{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s}
+.main-nav .nav-item{display:block;min-width:0}
+.main-nav .nav-link{width:100%;min-height:48px;padding:12px 0;justify-content:space-between;gap:12px;line-height:24px;font-size:16px;font-weight:600;white-space:normal;background:transparent;border:0;border-radius:0}
+.main-nav .nav-link svg{font-size:15px;flex:none}
+.main-nav .nav-link:not(.current):not(.active){color:var(--ink)}
+.main-nav .nav-link.current,.main-nav .nav-link.active{color:var(--accent)}
+.main-nav .nav-link span:after{display:none}
+.site-header .main-nav .dropdown,.site-header .main-nav .dropdown.is-open{position:static;width:100%;display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;pointer-events:none;transform:none;box-shadow:none;border:0;background:transparent;border-radius:0;padding:0;transition:grid-template-rows 320ms var(--panel-ease),opacity 200ms var(--ease),visibility 0s linear 320ms}
+.site-header .main-nav .dropdown.is-open{grid-template-rows:1fr;opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+.main-nav .dropdown-content{min-height:0;overflow:hidden;padding-inline:18px 0}
+.main-nav .dropdown p{display:none}
+.main-nav .dropdown a{display:flex;align-items:center;min-height:44px;padding:10px 0;font-size:14px;font-weight:500;line-height:24px;background:transparent;border-radius:0;color:var(--muted);white-space:normal}
+.main-nav .dropdown a:hover,.main-nav .dropdown a[data-current=true]{background:transparent;color:var(--accent)}
+.main-nav .dropdown a span:after{display:none}
+.site-header :is(a,button):focus:not(:focus-visible){outline:none;box-shadow:none}
+.site-header :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site-header .mobile-nav-book{display:flex;width:100%;min-width:0;min-height:48px;margin-top:20px;flex-shrink:0}
+.wf-landing .ws-upcoming{grid-template-columns:64px minmax(0,1fr);gap:16px;padding:24px;align-items:start}
+.wf-landing .ws-upcoming>div{min-width:0}
+.wf-landing .ws-upcoming>.action{grid-column:1/-1;width:100%;max-width:100%;min-width:0}
+.wf-landing .ws-upcoming .ws-remaining{display:block;margin:4px 0 0;font-size:14px;line-height:22px}
+.wf-page .ac-heading-row{gap:16px;margin-bottom:20px}
+.wf-page .ac-heading-row .ac-section-title{margin-bottom:0;min-width:0}
+.wf-page .ac-heading-row>.action{max-width:100%;min-width:0;white-space:normal;text-align:center}
+.wf-page .ac-next{padding:24px;min-width:0}
+.wf-page .ac-next>div{min-width:0;max-width:100%}
+.wf-page .ac-next .actions{width:100%}
+.wf-page .ac-next .action{max-width:100%;min-width:0;width:100%;white-space:normal;text-align:center}
+.wf-page .ac-booking{min-width:0}
+.wf-page .ac-booking .action{min-width:0;max-width:100%;white-space:normal;text-align:center}
+.wf-page .ws-trainer{grid-template-columns:100px minmax(0,1fr);gap:16px}
+.wf-page .ws-trainer img{width:100px;height:120px}
+.wf-page .ws-trainer>.action{grid-column:1/-1;max-width:100%;width:100%;min-width:0}
+.wf-page .ws-card .ac-card-body h3{overflow-wrap:anywhere;min-height:0}
+.wf-page .ws-card .wf-card-meta{font-size:15px;overflow-wrap:anywhere}
+.wf-page .ws-toolbar .ws-tab{min-width:0;max-width:100%;padding-inline:18px}
+}
+@media(max-width:600px){
+.site-header .header-book{display:none}
+.site-header .main-nav,.site-header .main-nav.expanded{padding-inline:20px}
+.wf-landing .ws-upcoming{grid-template-columns:minmax(0,1fr);padding:20px;gap:16px}
+.wf-landing .wf-date-icon{width:48px;height:48px;font-size:22px}
+.wf-landing .ws-upcoming h3{font-size:22px;line-height:30px;margin-bottom:10px;overflow-wrap:break-word}
+.wf-landing .ws-upcoming p{font-size:15px;line-height:24px;margin-bottom:12px}
+.wf-landing .ws-upcoming strong{font-size:22px;line-height:30px}
+.wf-landing .ws-upcoming .ac-status{min-width:0;max-width:100%;margin-top:12px}
+.wf-landing .ws-upcoming>.action{grid-column:1;width:100%;height:48px;margin:0}
+.wf-page .ac-split .actions{gap:12px}
+.wf-page .ac-split .actions>.action{max-width:100%;min-width:0;white-space:normal;text-align:center;padding-inline:16px}
+.wf-page .wf-event-shortcuts{gap:8px}
+.wf-page .wf-event-shortcuts .action{white-space:normal;max-width:100%;text-align:center}
+.wf-page .ws-toolbar .ws-tabs{gap:8px}
+.wf-page .ws-toolbar .ws-tab{font-size:13px;padding-inline:14px}
+.wf-page .ws-trainer{grid-template-columns:minmax(0,1fr)}
+.wf-page .ws-trainer>.action{grid-column:1}
+.wf-page .ws-card .ac-card-body>strong{font-size:24px}
+}
