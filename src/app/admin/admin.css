@@ -110,3 +110,21 @@
 @media(max-width:1000px){.ad-middle{grid-template-columns:1fr}.ad-revenue{border-right:0;border-bottom:1px solid #e6e0e0}.ad-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0}.ad-kpis article:nth-child(2){border:0}.ad-heading{align-items:flex-start;flex-direction:column}.ad-date{height:auto;flex-wrap:wrap}.ad-heading h1{font-size:29px}.ad-heading-actions{flex-wrap:wrap}.ad-chart{--label:150px}}
 @media(max-width:760px){.ph-admin,.ph-admin.ad-collapsed{display:block}.ad-sidebar{position:fixed;inset:0 auto 0 0;width:238px;transform:translateX(-100%);transition:transform 260ms var(--panel-ease)}.ad-mobile-open .ad-sidebar{transform:none}.ad-mobile-open .ad-mobile-backdrop{display:block;position:fixed;inset:0;background:#201c1d66;border:0;z-index:21}.ad-content{padding:20px 16px}.ad-topbar{padding:0 16px;gap:8px}.ad-breadcrumb>span,.ad-breadcrumb>svg{display:none}.ad-top-actions{gap:8px}.ad-top-actions a{padding-right:10px}.ad-heading-actions{gap:8px}.ad-heading-actions .ad-button{width:auto;padding:0 12px}.ad-kpis article>strong{font-size:20px;white-space:normal}.ad-revenue,.ad-attention{padding:10px 0}.ad-chart{--label:104px;padding-right:34px}.ad-chart-grid{right:34px}.ad-chart-row>strong{font-size:11px}.ad-upcoming>.ad-section-heading{padding-inline:0}.ad-table-footer{padding-inline:0}.ad-section-heading h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.ph-admin,.ph-admin *{transition:none!important;animation:none!important}}
+
+/* A01 regression correction: exposed drawer dismissal, non-overlapping backdrop. */
+.ad-drawer-close{display:none}
+@media(max-width:760px){
+ .ad-sidebar{visibility:hidden;transition:transform 260ms var(--panel-ease),visibility 0s linear 260ms}
+ .ad-mobile-open .ad-sidebar{visibility:visible;transition-delay:0s}
+ .ad-mobile-open .ad-mobile-backdrop{inset:0 0 0 238px}
+ .ad-drawer-close{display:grid;place-items:center;position:absolute;top:16px;right:8px;width:44px;height:44px;background:transparent;border:0;color:#8d1825;font-size:19px;z-index:1}
+ .ad-sidebar .ad-logo{padding-right:48px}
+ .ad-mobile-open{position:relative}
+ html:has(.ad-mobile-open){overflow:hidden;overscroll-behavior:none}
+ .ad-collapsed .ad-sidebar{padding-inline:16px}
+ .ad-collapsed .ad-workspace-copy,.ad-collapsed .ad-account>svg,.ad-collapsed .ad-workspace>svg,.ad-collapsed .ad-nav-item span,.ad-collapsed .ad-nav-group h2{display:revert}
+ .ad-collapsed .ad-nav-item{justify-content:flex-start;padding-inline:10px}
+ .ad-collapsed .ad-logo{padding:20px 48px 0 15px;align-items:flex-start}
+ .ad-collapsed .ad-logo img{width:134px;height:53px}
+ .ad-collapsed .ad-workspace,.ad-collapsed .ad-account{justify-content:flex-start;padding-inline:9px}
+}
