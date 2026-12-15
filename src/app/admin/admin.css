@@ -427,3 +427,9 @@
 .ad-refund-record-fields .ad-verify-attachment span{overflow-wrap:anywhere}
 .ad-refund-detail .ad-finance-payment-actions .ad-button{max-width:100%;white-space:normal}
 @media(max-width:760px){.ad-refund-fieldrow{grid-template-columns:1fr}.ad-refund-dialog{min-height:0}.ad-refund-dialog.record{min-height:0}.ad-refund-footer>span{flex-basis:100%}}
+
+/* R06.06 — transaction supporting states */
+.ad-finance-state{padding-top:94px;min-height:240px}
+.ad-finance-state .ad-button{border-radius:999px;min-width:146px}
+.ad-finance-table .ad-finance-skeleton td span{height:12px;margin-inline:0;max-width:100%}
+@media(max-width:760px){.ad-finance-state{padding-top:52px;min-height:210px}}
