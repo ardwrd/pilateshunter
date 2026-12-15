@@ -4,13 +4,13 @@ Drive file ID unchanged: 1_7DI71MMIF6Cg3mwgfw5P0ZpyWt2XNbN. R05 archive SHA-256 
 
 | Approved SVG (Pilates_Hunter_Admin_ prefix) | SHA-256 prefix | Planned route | Planned component | Status |
 |---|---|---|---|---|
-| Registration_List_V01.svg | 76e8b8aee792 | /admin/registrations/ | RegistrationList | Pending |
-| Registration_List_Page_02_V01.svg | 0a2ff4140e21 | /admin/registrations/?page=2 | RegistrationList | Pending |
-| Registration_Details_V01.svg | 6bbcc6f896c9 | /admin/registrations/[id]/ | RegistrationDetail | Pending |
-| Registration_Details_Pending_V01.svg | 635ba6a140e0 | /admin/registrations/[id]/ | RegistrationDetail | Pending |
-| Registration_Details_Multiple_Participants_V01.svg | 279850bc2fcc | /admin/registrations/[id]/ | RegistrationDetail | Pending |
-| Registration_Filter_Open_V01.svg | 0ec6a11a712c | /admin/registrations/ | RegistrationList | Pending |
-| Registration_Export_Confirm_V01.svg | 5d4bc0d63502 | /admin/registrations/ | RegistrationList | Pending |
+| Registration_List_V01.svg | 76e8b8aee792 | /admin/registrations/ | RegistrationList | Coded on R05.01 branch; QA/visual pending |
+| Registration_List_Page_02_V01.svg | 0a2ff4140e21 | /admin/registrations/?page=2 | RegistrationList | Coded on R05.01 branch; QA/visual pending |
+| Registration_Details_V01.svg | 6bbcc6f896c9 | /admin/registrations/[id]/ | RegistrationDetail | Coded on R05.01 branch; QA/visual pending |
+| Registration_Details_Pending_V01.svg | 635ba6a140e0 | /admin/registrations/[id]/ | RegistrationDetail | Coded on R05.01 branch; QA/visual pending |
+| Registration_Details_Multiple_Participants_V01.svg | 279850bc2fcc | /admin/registrations/[id]/ | RegistrationDetail | Coded on R05.01 branch; QA/visual pending |
+| Registration_Filter_Open_V01.svg | 0ec6a11a712c | /admin/registrations/ | RegistrationList | Coded on R05.01 branch; QA/visual pending |
+| Registration_Export_Confirm_V01.svg | 5d4bc0d63502 | /admin/registrations/ | RegistrationList | Coded on R05.01 branch; QA/visual pending |
 | Registration_Participant_List_V01.svg | cfcdab5ab3a5 | /admin/registrations/participants/ | ParticipantList | Pending |
 | Registration_Participant_Profile_V01.svg | 620147a0da42 | /admin/registrations/participants/[id]/ | ParticipantProfile | Pending |
 | Registration_Participant_Edit_V01.svg | 90ac87935b0f | /admin/registrations/participants/[id]/edit/ | ParticipantEditor | Pending |
@@ -30,4 +30,4 @@ Drive file ID unchanged: 1_7DI71MMIF6Cg3mwgfw5P0ZpyWt2XNbN. R05 archive SHA-256 
 | Registration_List_Loading_V01.svg | b7fc72ab28af | /admin/registrations/ | RegistrationList | Pending |
 | Registration_List_Error_V01.svg | c2aecfc696dc | /admin/registrations/ | RegistrationList | Pending |
 
-Implementation after R04.06: 40/65 coded candidates; 25 R05 pending. QA/visual pending. Existing R04 mapping remains authoritative for first 40. No visual acceptance claim.
+Implementation on R05.01 branch: 47/65 coded candidates; 18 R05 pending. QA/visual pending; branch not merged. Existing R04 mapping remains authoritative for first 40. No visual acceptance claim.
