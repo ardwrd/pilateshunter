@@ -36,7 +36,7 @@ export function ViewportReveal(){
  const pathname=usePathname();
  useLayoutEffect(()=>{
   // Keep the commercial proposal and printed/static review documents unchanged.
-  if(pathname?.startsWith("/penawaran")||pathname?.startsWith("/proposal"))return;
+  if(pathname?.startsWith("/penawaran")||pathname?.startsWith("/proposal")||pathname?.startsWith("/admin"))return;
   const media=window.matchMedia("(prefers-reduced-motion: reduce)");
   if(!("IntersectionObserver" in window)||media.matches)return;
   const seen=new WeakSet<HTMLElement>(),pending=new Set<HTMLElement>(),tracked=new Set<HTMLElement>();

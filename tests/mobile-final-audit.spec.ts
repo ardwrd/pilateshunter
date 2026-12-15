@@ -2,7 +2,7 @@ import {test,expect} from "@playwright/test";
 import {readdirSync,existsSync} from "node:fs";
 import {join} from "node:path";
 const representative=["/","/classes/","/classes/private/","/locations/","/locations/kelapa-gading/","/instructors/","/instructors/venven/","/our-background/","/our-approach/","/academy/","/certification/","/instructor-training/","/instructor-training/abc/","/student-directory/","/student-activities/","/workshops/","/workshops/all/","/workshops/scoliosis/","/past-events/","/past-events/scoliosis/","/workshops/scoliosis/register/","/workshops/scoliosis/payment/","/workshops/scoliosis/confirmation/","/schedule/","/class-schedule/","/articles/","/articles/getting-started-with-reformer-pilates/","/contact/","/faq/","/studio-policy/","/privacy-policy/","/terms-and-conditions/","/404.html"];
-function exportedRoutes(dir="out",prefix=""):string[]{if(!existsSync(dir))return [];return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?e.name.startsWith("_")||["images","fonts","penawaran"].includes(e.name)?[]:exportedRoutes(join(dir,e.name),prefix+"/"+e.name):e.name==="index.html"?[prefix+"/"]:[])}
+function exportedRoutes(dir="out",prefix=""):string[]{if(!existsSync(dir))return [];return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?e.name.startsWith("_")||["images","fonts","penawaran","admin"].includes(e.name)?[]:exportedRoutes(join(dir,e.name),prefix+"/"+e.name):e.name==="index.html"?[prefix+"/"]:[])}
 for(const width of [320,360,390,414,768,960])test("M10 route matrix "+width,async({browser})=>{
  test.setTimeout(180000);
  const context=await browser.newContext({viewport:{width,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:"reduce"});

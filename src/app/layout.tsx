@@ -22,7 +22,6 @@ import "./mobile-refinement.css";
 import "./interaction-fidelity.css";
 import "./motion.css";
 import {ViewportReveal} from "@/components/viewport-reveal";
-import {Header} from "@/components/header";
-import {Footer} from "@/components/footer";
+import {PublicChrome} from "@/components/public-chrome";
 export const metadata:Metadata={title:"Pilates Hunter",description:"Find your flow with Pilates Hunter."};
-export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body><Header/>{children}<Footer/><ViewportReveal/></body></html>}
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body><PublicChrome>{children}</PublicChrome><ViewportReveal/></body></html>}
