@@ -331,3 +331,23 @@
 /* R05.04 registration action states */
 .ad-registration-actions-menu{width:236px;padding:8px 0;min-height:154px}.ad-registration-actions-menu [role=menuitem]{height:46px}.ad-registration-actions-menu [data-disabled]{opacity:.45;cursor:not-allowed}
 .ad-reg-action.status,.ad-reg-action.unpaid{width:min(650px,calc(100vw - 32px))}.ad-reg-action.status{min-height:284px}.ad-reg-action.unpaid{min-height:350px}.ad-reg-action.paid{width:min(660px,calc(100vw - 32px));min-height:280px}.ad-reg-action.resend{width:min(610px,calc(100vw - 32px));min-height:278px}.ad-reg-action .ad-action-summary{padding:14px 16px;margin-top:24px}.ad-reg-action .ad-action-summary small{font-size:12px;line-height:18px}.ad-reg-action .ad-action-summary .ad-reg-pill{margin-top:8px}.ad-reg-action .ad-action-footer .primary{min-width:164px}.ad-reg-action.status .ad-action-footer .primary{min-width:176px}.ad-reg-action.paid .ad-action-footer .primary{min-width:174px}.ad-reg-action.resend .ad-action-footer .primary{min-width:168px}.ad-reg-reason{display:grid;gap:8px;margin-top:16px}.ad-reg-reason label{font-size:12px;font-weight:600}.ad-reg-reason .ad-select{height:42px;border-radius:4px;width:100%;font-size:13px}.ad-reg-action.unpaid .ad-action-summary{margin-top:24px;padding:9px 14px}.ad-reg-cancel-toast{top:78px;width:min(410px,calc(100vw - 32px));min-height:84px;border-left-width:4px}.ad-reg-detail .ad-heading-actions .outline{width:160px}.ad-reg-detail .ad-heading-actions .primary{width:154px}.ad-reg-detail .ad-heading-actions .primary:disabled{background:#e6e0e0;border-color:#e6e0e0;color:#716a6b;cursor:not-allowed}
+
+/* Upcoming workshops: keep status, capacity and View inside their own cells
+   when the available content width shrinks (tablet or expanded sidebar). */
+.ad-upcoming{container-type:inline-size}
+.ad-upcoming .ad-capacity strong{flex:none}
+.ad-upcoming .ad-progress{flex:0 1 64px;min-width:0}
+.ad-upcoming .ad-status{max-width:100%;box-sizing:border-box}
+@container (max-width:1130px){
+ .ad-upcoming table{min-width:960px}
+ .ad-upcoming col:nth-child(1){width:29%!important}
+ .ad-upcoming col:nth-child(2){width:12%!important}
+ .ad-upcoming col:nth-child(3){width:14%!important}
+ .ad-upcoming col:nth-child(4){width:15%!important}
+ .ad-upcoming col:nth-child(5){width:19%!important}
+ .ad-upcoming col:nth-child(6){width:11%!important}
+ .ad-upcoming th,.ad-upcoming td{padding-inline:12px}
+ .ad-upcoming tbody th{white-space:normal;overflow-wrap:anywhere;padding-block:8px}
+ .ad-upcoming .ad-capacity{gap:8px}
+ .ad-upcoming .ad-status{width:132px;white-space:nowrap}
+}

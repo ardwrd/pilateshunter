@@ -36,3 +36,6 @@ Read the five R06-preserved manual registration SVGs (contact/attendee inputs 42
 
 ## R05.04 — registration actions
 Source R06 preserved seven Approved SVGs; menu236×154, status650×284, unpaid650×350, paid review660×280, resend610×278, success410×84. Distinct paid/pending menus; status management directs to payment record (Finance not implemented yet, explicit notice); paid cancellation only review, no refund or seat release. Pending cancellation requires reason, persisted in separate local action records, retained in registration history and participant status; no paid revenue change. Confirmation resend is demo confirmation only, explicitly no email sent. Four browser tests at both viewport sizes; QA pending. Prior #67 225/225 passed. 62/100 coded candidates, 38 pending. Master untouched.
+
+## Dashboard responsive hotfix
+Upcoming Workshops: fixed status badge and Paid/Capacity/View collisions with content-width container query, compact column proportions, 960px minimum table width and existing table-only horizontal scrolling. Desktop geometry retained above 1130px content width; progress bar can shrink inside its cell. Added seven viewport regression cases (768–1440), expanded/collapsed sidebar, cell containment, page overflow and View interaction. No master edits. QA pending.
