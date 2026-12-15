@@ -983,3 +983,15 @@
  .fd-studio .fd-studio-classes .text-link{display:flex;align-items:center;justify-content:center;height:48px;width:100%;margin-top:14px;border:1px solid var(--accent);border-radius:24px;font-size:13px}
  .fd-studio .fd-studio-classes .text-link svg{display:none}
 }
+
+/* M10 correction: picture is an explicit grid item, not a flattened
+   replaced element. Restore the approved portrait-first layout. */
+.fd-profile .instructor-hero>picture{display:block!important;grid-column:1;grid-row:1;min-width:0;width:100%}
+.fd-profile .instructor-hero>picture>img{display:block;width:100%}
+.fd-profile .instructor-hero>div{min-width:0}
+@media(min-width:961px){
+ .fd-profile .instructor-hero>div{grid-column:2;grid-row:1}
+}
+@media(max-width:960px){
+ .fd-profile .instructor-hero>div{grid-column:1;grid-row:2}
+}
