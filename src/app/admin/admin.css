@@ -404,3 +404,26 @@
 .ad-invoice-send .ad-action-footer .primary{min-width:156px}.ad-invoice-demo-note{font-size:11px;color:#716a6b;margin:10px 0 0}
 @media(max-width:1000px){.ad-invoice-columns{grid-template-columns:1fr}.ad-invoice-columns aside{border-left:0;padding:0}.ad-invoice-filters{grid-template-columns:1fr 1fr auto}}
 @media(max-width:760px){.ad-invoice-filters{grid-template-columns:1fr}.ad-invoice-document{padding:16px;min-height:0}.ad-invoice-billing{flex-wrap:wrap}.ad-invoice-lines th,.ad-invoice-lines td{padding-inline:6px;overflow-wrap:anywhere}.ad-invoice-lines th:last-child,.ad-invoice-lines td:last-child{width:32%}.ad-invoice-totals{margin-right:0}.ad-invoice-send{min-height:0}.ad-invoice-detail .ad-heading-actions{flex-wrap:wrap}}
+
+/* R06.05 — Refund management */
+.ad-refund-table td:last-child{text-align:right}.ad-refund-table{min-width:960px}
+.ad-refund-request .ad-finance-tabs{margin-bottom:26px}
+.ad-refund-form{display:flex;flex-direction:column;flex:1;min-width:0}
+.ad-refund-form .ad-finance-columns{margin-top:0;flex:1}
+.ad-refund-fields{display:grid;gap:18px;margin-top:22px}
+.ad-refund-fields label,.ad-refund-label,.ad-refund-record-fields label{font-size:12px;font-weight:600;display:grid;gap:8px}
+.ad-refund-fields .ad-input,.ad-refund-fields .ad-select,.ad-refund-dialog .ad-input{width:100%;height:42px;border-radius:4px;font-size:13px}
+.ad-refund-fields textarea{width:100%;box-sizing:border-box;border:1px solid #e6e0e0;border-radius:4px;padding:12px;font:inherit;resize:vertical}
+.ad-refund-fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.ad-refund-fieldrow .ad-refund-label{margin-bottom:8px}
+.ad-refund-fields [aria-invalid=true]{border-color:#b42318}
+.ad-refund-receipt{margin-top:22px!important}.ad-refund-amount{font-size:22px;display:block;margin-top:4px}
+.ad-refund-footer{display:flex;align-items:center;gap:12px;border-top:1px solid #e6e0e0;padding:18px 0;margin-top:40px;flex-wrap:wrap}
+.ad-refund-footer>span{margin-right:auto;font-size:12px;color:#716a6b}.ad-refund-footer>.ad-inline-validation{color:#b42318}
+.ad-refund-dialog{width:min(650px,calc(100vw - 32px));min-height:310px}
+.ad-refund-dialog.record{min-height:420px}.ad-refund-dialog .ad-refund-label{margin-top:22px}
+.ad-refund-record-fields{display:grid;gap:16px;margin-top:22px}
+.ad-refund-record-fields .ad-verify-attachment{margin-top:4px;flex-wrap:wrap}
+.ad-refund-record-fields .ad-verify-attachment span{overflow-wrap:anywhere}
+.ad-refund-detail .ad-finance-payment-actions .ad-button{max-width:100%;white-space:normal}
+@media(max-width:760px){.ad-refund-fieldrow{grid-template-columns:1fr}.ad-refund-dialog{min-height:0}.ad-refund-dialog.record{min-height:0}.ad-refund-footer>span{flex-basis:100%}}
