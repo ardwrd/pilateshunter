@@ -14,15 +14,15 @@ Drive file ID: 1_7DI71MMIF6Cg3mwgfw5P0ZpyWt2XNbN. Internal revision R04 (2026-12
 | Workshop_Event_List_V01.svg | e6385ac1b1e1 | /admin/workshops/ | WorkshopList | List | Coded; QA/visual pending |
 | Workshop_Event_Filter_Open_V01.svg | 8aa68d4008d9 | /admin/workshops/ | WorkshopList | Filter_Open | Coded; QA/visual pending |
 | Workshop_Event_Empty_V01.svg | 0760986a8186 | /admin/workshops/ | WorkshopList | Empty | Coded; QA/visual pending |
-| Workshop_Event_Details_V01.svg | 6797dc14f440 | /admin/workshops/[id]/ | WorkshopDetail (planned) | Details | Pending |
-| Workshop_Event_Create_V01.svg | c369f9ddc33a | /admin/workshops/create/ | WorkshopEditor (planned) | Create | Pending |
-| Workshop_Event_Edit_V01.svg | 9232f83f0cf8 | /admin/workshops/[id]/edit/ | WorkshopEditor (planned) | Edit | Pending |
-| Workshop_Event_Schedule_Location_V01.svg | 5fa3ca9fdfc5 | /admin/workshops/[id]/edit/ | WorkshopEditor (planned) | Schedule_Location | Pending |
-| Workshop_Event_Pricing_Capacity_V01.svg | 55b34a6c9c34 | /admin/workshops/[id]/edit/ | WorkshopEditor (planned) | Pricing_Capacity | Pending |
-| Workshop_Event_Publication_V01.svg | 53820686558b | /admin/workshops/[id]/edit/ | WorkshopEditor (planned) | Publication | Pending |
-| Workshop_Event_Draft_Publication_V01.svg | d4ca23af90e6 | /admin/workshops/[id]/edit/ | WorkshopEditor (planned) | Draft_Publication | Pending |
-| Workshop_Event_Publish_Confirm_V01.svg | 6246186844f5 | /admin/workshops/[id]/edit/ | WorkshopEditor (planned) | Publish_Confirm | Pending |
-| Workshop_Event_Publication_Confirm_V01.svg | f8f94820f398 | /admin/workshops/[id]/edit/ | WorkshopEditor (planned) | Publication_Confirm | Pending |
+| Workshop_Event_Details_V01.svg | 6797dc14f440 | /admin/workshops/[id]/ | WorkshopDetail | Details | Coded; QA/visual pending |
+| Workshop_Event_Create_V01.svg | c369f9ddc33a | /admin/workshops/create/ | WorkshopEditor | Create | Coded; QA/visual pending |
+| Workshop_Event_Edit_V01.svg | 9232f83f0cf8 | /admin/workshops/[id]/edit/ | WorkshopEditor | Edit | Coded; QA/visual pending |
+| Workshop_Event_Schedule_Location_V01.svg | 5fa3ca9fdfc5 | /admin/workshops/[id]/edit/ | WorkshopEditor | Schedule_Location | Coded; QA/visual pending |
+| Workshop_Event_Pricing_Capacity_V01.svg | 55b34a6c9c34 | /admin/workshops/[id]/edit/ | WorkshopEditor | Pricing_Capacity | Coded; QA/visual pending |
+| Workshop_Event_Publication_V01.svg | 53820686558b | /admin/workshops/[id]/edit/ | WorkshopEditor | Publication | Coded; QA/visual pending |
+| Workshop_Event_Draft_Publication_V01.svg | d4ca23af90e6 | /admin/workshops/[id]/edit/ | WorkshopEditor | Draft_Publication | Coded; QA/visual pending |
+| Workshop_Event_Publish_Confirm_V01.svg | 6246186844f5 | /admin/workshops/[id]/edit/ | WorkshopEditor | Publish_Confirm | Coded; QA/visual pending |
+| Workshop_Event_Publication_Confirm_V01.svg | f8f94820f398 | /admin/workshops/[id]/edit/ | WorkshopEditor | Publication_Confirm | Coded; QA/visual pending |
 | Workshop_Event_Media_Entry_V01.svg | 6ad78d232ffb | /admin/workshops/[id]/edit/ | Workshop supporting components (planned) | Media_Entry | Pending |
 | Workshop_Event_Media_Manager_V01.svg | 632c3f8180b3 | /admin/workshops/[id]/edit/ | Workshop supporting components (planned) | Media_Manager | Pending |
 | Workshop_Event_Media_Select_V01.svg | e0caa38910f2 | /admin/workshops/[id]/edit/ | Workshop supporting components (planned) | Media_Select | Pending |
@@ -44,4 +44,4 @@ Drive file ID: 1_7DI71MMIF6Cg3mwgfw5P0ZpyWt2XNbN. Internal revision R04 (2026-12
 | Workshop_Event_List_Loading_V01.svg | 64b59079845b | /admin/workshops/ | WorkshopList | List_Loading | Coded; QA/visual pending |
 | Workshop_Event_List_Error_V01.svg | f8d3397d3c2a | /admin/workshops/ | WorkshopList | List_Error | Coded; QA/visual pending |
 
-13/40 coded candidates. 27 remain pending. Existing dashboard geometry retained, corrected collapsed desktop layout based on source. Exact auth photo ID recovery pending build (no replacement asset if missing). UI source-owned Shadcn/Radix patterns with scoped CSS; official FA 7.3.1 aliases preserve public v6. No authentication, payment, or email backend. Source sample revenue/notification amounts represent fixture records only. Pending modules show unavailable status. Public routes unchanged. No changes to Google Drive master. Do not claim visual parity until actual screenshots reviewed at both resolutions. 
+22/40 coded candidates. 18 supporting states remain pending. Existing dashboard geometry retained, corrected collapsed desktop layout based on source. Exact auth photo ID recovery pending build (no replacement asset if missing). UI source-owned Shadcn/Radix patterns with scoped CSS; official FA 7.3.1 aliases preserve public v6. No authentication, payment, or email backend. Source sample revenue/notification amounts represent fixture records only. Pending modules show unavailable status. Public routes unchanged. No changes to Google Drive master. Do not claim visual parity until actual screenshots reviewed at both resolutions. 
