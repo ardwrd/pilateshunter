@@ -29,10 +29,10 @@ Drive file ID: 1_7DI71MMIF6Cg3mwgfw5P0ZpyWt2XNbN. Internal revision R04 (2026-12
 | Workshop_Event_Media_Upload_V01.svg | 4e6dc6bb8125 | /admin/workshops/[id]/edit/ | WorkshopMedia | Media_Upload | Coded; QA/visual pending |
 | Workshop_Event_Media_Upload_Ready_V01.svg | 98a5c947eba5 | /admin/workshops/[id]/edit/ | WorkshopMedia | Media_Upload_Ready | Coded; QA/visual pending |
 | Workshop_Event_Media_Upload_Error_V01.svg | ebb8225285d4 | /admin/workshops/[id]/edit/ | WorkshopMedia | Media_Upload_Error | Coded; QA/visual pending |
-| Workshop_Event_Date_Picker_V01.svg | 18bf5df4fce7 | /admin/workshops/[id]/edit/ | Workshop supporting components (planned) | Date_Picker | Pending |
-| Workshop_Event_Time_Picker_V01.svg | 91853856493a | /admin/workshops/[id]/edit/ | Workshop supporting components (planned) | Time_Picker | Pending |
-| Workshop_Event_Form_Validation_V01.svg | 7d400c1eb141 | /admin/workshops/[id]/edit/ | Workshop supporting components (planned) | Form_Validation | Pending |
-| Workshop_Event_Unsaved_Changes_V01.svg | 8215fbfd26a1 | /admin/workshops/[id]/edit/ | Workshop supporting components (planned) | Unsaved_Changes | Pending |
+| Workshop_Event_Date_Picker_V01.svg | 18bf5df4fce7 | /admin/workshops/[id]/edit/ | WorkshopEditor / workshop-pickers | Date_Picker | Coded; QA/visual pending |
+| Workshop_Event_Time_Picker_V01.svg | 91853856493a | /admin/workshops/[id]/edit/ | WorkshopEditor / workshop-pickers | Time_Picker | Coded; QA/visual pending |
+| Workshop_Event_Form_Validation_V01.svg | 7d400c1eb141 | /admin/workshops/[id]/edit/ | WorkshopEditor / workshop-pickers | Form_Validation | Coded; QA/visual pending |
+| Workshop_Event_Unsaved_Changes_V01.svg | 8215fbfd26a1 | /admin/workshops/[id]/edit/ | WorkshopEditor / workshop-pickers | Unsaved_Changes | Coded; QA/visual pending |
 | Workshop_Event_Actions_Menu_V01.svg | a1cb0b76f4d2 | /admin/workshops/ | Workshop supporting components (planned) | Actions_Menu | Pending |
 | Workshop_Event_Duplicate_Confirm_V01.svg | 2d96a70d189b | /admin/workshops/ | Workshop supporting components (planned) | Duplicate_Confirm | Pending |
 | Workshop_Event_Archive_Confirm_V01.svg | 00467b980f9a | /admin/workshops/ | Workshop supporting components (planned) | Archive_Confirm | Pending |
@@ -44,4 +44,4 @@ Drive file ID: 1_7DI71MMIF6Cg3mwgfw5P0ZpyWt2XNbN. Internal revision R04 (2026-12
 | Workshop_Event_List_Loading_V01.svg | 64b59079845b | /admin/workshops/ | WorkshopList | List_Loading | Coded; QA/visual pending |
 | Workshop_Event_List_Error_V01.svg | f8d3397d3c2a | /admin/workshops/ | WorkshopList | List_Error | Coded; QA/visual pending |
 
-28/40 coded candidates. 12 supporting states remain pending. Existing dashboard geometry retained, corrected collapsed desktop layout based on source. QA #58 confirms exact auth photo missing in historical ZIP; source import pending. UI source-owned Shadcn/Radix patterns with scoped CSS; official FA 7.3.1 aliases preserve public v6. No authentication, payment, or email backend. Source sample revenue/notification amounts represent fixture records only. Pending modules show unavailable status. Public routes unchanged. No changes to Google Drive master. Do not claim visual parity until actual screenshots reviewed at both resolutions. 
+32/40 R04 coded candidates. 8 supporting states remain pending. R05 adds 25 registration/participant screens, all pending; see admin-r05-delta.md. Existing dashboard geometry retained, corrected collapsed desktop layout based on source. QA #58 confirms exact auth photo missing in historical ZIP; source import pending. UI source-owned Shadcn/Radix patterns with scoped CSS; official FA 7.3.1 aliases preserve public v6. No authentication, payment, or email backend. Source sample revenue/notification amounts represent fixture records only. Pending modules show unavailable status. Public routes unchanged. No changes to Google Drive master. Do not claim visual parity until actual screenshots reviewed at both resolutions. 
