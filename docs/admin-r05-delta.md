@@ -30,4 +30,4 @@ Drive file ID unchanged: 1_7DI71MMIF6Cg3mwgfw5P0ZpyWt2XNbN. R05 archive SHA-256 
 | Registration_List_Loading_V01.svg | b7fc72ab28af | /admin/registrations/ | RegistrationList | Pending |
 | Registration_List_Error_V01.svg | c2aecfc696dc | /admin/registrations/ | RegistrationList | Pending |
 
-Implementation after R04.05: 32/65 coded candidates; 33 pending (8 R04 +25 R05). Existing R04 mapping remains authoritative for first 40. No visual acceptance claim.
+Implementation after R04.06: 40/65 coded candidates; 25 R05 pending. QA/visual pending. Existing R04 mapping remains authoritative for first 40. No visual acceptance claim.
