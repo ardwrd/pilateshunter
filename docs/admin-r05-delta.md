@@ -11,9 +11,9 @@ Drive file ID unchanged: 1_7DI71MMIF6Cg3mwgfw5P0ZpyWt2XNbN. R05 archive SHA-256 
 | Registration_Details_Multiple_Participants_V01.svg | 279850bc2fcc | /admin/registrations/[id]/ | RegistrationDetail | Coded on R05.01 branch; QA/visual pending |
 | Registration_Filter_Open_V01.svg | 0ec6a11a712c | /admin/registrations/ | RegistrationList | Coded on R05.01 branch; QA/visual pending |
 | Registration_Export_Confirm_V01.svg | 5d4bc0d63502 | /admin/registrations/ | RegistrationList | Coded on R05.01 branch; QA/visual pending |
-| Registration_Participant_List_V01.svg | cfcdab5ab3a5 | /admin/registrations/participants/ | ParticipantList | Pending |
-| Registration_Participant_Profile_V01.svg | 620147a0da42 | /admin/registrations/participants/[id]/ | ParticipantProfile | Pending |
-| Registration_Participant_Edit_V01.svg | 90ac87935b0f | /admin/registrations/participants/[id]/edit/ | ParticipantEditor | Pending |
+| Registration_Participant_List_V01.svg | cfcdab5ab3a5 | /admin/registrations/participants/ | ParticipantList | Coded; QA/visual pending |
+| Registration_Participant_Profile_V01.svg | 620147a0da42 | /admin/registrations/participants/[id]/ | ParticipantProfile | Coded; QA/visual pending |
+| Registration_Participant_Edit_V01.svg | 90ac87935b0f | /admin/registrations/participants/[id]/edit/ | ParticipantEditor | Coded; QA/visual pending |
 | Registration_Manual_Create_V01.svg | 204e7e17a0bb | /admin/registrations/create/ | RegistrationEditor | Pending |
 | Registration_Manual_Multiple_Participants_V01.svg | f3cb71977f5c | /admin/registrations/create/ | RegistrationEditor | Pending |
 | Registration_Manual_Validation_V01.svg | be0551589efc | /admin/registrations/create/ | RegistrationEditor | Pending |
@@ -30,4 +30,4 @@ Drive file ID unchanged: 1_7DI71MMIF6Cg3mwgfw5P0ZpyWt2XNbN. R05 archive SHA-256 
 | Registration_List_Loading_V01.svg | b7fc72ab28af | /admin/registrations/ | RegistrationList | Pending |
 | Registration_List_Error_V01.svg | c2aecfc696dc | /admin/registrations/ | RegistrationList | Pending |
 
-Implementation on R05.01 branch: 47/65 coded candidates; 18 R05 pending. QA/visual pending; branch not merged. Existing R04 mapping remains authoritative for first 40. No visual acceptance claim.
+Implementation after R05.02: 50/65 R05 candidates; 15 R05 pending. R06 adds 35 Finance states; 50/100 coded candidates. QA/visual pending. Existing R04 mapping remains authoritative for first 40. No visual acceptance claim.
