@@ -85,3 +85,11 @@ a05a46fbee7546effae3 fd106be76db60dcfd740
 2b4cd72e30d85913daf0 b4cde1da1bb777390b0b
 d71c85668025718fed8f 9b66d443dc5cfa9770e1
 M10_PHOTOS
+
+# R04 approved V06 authentication photo; recover only the exact source ID.
+if unzip -p "$tmp/images.zip" "public/images/0beb0657154101484a0f.webp" > "public/images/0beb0657154101484a0f.webp" 2>/dev/null && test -s "public/images/0beb0657154101484a0f.webp"; then
+ echo "R04 authentication source photo found: 0beb0657154101484a0f"
+else
+ rm -f public/images/0beb0657154101484a0f.webp
+ echo "::warning::R04 authentication exact image unavailable in historical archive; native layout shows neutral panel, visual audit remains blocked"
+fi

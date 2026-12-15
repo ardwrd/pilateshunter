@@ -5,3 +5,6 @@ Native route /admin/, isolated from public navigation/footer and public reveal. 
 
 ## A01 regression fix
 QA #56: 204 passed, 1 mobile admin shell timeout; public frontend tests and desktop admin test passed. Deployment #54 failed. Full viewport backdrop click target center was behind 238px sidebar at 390px; changed backdrop to uncovered right side, provided an explicit 44px close button and Escape, focus return, inert closed sidebar/background and mobile scroll lock. Retain desktop V06 geometry. Added explicit checks for close, Escape and backdrop. New QA pending; no ZIP edits. Authentication design still awaiting separate revision approval.
+
+## R04 implementation batch 01
+A01 correction QA #57 and deployment #55 successful. R04 replaces all prior auth drafts. Read README/changelog and verified 80/80 approved checksums. See docs/admin-r04-mapping.md. 13/40 native candidates coded, 27 pending. Added four authentication routes, three dashboard states and workshop list/filter/empty/loading/error. Official FA7 admin-only aliases and source-owned Shadcn components with scoped CSS. Exact source authentication photo lookup may fail; explicit warning, no substitute. No production authentication, mail or payment, only mock data. New QA pending. No archive changes.
