@@ -51,3 +51,7 @@ QA #71/deploy #69 failed two export tests with nested Scope menu open; inspected
 
 ## R07 intake / R06.03 reconciliation
 Drive R07, 136 approved UI, 272/272 manifest hashes verified; archive sha256 1079f3c05f22accedc6bed64732da02e13ea4c7963e82f7ee6fcfb6d07de8315. Changelog records 36 attendance additions, prior files preserved. Four reconciliation SVGs reviewed. Matched and mismatch examples from Approved; verified receipts remain unchanged. Local CSV import uses explicit simple 3-column format, validates known paid records, rejects duplicate references, stages rows until explicit matching; no automatic payment confirmation. Local notes persist; test at 1440 and 1366. 81/136 coded candidates, 55 remaining, prior QA #73 244/244 passed. Master untouched; production settlement integration and visual parity pending.
+
+
+## R06.04 — Invoice management
+R07 Approved manifest rechecked 272/272. Five invoice SVG/PNG pairs reviewed: list/page 2, paid/open detail, send confirmation. Invoice records derive from shared registrations; cancelled records are Void, paid are Paid, pending are Open. Search, filter, URL pagination, detail routes for 23 demo IDs, transaction cross-links, printable HTML download, local simulated delivery only. No email, new charge, refund or verified payment mutation. No tax policy assumed. Four browser regression cases with desktop screenshots and tablet/mobile overflow checks; R06.03 QA #74 246/246 passed and deployment #72 success. 86/136 coded candidates; 50 pending, visual parity and this batch CI pending. Drive master untouched.

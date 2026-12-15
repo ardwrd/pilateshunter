@@ -368,3 +368,39 @@
 
 /* R06.03 — reconciliation */
 .ad-recon-filters{display:flex;gap:12px;align-items:center;margin:26px 0 16px}.ad-recon-filters .ad-select{height:42px;min-width:0;width:244px;border-radius:4px;font-size:12px}.ad-recon-filters .ad-select:nth-child(2){width:210px}.ad-recon-filters .ad-button{margin-left:auto;min-width:194px}.ad-recon-table{min-width:850px}.ad-recon-table thead{height:40px}.ad-recon-table tbody tr{height:66px}.ad-recon-table td:last-child{text-align:right}.ad-recon-table th,.ad-recon-table td{font-size:12px;padding-inline:16px}.ad-recon-count{color:#716a6b;font-size:12px;margin:24px 0 26px}.ad-recon-policy{background:#f3efea;padding:12px 16px;font-size:13px}.ad-recon-policy p,.ad-recon-match p,.ad-recon-difference p{margin:4px 0 0;font-size:12px;line-height:19px}.ad-recon-import{width:min(680px,calc(100vw - 32px));min-height:392px}.ad-recon-upload{background:#f3efea;border-radius:8px;margin:28px 0 16px;padding:26px;display:grid;justify-items:center;gap:4px}.ad-recon-upload small{color:#716a6b}.ad-recon-upload label{position:relative;min-width:144px;margin-top:8px;cursor:pointer}.ad-recon-upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.ad-recon-upload label:focus-within{outline:2px solid #8d1825}.ad-recon-file{font-size:12px;color:#716a6b;margin:8px 0 0}.ad-recon-review{width:min(620px,calc(100vw - 32px));min-height:424px}.ad-recon-review.mismatch{width:min(650px,calc(100vw - 32px));min-height:390px}.ad-recon-label{font-size:12px;font-weight:600;margin:18px 0 6px}.ad-recon-review .ad-input{height:42px;border-radius:4px;font-size:13px}.ad-recon-match,.ad-recon-difference{background:#e6f4ea;color:#17663a;padding:12px 16px;border-radius:4px;margin-top:24px;font-size:13px}.ad-recon-difference{background:#faf0d7;color:#956100}.ad-recon-review .ad-action-footer .primary{min-width:120px}@media(max-width:760px){.ad-recon-filters{flex-wrap:wrap}.ad-recon-filters .ad-select{width:100%}.ad-recon-filters .ad-button{margin-left:0}.ad-recon-review,.ad-recon-import{min-height:0}}
+
+/* R06.04 — invoice management */
+.ad-invoice-filters{grid-template-columns:minmax(0,310px) minmax(0,200px) auto}
+.ad-invoice-table td:last-child{text-align:right}
+.ad-invoice-detail .ad-heading-actions .outline{width:136px}.ad-invoice-detail .ad-heading-actions .primary{width:150px}
+.ad-invoice-columns{display:grid;grid-template-columns:minmax(0,768fr) minmax(0,326fr);gap:24px;align-items:stretch}
+.ad-invoice-document{border:1px solid #e6e0e0;border-radius:8px;min-width:0;min-height:540px;padding:22px 24px;display:flex;flex-direction:column}
+.ad-invoice-document header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:0 0 24px;border-bottom:1px solid #e6e0e0}
+.ad-invoice-document header>div:last-child{display:grid;justify-items:end;gap:8px}
+.ad-invoice-document h2,.ad-invoice-columns aside h2{font-size:20px;line-height:28px;margin:0 0 8px}
+.ad-invoice-document header strong{font-size:15px}.ad-invoice-document header p{font-size:11px;font-weight:600;color:#716a6b;margin:0}
+.ad-invoice-billing{display:flex;justify-content:space-between;gap:16px;padding:16px 0 22px}
+.ad-invoice-billing p{font-size:12px;line-height:20px;margin:0;color:#716a6b;overflow-wrap:anywhere}.ad-invoice-billing strong{display:block;font-size:15px;margin:5px 0}
+.ad-invoice-lines{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px}
+.ad-invoice-lines th,.ad-invoice-lines td{padding:12px 14px;text-align:left;vertical-align:top}
+.ad-invoice-lines th{background:#f3efea;color:#716a6b;font-size:12px;font-weight:600}
+.ad-invoice-lines td{height:80px;border-bottom:1px solid #e6e0e0;padding-top:22px}
+.ad-invoice-lines th:nth-child(2),.ad-invoice-lines td:nth-child(2){width:12%;text-align:center}
+.ad-invoice-lines th:last-child,.ad-invoice-lines td:last-child{width:24%;text-align:right}
+.ad-invoice-lines small{display:block;font-size:12px;color:#716a6b;margin-top:4px}
+.ad-invoice-totals{align-self:flex-end;width:min(100%,244px);margin:12px 14px 16px 0}
+.ad-invoice-totals>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-height:34px;font-size:12px}
+.ad-invoice-totals>div:first-child{font-weight:700;font-size:14px;margin-bottom:4px}.ad-invoice-totals>div:first-child dd{font-size:17px}
+.ad-invoice-totals dt{color:#716a6b}.ad-invoice-totals dd{font-weight:700;margin:0;text-align:right;white-space:nowrap}
+.ad-invoice-footnote{margin:auto 0 0;padding-top:24px;color:#716a6b;font-size:11px;line-height:18px}
+.ad-invoice-columns aside{border-left:1px solid #e6e0e0;padding:4px 0 0 23px;min-width:0}
+.ad-invoice-columns aside dl{margin:14px 0 42px}.ad-invoice-columns aside dl>div{display:grid;grid-template-columns:44% minmax(0,1fr);align-items:center;min-height:43px;border-bottom:1px solid #e6e0e0;font-size:12px}
+.ad-invoice-columns aside dt{color:#716a6b}.ad-invoice-columns aside dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.ad-invoice-columns aside .ad-button{min-width:210px;max-width:100%}
+.ad-invoice-send{width:min(610px,calc(100vw - 32px));min-height:350px}
+.ad-invoice-send label{display:block;margin:16px 0 8px;font-size:12px;font-weight:600}
+.ad-invoice-send .ad-input{width:100%;height:42px;border-radius:4px}
+.ad-invoice-send .ad-action-summary{margin-top:24px}.ad-invoice-send .ad-action-summary small{display:block}
+.ad-invoice-send .ad-action-footer .primary{min-width:156px}.ad-invoice-demo-note{font-size:11px;color:#716a6b;margin:10px 0 0}
+@media(max-width:1000px){.ad-invoice-columns{grid-template-columns:1fr}.ad-invoice-columns aside{border-left:0;padding:0}.ad-invoice-filters{grid-template-columns:1fr 1fr auto}}
+@media(max-width:760px){.ad-invoice-filters{grid-template-columns:1fr}.ad-invoice-document{padding:16px;min-height:0}.ad-invoice-billing{flex-wrap:wrap}.ad-invoice-lines th,.ad-invoice-lines td{padding-inline:6px;overflow-wrap:anywhere}.ad-invoice-lines th:last-child,.ad-invoice-lines td:last-child{width:32%}.ad-invoice-totals{margin-right:0}.ad-invoice-send{min-height:0}.ad-invoice-detail .ad-heading-actions{flex-wrap:wrap}}
