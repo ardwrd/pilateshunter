@@ -39,3 +39,6 @@ Source R06 preserved seven Approved SVGs; menu236×154, status650×284, unpaid65
 
 ## Dashboard responsive hotfix
 Upcoming Workshops: fixed status badge and Paid/Capacity/View collisions with content-width container query, compact column proportions, 960px minimum table width and existing table-only horizontal scrolling. Desktop geometry retained above 1130px content width; progress bar can shrink inside its cell. Added seven viewport regression cases (768–1440), expanded/collapsed sidebar, cell containment, page overflow and View interaction. No master edits. QA pending.
+
+## R05.05 — Registration Supporting States
+Verified exact copy and preview of approved empty/loading/error SVGs preserved in R06. Empty state resets filters; loading has seven skeleton rows, reduced-motion support and accessible status; storage read failure now surfaces error (strict read on list only) rather than silently returning fixture rows; retry preserves search and filters. Export disabled until successful read. Two viewport QA scenarios added. 65/100 coded candidates; 35 Finance states pending. Previous #69 passed 236 tests including seven responsive Upcoming Workshops scenarios. Master not edited. Visual parity not claimed.

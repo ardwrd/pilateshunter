@@ -351,3 +351,6 @@
  .ad-upcoming .ad-capacity{gap:8px}
  .ad-upcoming .ad-status{width:132px;white-space:nowrap}
 }
+
+/* R05.05 — registration list supporting states */
+.ad-reg-state{min-height:220px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 16px 36px;gap:8px}.ad-reg-state h2{font-size:20px;line-height:28px;font-weight:700;margin:0}.ad-reg-state p{font-size:13px;line-height:20px;color:#716a6b;margin:0}.ad-reg-state .ad-button{min-width:146px;height:42px;margin-top:10px}.ad-reg-skeleton td span{display:block;height:12px;max-width:100%;border-radius:5px;background:#efede7;animation:ad-reg-pulse 1.4s ease-in-out infinite}.ad-reg-skeleton td:nth-child(3) span{margin-inline:auto}.ad-reg-loading-label{font-size:12px;color:#716a6b;padding:18px 16px;margin:0}@keyframes ad-reg-pulse{0%,100%{opacity:1}50%{opacity:.58}}@media(prefers-reduced-motion:reduce){.ad-reg-skeleton td span{animation:none}}@media(max-width:760px){.ad-reg-state{padding-top:44px}}
