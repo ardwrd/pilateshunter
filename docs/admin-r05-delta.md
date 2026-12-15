@@ -19,15 +19,15 @@ Drive file ID unchanged: 1_7DI71MMIF6Cg3mwgfw5P0ZpyWt2XNbN. R05 archive SHA-256 
 | Registration_Manual_Validation_V01.svg | be0551589efc | /admin/registrations/create/ | RegistrationEditor | Coded; QA/visual pending |
 | Registration_Create_Success_V01.svg | dc7acda44603 | /admin/registrations/create/ | RegistrationEditor | Coded; QA/visual pending |
 | Registration_Create_Error_V01.svg | 6b23542ca296 | /admin/registrations/create/ | RegistrationEditor | Coded; QA/visual pending |
-| Registration_Actions_Menu_V01.svg | 839bd8452880 | /admin/registrations/[id]/ | RegistrationActions | Pending |
-| Registration_Actions_Menu_Pending_V01.svg | fc0c59ef5298 | /admin/registrations/[id]/ | RegistrationActions | Pending |
-| Registration_Status_Management_V01.svg | cb88cc4ee67d | /admin/registrations/[id]/ | RegistrationActions | Pending |
-| Registration_Cancel_Unpaid_Confirm_V01.svg | 2c09f6238a99 | /admin/registrations/[id]/ | RegistrationActions | Pending |
-| Registration_Cancel_Paid_Review_V01.svg | 9ebbf0e19216 | /admin/registrations/[id]/ | RegistrationActions | Pending |
-| Registration_Resend_Confirm_V01.svg | 75c92a317415 | /admin/registrations/[id]/ | RegistrationActions | Pending |
-| Registration_Cancel_Success_V01.svg | d225a43320eb | /admin/registrations/[id]/ | RegistrationActions | Pending |
+| Registration_Actions_Menu_V01.svg | 839bd8452880 | /admin/registrations/[id]/ | RegistrationActions | Coded; QA/visual pending |
+| Registration_Actions_Menu_Pending_V01.svg | fc0c59ef5298 | /admin/registrations/[id]/ | RegistrationActions | Coded; QA/visual pending |
+| Registration_Status_Management_V01.svg | cb88cc4ee67d | /admin/registrations/[id]/ | RegistrationActions | Coded; QA/visual pending |
+| Registration_Cancel_Unpaid_Confirm_V01.svg | 2c09f6238a99 | /admin/registrations/[id]/ | RegistrationActions | Coded; QA/visual pending |
+| Registration_Cancel_Paid_Review_V01.svg | 9ebbf0e19216 | /admin/registrations/[id]/ | RegistrationActions | Coded; QA/visual pending |
+| Registration_Resend_Confirm_V01.svg | 75c92a317415 | /admin/registrations/[id]/ | RegistrationActions | Coded; QA/visual pending |
+| Registration_Cancel_Success_V01.svg | d225a43320eb | /admin/registrations/[id]/ | RegistrationActions | Coded; QA/visual pending |
 | Registration_List_Empty_V01.svg | e8b3b3cc2902 | /admin/registrations/ | RegistrationList | Pending |
 | Registration_List_Loading_V01.svg | b7fc72ab28af | /admin/registrations/ | RegistrationList | Pending |
 | Registration_List_Error_V01.svg | c2aecfc696dc | /admin/registrations/ | RegistrationList | Pending |
 
-Implementation after R05.03: 55/65 R05 candidates; 10 R05 pending. R06 adds 35 Finance states; 55/100 coded candidates. QA/visual pending. Existing R04 mapping remains authoritative for first 40. No visual acceptance claim.
+Implementation after R05.04: 62/65 R05 candidates; 3 R05 pending. R06 adds 35 Finance states; 62/100 coded candidates. QA/visual pending. Existing R04 mapping remains authoritative for first 40. No visual acceptance claim.

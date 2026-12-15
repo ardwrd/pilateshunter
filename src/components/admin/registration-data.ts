@@ -1,12 +1,12 @@
 export type Payment="Paid"|"Pending"|"Unpaid";
-export type Registration={id:string;contact:string;date:string;participants:string[];payment:Payment;status:"Confirmed"|"Awaiting payment"|"Cancelled";email:string;source:"Website"|"Manual registration";fee:number;phone?:string;participantEmails?:string[]};
+export type Registration={id:string;contact:string;date:string;participants:string[];payment:Payment;status:"Confirmed"|"Awaiting payment"|"Cancelled";email:string;source:"Website"|"Manual registration";fee:number;phone?:string;participantEmails?:string[];cancelReason?:string;cancelledAt?:string};
 const contacts=["Nadia Putri","Alya Rahman","Dina Pratama","Rina Maheswari","Saskia Tan","Maya Sari","Keisha Wijaya","Clara Dewi","Amelia Putri","Tania Lestari","Nina Hartono","Vina Sari","Elisa Pranata"];
 const days=[15,15,14,14,13,13,12,12,11,11,10,10,9];
 export const registrationRecords:Registration[]=contacts.map((contact,i)=>{const payment:Payment=i===3||i===12?"Pending":i===5?"Unpaid":"Paid";return {id:"PH-DEMO-270123-"+String(i+1).padStart(3,"0"),contact,date:"2026-12-"+String(days[i]).padStart(2,"0"),participants:i===1?[contact,"Sinta Rahman"]:i===6?[contact,"Example participant"]: [contact],payment,status:payment==="Paid"?"Confirmed":payment==="Pending"?"Awaiting payment":"Cancelled",email:contact.split(" ")[0].toLowerCase()+"@example.com",source:"Website",fee:1850000}});
 const key="ph-admin-r05-registrations";
 export const manualIds=Array.from({length:10},(_,i)=>"PH-DEMO-270123-"+String(i+14).padStart(3,"0"));
 export const registrationIds=[...registrationRecords.map(r=>r.id),...manualIds];
-export function readRegistrations():Registration[]{if(typeof window==="undefined")return registrationRecords;try{const added=JSON.parse(localStorage.getItem(key)||"[]");return [...(Array.isArray(added)?added:[]),...registrationRecords]}catch{return registrationRecords}}
+export function readRegistrations():Registration[]{if(typeof window==="undefined")return registrationRecords;try{const added=JSON.parse(localStorage.getItem(key)||"[]");const changes=JSON.parse(localStorage.getItem("ph-admin-r05-registration-actions")||"{}");return [...(Array.isArray(added)?added:[]),...registrationRecords].map(r=>changes[r.id]?.status==="Cancelled"&&r.payment!=="Paid"?{...r,status:"Cancelled",payment:"Unpaid",cancelReason:changes[r.id].cancelReason,cancelledAt:changes[r.id].cancelledAt}:r)}catch{return registrationRecords}}
 export function createManualRegistration(input:{contact:string;email:string;phone:string;participants:string[];participantEmails:string[];fee:number}):Registration{
  const all=readRegistrations(),id=manualIds.find(v=>!all.some(r=>r.id===v));
  if(!id)throw Error("All ten demo registration slots are in use.");
@@ -21,3 +21,14 @@ export const registrationDate=(date:string)=>new Intl.DateTimeFormat("en-GB",{da
 export const number=(n:number)=>n.toLocaleString("en-US");
 export function summarizeRegistrations(rows:Registration[]){return {count:rows.length,participants:rows.reduce((n,r)=>n+r.participants.length,0),paid:rows.filter(r=>r.payment==="Paid").reduce((n,r)=>n+r.participants.length,0),received:rows.filter(r=>r.payment==="Paid").reduce((n,r)=>n+registrationAmount(r),0),pending:rows.filter(r=>r.payment==="Pending").length,cancelled:rows.filter(r=>r.status==="Cancelled").length}}
 export const registrationTotals=summarizeRegistrations(registrationRecords);
+
+export function cancelUnpaidRegistration(id:string,reason:string):Registration{
+ const record=readRegistrations().find(r=>r.id===id);
+ if(!record||record.payment==="Paid"||record.status!=="Awaiting payment")throw Error("Only awaiting-payment registrations can be cancelled here.");
+ if(!reason.trim())throw Error("Select a cancellation reason.");
+ const cancelledAt=new Date().toISOString().slice(0,10);
+ const changes=JSON.parse(localStorage.getItem("ph-admin-r05-registration-actions")||"{}");
+ const next:Registration={...record,status:"Cancelled",payment:"Unpaid",cancelReason:reason,cancelledAt};
+ localStorage.setItem("ph-admin-r05-registration-actions",JSON.stringify({...changes,[id]:{status:next.status,cancelReason:reason,cancelledAt}}));
+ return next;
+}
