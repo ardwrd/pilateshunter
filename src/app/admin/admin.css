@@ -433,3 +433,6 @@
 .ad-finance-state .ad-button{border-radius:999px;min-width:146px}
 .ad-finance-table .ad-finance-skeleton td span{height:12px;margin-inline:0;max-width:100%}
 @media(max-width:760px){.ad-finance-state{padding-top:52px;min-height:210px}}
+
+/* Refund validation: accessible description is separate from the stable input label. */
+.ad-refund-amount-field{display:grid;gap:8px;min-width:0}.ad-refund-amount-field>.ad-inline-validation{font-size:12px;font-weight:600}
