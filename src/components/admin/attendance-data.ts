@@ -1,0 +1,31 @@
+import {participants,readParticipants,type Participant} from "./participant-data";
+export const attendanceUrl="/admin/workshops/attendance/";
+export const attendanceListUrl=attendanceUrl+"participants/";
+export type CheckIn={time:string;method:"QR check-in"|"Manual check-in";by:string};
+export type Correction={participantId:string;original:CheckIn;reason:string;recordedAt:string};
+export type Ledger={checkins:Record<string,CheckIn>;corrections:Correction[]};
+export const attendanceKey="ph-admin-r07-attendance";
+const seedTimes:Record<string,string>={"002-1":"08:12","002-2":"08:12","003-1":"08:16","005-1":"08:18","007-1":"08:21"};
+export const initialLedger:Ledger={checkins:Object.fromEntries(Object.entries(seedTimes).map(([id,time])=>["PH-DEMO-270123-"+id,{time,method:"QR check-in" as const,by:"Front desk (demo)"}])),corrections:[]};
+export const eligible=(p:Participant)=>p.payment==="Paid"&&p.status==="Confirmed";
+export const ticketReference=(p:Participant)=>eligible(p)?"TKT-DEMO-"+p.registrationId.split("-").at(-1)+"-"+p.id.split("-").at(-1)!.padStart(2,"0"):"—";
+export const attendanceStatus=(p:Participant,l:Ledger)=>!eligible(p)?"Not eligible":l.checkins[p.id]?"Checked in":"Not checked in";
+export function readLedger():Ledger{
+ if(typeof window==="undefined")return initialLedger;
+ const raw=localStorage.getItem(attendanceKey);if(raw===null)return initialLedger;
+ const value=JSON.parse(raw) as Ledger;
+ if(!value||!value.checkins||typeof value.checkins!=="object"||Array.isArray(value.checkins)||!Array.isArray(value.corrections)||Object.values(value.checkins).some(c=>!c||typeof c.time!=="string"||!["QR check-in","Manual check-in"].includes(c.method)||typeof c.by!=="string"))throw Error("Invalid attendance records.");
+ return value;
+}
+export function reverseCheckIn(id:string,reason:string){
+ const p=readParticipants(true).find(p=>p.id===id),ledger=readLedger(),original=ledger.checkins[id];
+ if(!p||!eligible(p)||!original)throw Error("Only an eligible checked-in participant can be corrected.");
+ if(!reason.trim())throw Error("Enter the reason for correction.");
+ const checkins={...ledger.checkins};delete checkins[id];
+ const next:Ledger={checkins,corrections:[...ledger.corrections,{participantId:id,original,reason:reason.trim(),recordedAt:new Date().toISOString()}]};
+ localStorage.setItem(attendanceKey,JSON.stringify(next));return next;
+}
+export function attendanceTotals(rows:Participant[],ledger:Ledger){
+ const eligibleCount=rows.filter(eligible).length,checked=rows.filter(p=>attendanceStatus(p,ledger)==="Checked in").length;
+ return {eligible:eligibleCount,checked,remaining:eligibleCount-checked,ineligible:rows.length-eligibleCount,pending:rows.filter(p=>p.status==="Awaiting payment").length,cancelled:rows.filter(p=>p.status==="Cancelled").length,registrations:new Set(rows.map(p=>p.registrationId)).size};
+}

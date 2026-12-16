@@ -436,3 +436,36 @@
 
 /* Refund validation: accessible description is separate from the stable input label. */
 .ad-refund-amount-field{display:grid;gap:8px;min-width:0}.ad-refund-amount-field>.ad-inline-validation{font-size:12px;font-weight:600}
+
+/* R07.01 — attendance management */
+.ad-attendance .ad-heading{min-height:63px;margin-bottom:16px}
+.ad-attendance .ad-heading-actions .primary{min-width:156px}
+.ad-attendance .ad-heading-actions .outline{min-width:128px}
+.ad-attendance-tabs{margin:0 0 16px;gap:0;height:43px}
+.ad-attendance-tabs a[role=tab],.ad-attendance-tabs button{padding:0 24px;min-width:108px;justify-content:center}
+.ad-attendance-banner{margin-bottom:16px}
+.ad-attendance-progress{height:12px;border-radius:6px;overflow:hidden;background:#f3efea;margin:10px 0 12px}
+.ad-attendance-progress i{height:100%;background:#8d1825;display:block;border-radius:6px;transition:width 250ms var(--panel-ease)}
+.ad-attendance-overview section>strong{font-size:13px}
+.ad-attendance-overview .ad-attendance-recent-title{margin-top:32px}
+.ad-attendance-recent{margin-top:14px}
+.ad-attendance-recent>div{display:grid;grid-template-columns:minmax(0,1fr) 24% 18%;gap:12px;align-items:center;min-height:36px;border-top:1px solid #e6e0e0;font-size:12px}
+.ad-attendance-recent span{color:#716a6b}.ad-attendance-recent b{text-align:right;white-space:nowrap}
+.ad-attendance-overview aside .ad-button,.ad-attendance-detail aside .ad-button{width:100%;min-width:0;max-width:100%;border-radius:999px}
+.ad-attendance .ad-finance-columns{grid-template-columns:minmax(0,768fr) minmax(0,326fr);margin-top:24px}
+.ad-attendance-filters{grid-template-columns:minmax(0,310px) minmax(0,220px) minmax(0,200px) auto;margin:18px 0 16px}
+.ad-attendance-table{min-width:980px}.ad-attendance-table tbody tr{height:35px}
+.ad-attendance-table td:last-child{text-align:right}
+.ad-attendance-table .ad-reg-pill{white-space:nowrap;max-width:none}
+.ad-attendance-list .ad-table-wrap{min-height:316px}
+.ad-attendance-pagination{margin-top:auto;padding-top:18px;border-top:1px solid #e6e0e0}
+.ad-attendance-detail dl>div{min-height:43px}
+.ad-attendance-history{padding:12px 0;border-bottom:1px solid #e6e0e0;font-size:12px}
+.ad-attendance-correct{width:min(650px,calc(100vw - 32px));min-height:390px}
+.ad-attendance-correct label{display:block;margin:24px 0 8px;font-size:12px;font-weight:600}
+.ad-attendance-correct textarea{width:100%;box-sizing:border-box;border:1px solid #e6e0e0;border-radius:4px;padding:12px;font:inherit;resize:vertical}
+.ad-attendance-correct .ad-finance-pending{margin:22px 0 16px;min-height:66px}
+.ad-attendance-correct .ad-finance-pending p{margin:4px 0 0}
+@media(max-width:1000px){.ad-attendance .ad-finance-columns{grid-template-columns:1fr}.ad-attendance-tabs{overflow-x:auto}.ad-attendance-tabs a[role=tab],.ad-attendance-tabs button{min-width:100px;padding-inline:16px}.ad-attendance-filters{grid-template-columns:1fr 1fr}.ad-attendance-list .ad-table-wrap{min-height:0}}
+@media(max-width:760px){.ad-attendance-filters{grid-template-columns:1fr}.ad-attendance-correct{min-height:0}.ad-attendance-recent>div{grid-template-columns:1fr auto;gap:6px}.ad-attendance-recent>div span{grid-row:2;grid-column:1}.ad-attendance-recent>div b{grid-row:1;grid-column:2}}
+@media(prefers-reduced-motion:reduce){.ad-attendance-progress i{transition:none}}
