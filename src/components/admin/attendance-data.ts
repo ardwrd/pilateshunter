@@ -29,3 +29,32 @@ export function attendanceTotals(rows:Participant[],ledger:Ledger){
  const eligibleCount=rows.filter(eligible).length,checked=rows.filter(p=>attendanceStatus(p,ledger)==="Checked in").length;
  return {eligible:eligibleCount,checked,remaining:eligibleCount-checked,ineligible:rows.length-eligibleCount,pending:rows.filter(p=>p.status==="Awaiting payment").length,cancelled:rows.filter(p=>p.status==="Cancelled").length,registrations:new Set(rows.map(p=>p.registrationId)).size};
 }
+
+export type ScanState="valid"|"duplicate"|"invalid"|"wrong"|"pending"|"cancelled"|"offline";
+export type ScanResult={state:ScanState;participant?:Participant;checkin?:CheckIn};
+const demoPrefix="PH-DEMO-270123-";
+export const demoTicketCode=(p:Participant)=>"TKT-DEMO-"+p.registrationId.split("-").at(-1)+"-"+p.id.split("-").at(-1)!.padStart(2,"0");
+export function verifyDemoTicket(code:string):ScanResult{
+ if(typeof navigator!=="undefined"&&!navigator.onLine)return {state:"offline"};
+ try{
+ const token=code.trim().toUpperCase();
+ if(token==="TKT-DEMO-OTHER-EVENT-01")return {state:"wrong"};
+ const match=/^TKT-DEMO-(\d{3})-(\d{2})$/.exec(token);
+ if(!match)return {state:"invalid"};
+ const p=readParticipants(true).find(x=>x.id===demoPrefix+match[1]+"-"+Number(match[2]));
+ if(!p)return {state:"invalid"};
+ if(p.status==="Cancelled")return {state:"cancelled",participant:p};
+ if(!eligible(p))return {state:"pending",participant:p};
+ const checkin=readLedger().checkins[p.id];
+ return checkin?{state:"duplicate",participant:p,checkin}:{state:"valid",participant:p};
+ }catch{return {state:"offline"}}
+}
+export function confirmDemoCheckIn(code:string):ScanResult{
+ const result=verifyDemoTicket(code);
+ if(result.state!=="valid"||!result.participant)return result;
+ try{const ledger=readLedger(),id=result.participant.id;if(ledger.checkins[id])return {state:"duplicate",participant:result.participant,checkin:ledger.checkins[id]};
+ const checkin:CheckIn={time:"08:24",method:"QR check-in",by:"Front desk (demo)"};
+ localStorage.setItem(attendanceKey,JSON.stringify({...ledger,checkins:{...ledger.checkins,[id]:checkin}}));
+ return {...result,checkin};
+ }catch{return {state:"offline"}}
+}
