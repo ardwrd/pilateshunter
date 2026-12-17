@@ -513,3 +513,32 @@
  .ad-scanner-right .ad-button,.ad-scanner-examples .ad-text-button{white-space:normal}
 }
 
+
+/* R07.03 — Manual check-in */
+.ad-manual-checkin{display:flex;flex-direction:column;min-height:calc(100dvh - 72px)}
+.ad-manual-checkin .ad-finance-columns{margin-top:20px;flex:1}
+.ad-manual-checkin-grid>section,.ad-manual-checkin-grid>aside{min-width:0}
+.ad-manual-checkin-grid h2{font-size:20px;line-height:28px;margin:0 0 12px}
+.ad-manual-search,.ad-manual-reason{display:grid;gap:10px;min-width:0}
+.ad-manual-search label,.ad-manual-reason label{font-weight:600;font-size:12px}
+.ad-manual-search .ad-input,.ad-manual-reason .ad-select{box-sizing:border-box;width:100%;min-width:0;height:42px;border-radius:4px}
+.ad-manual-search .ad-button{justify-self:start;min-width:132px}
+.ad-manual-checkin-grid .ad-finance-settlement{margin-top:8px}
+.ad-manual-checkin .ad-manual-empty{margin:24px 0;color:#716a6b}
+.ad-manual-results{display:grid;gap:12px;margin:24px 0}
+.ad-manual-result{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid #e6e0e0;padding:16px;border-radius:4px;min-width:0}
+.ad-manual-result.selected{border-color:#8d1825;background:#fffafa}
+.ad-manual-result>div{min-width:0;overflow-wrap:anywhere}
+.ad-manual-result>div>strong{font-size:14px}
+.ad-manual-result .ad-button{flex:none;min-width:146px}
+.ad-manual-result-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ad-manual-reason{margin-top:24px}
+.ad-manual-checkin-footer{display:flex;align-items:center;gap:12px;border-top:1px solid #e6e0e0;padding-top:16px;margin-top:32px}
+.ad-manual-checkin-footer>span{flex:1;font-size:12px;color:#716a6b}
+.ad-manual-checkin-footer .ad-button{min-width:100px}
+.ad-manual-confirm{width:min(650px,calc(100vw - 32px));min-height:320px;box-sizing:border-box}
+.ad-manual-confirm-summary{background:#e6f4ea;color:#17663a;padding:14px 16px;margin:24px 0;border-radius:4px;font-size:13px}
+.ad-manual-confirm-summary p{font-size:12px;margin:4px 0 0}
+.ad-manual-confirm .ad-action-footer .primary{min-width:164px}
+.ad-manual-error{margin:20px 0;color:#8d1825}
+@media(max-width:760px){.ad-manual-checkin .ad-finance-columns{grid-template-columns:minmax(0,1fr)}.ad-manual-checkin .ad-attendance-tabs{max-width:100%;min-width:0}.ad-manual-checkin .ad-attendance-tabs>[role=tab]{flex:0 0 auto}.ad-manual-result{flex-wrap:wrap}.ad-manual-result .ad-button{max-width:100%;min-width:0}.ad-manual-checkin-footer{flex-wrap:wrap}.ad-manual-checkin-footer>span{flex-basis:100%}.ad-manual-confirm{min-height:0}}

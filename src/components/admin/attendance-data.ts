@@ -1,7 +1,7 @@
 import {participants,readParticipants,type Participant} from "./participant-data";
 export const attendanceUrl="/admin/workshops/attendance/";
 export const attendanceListUrl=attendanceUrl+"participants/";
-export type CheckIn={time:string;method:"QR check-in"|"Manual check-in";by:string};
+export type CheckIn={time:string;method:"QR check-in"|"Manual check-in";by:string;reason?:string};
 export type Correction={participantId:string;original:CheckIn;reason:string;recordedAt:string};
 export type Ledger={checkins:Record<string,CheckIn>;corrections:Correction[]};
 export const attendanceKey="ph-admin-r07-attendance";
@@ -56,5 +56,23 @@ export function confirmDemoCheckIn(code:string):ScanResult{
  const checkin:CheckIn={time:"08:24",method:"QR check-in",by:"Front desk (demo)"};
  localStorage.setItem(attendanceKey,JSON.stringify({...ledger,checkins:{...ledger.checkins,[id]:checkin}}));
  return {...result,checkin};
+ }catch{return {state:"offline"}}
+}
+
+export const manualUrl=attendanceUrl+"manual/";
+export const manualReasons=["QR scanner unavailable","Participant cannot display QR code","Ticket lookup required","Other verified reason"];
+export function recordManualCheckIn(id:string,reason:string):ScanResult{
+ if(!reason.trim()||!manualReasons.includes(reason))throw Error("Select a reason for manual entry.");
+ if(typeof navigator!=="undefined"&&!navigator.onLine)return {state:"offline"};
+ try{
+ const p=readParticipants(true).find(x=>x.id===id);
+ if(!p)return {state:"invalid"};
+ const result=verifyDemoTicket(demoTicketCode(p));
+ if(result.state!=="valid"||result.participant?.id!==id)return result.state==="valid"?{state:"invalid"}:result;
+ const ledger=readLedger();
+ if(ledger.checkins[id])return {state:"duplicate",participant:p,checkin:ledger.checkins[id]};
+ const checkin:CheckIn={time:"08:24",method:"Manual check-in",by:"Front desk (demo)",reason};
+ localStorage.setItem(attendanceKey,JSON.stringify({...ledger,checkins:{...ledger.checkins,[id]:checkin}}));
+ return {state:"valid",participant:p,checkin};
  }catch{return {state:"offline"}}
 }
