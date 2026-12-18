@@ -569,3 +569,29 @@
 .ad-ticket-list .ad-attendance-tabs>[role=tab],.ad-ticket-detail .ad-attendance-tabs>[role=tab]{flex:0 0 auto}
 @media(max-width:1000px){.ad-ticket-detail .ad-finance-columns{grid-template-columns:minmax(0,1fr);min-height:0}.ad-ticket-list .ad-attendance-pagination{margin-top:24px}}
 @media(max-width:760px){.ad-ticket-list .ad-attendance-filters{grid-template-columns:minmax(0,1fr)}.ad-ticket-list .ad-attendance-filters>*{min-width:0;max-width:100%;box-sizing:border-box}.ad-ticket-detail .ad-finance-detail dl>div,.ad-ticket-detail dl>div{grid-template-columns:minmax(0,42%) minmax(0,1fr)}.ad-ticket-detail .ad-heading>div,.ad-ticket-list .ad-heading>div{min-width:0;overflow-wrap:anywhere}.ad-ticket-dialog{min-height:0}}
+
+
+/* R07.05 — Attendance report and list supporting states */
+.ad-attendance-list .ad-attendance-state-table{min-height:0}
+.ad-attendance-table .ad-attendance-skeleton td span{height:12px;margin-inline:0;max-width:100%}
+.ad-attendance-table .ad-attendance-skeleton{height:40px}
+.ad-attendance-state{padding-top:94px;min-height:240px}
+.ad-attendance-state .ad-button{border-radius:999px;min-width:146px}
+.ad-attendance-report .ad-report-columns{margin-top:24px;min-height:350px}
+.ad-report-columns>section,.ad-report-columns>aside{min-width:0}
+.ad-attendance-report .ad-report-methods{margin-top:16px}
+.ad-attendance-report .ad-report-methods>div{min-height:43px}
+.ad-report-status{margin-top:48px}
+.ad-report-status .ad-attendance-progress{height:14px;margin:18px 0}
+.ad-report-status-labels{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:#716a6b}
+.ad-report-status-labels strong{color:#8d1825}
+.ad-report-columns aside .ad-finance-settlement,.ad-report-columns aside .ad-finance-pending{margin:16px 0 24px;min-height:86px;box-sizing:border-box}
+.ad-report-columns aside .ad-finance-settlement p,.ad-report-columns aside .ad-finance-pending p{margin-top:4px}
+.ad-attendance-export{width:min(650px,calc(100vw - 32px));min-height:420px}
+.ad-attendance-export .ad-select{min-width:0;max-width:100%;box-sizing:border-box}
+.ad-attendance-export .ad-select span{min-width:0;overflow-wrap:anywhere;text-align:left}
+.ad-attendance-export .ad-select svg{flex:none}
+.ad-attendance-report .ad-attendance-tabs{min-width:0;max-width:100%}
+.ad-attendance-report .ad-attendance-tabs>[role=tab]{flex:0 0 auto}
+@media(max-width:1000px){.ad-attendance-report .ad-report-columns{grid-template-columns:minmax(0,1fr);min-height:0}}
+@media(max-width:760px){.ad-attendance-list .ad-attendance-state{padding-top:52px;min-height:210px}.ad-attendance-report .ad-report-methods>div{grid-template-columns:minmax(0,42%) minmax(0,1fr)}.ad-attendance-export{min-height:0}.ad-attendance-report .ad-heading>div{min-width:0;overflow-wrap:anywhere}.ad-report-status-labels{flex-wrap:wrap}}

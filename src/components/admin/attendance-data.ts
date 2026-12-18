@@ -11,6 +11,7 @@ const seedTimes:Record<string,string>={"002-1":"08:12","002-2":"08:12","003-1":"
 export const initialLedger:Ledger={checkins:Object.fromEntries(Object.entries(seedTimes).map(([id,time])=>["PH-DEMO-270123-"+id,{time,method:"QR check-in" as const,by:"Front desk (demo)"}])),corrections:[]};
 export const eligible=(p:Participant)=>p.payment==="Paid"&&p.status==="Confirmed";
 export const ticketsUrl=attendanceUrl+"tickets/";
+export const reportsUrl=attendanceUrl+"reports/";
 export const ticketReference=(p:Participant,l:Ledger=initialLedger)=>eligible(p)?demoTicketCode(p,l):"—";
 export const attendanceStatus=(p:Participant,l:Ledger)=>!eligible(p)?"Not eligible":l.checkins[p.id]?"Checked in":"Not checked in";
 export function readLedger():Ledger{
@@ -105,3 +106,18 @@ export function recordManualCheckIn(id:string,reason:string):ScanResult{
  }catch{return {state:"offline"}}
 }
 
+
+
+// Report reflects the current event-day snapshot, not final absence classification.
+export function attendanceReportSummary(rows:Participant[],ledger:Ledger){
+ const totals=attendanceTotals(rows,ledger);
+ const checkedRows=rows.filter(p=>attendanceStatus(p,ledger)==="Checked in");
+ const qr=checkedRows.filter(p=>ledger.checkins[p.id]?.method==="QR check-in").length;
+ const manual=checkedRows.filter(p=>ledger.checkins[p.id]?.method==="Manual check-in").length;
+ return {...totals,qr,manual,rate:totals.eligible?100*totals.checked/totals.eligible:0};
+}
+export function attendanceReportCsv(rows:Participant[],ledger:Ledger){
+ const safe=(value:string)=>'"'+(/^[=+\-@\t\r]/.test(value)?"'"+value:value).replaceAll('"','""')+'"';
+ return [["Participant ID","Registration ID","Ticket ID","Registration","Attendance","Check-in time (WIB)","Check-in method"],
+ ...rows.map(p=>{const entry=eligible(p)?ledger.checkins[p.id]:undefined;return [p.id,p.registrationId,ticketReference(p,ledger),p.status,attendanceStatus(p,ledger),entry?.time||"",entry?.method||""]})].map(row=>row.map(safe).join(",")).join("\r\n");
+}
