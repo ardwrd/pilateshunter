@@ -542,3 +542,30 @@
 .ad-manual-confirm .ad-action-footer .primary{min-width:164px}
 .ad-manual-error{margin:20px 0;color:#8d1825}
 @media(max-width:760px){.ad-manual-checkin .ad-finance-columns{grid-template-columns:minmax(0,1fr)}.ad-manual-checkin .ad-attendance-tabs{max-width:100%;min-width:0}.ad-manual-checkin .ad-attendance-tabs>[role=tab]{flex:0 0 auto}.ad-manual-result{flex-wrap:wrap}.ad-manual-result .ad-button{max-width:100%;min-width:0}.ad-manual-checkin-footer{flex-wrap:wrap}.ad-manual-checkin-footer>span{flex-basis:100%}.ad-manual-confirm{min-height:0}}
+
+
+/* R07.04 — E-ticket management */
+.ad-ticket-list{display:flex;flex-direction:column;min-height:calc(100dvh - 72px);box-sizing:border-box}
+.ad-ticket-list .ad-ticket-table tbody tr{height:40px}
+.ad-ticket-list .ad-attendance-pagination{margin-top:auto}
+.ad-ticket-detail .ad-finance-columns{margin-top:24px;min-height:465px}
+.ad-ticket-detail .ad-finance-columns>section,.ad-ticket-detail .ad-finance-columns>aside{min-width:0}
+.ad-ticket-detail .ad-finance-columns aside .ad-button{width:100%;min-width:0;max-width:100%;border-radius:999px;box-sizing:border-box}
+.ad-ticket-preview{border:1px solid #e6e0e0;border-radius:4px;padding:16px 12px 18px;margin:12px 0 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;overflow-wrap:anywhere}
+.ad-ticket-preview svg{width:158px;height:auto;max-width:100%;display:block;margin-bottom:5px}
+.ad-ticket-preview b{font-size:11px;color:#8d1825;line-height:18px}
+.ad-ticket-preview strong{font-size:12px;line-height:20px}
+.ad-ticket-preview p{font-size:12px;line-height:20px}
+.ad-ticket-actions{display:grid;gap:4px}
+.ad-ticket-detail .ad-ticket-blocked{margin-top:8px}
+.ad-ticket-not-issued{margin:12px 0 20px}
+.ad-ticket-dialog{width:min(650px,calc(100vw - 32px));min-height:350px}
+.ad-ticket-dialog>label{margin:20px 0 8px;font-weight:600;font-size:12px}
+.ad-ticket-dialog>.ad-input,.ad-ticket-dialog>.ad-select{box-sizing:border-box;width:100%;min-width:0;height:42px;border-radius:4px}
+.ad-ticket-dialog .ad-finance-pending,.ad-ticket-dialog .ad-finance-settlement{min-height:66px;margin:24px 0 4px;box-sizing:border-box}
+.ad-ticket-dialog .ad-finance-pending p,.ad-ticket-dialog .ad-finance-settlement p{margin:4px 0 0}
+.ad-ticket-dialog .ad-ticket-demo-note{font-size:11px;color:#716a6b}
+.ad-ticket-list .ad-attendance-tabs,.ad-ticket-detail .ad-attendance-tabs{min-width:0;max-width:100%}
+.ad-ticket-list .ad-attendance-tabs>[role=tab],.ad-ticket-detail .ad-attendance-tabs>[role=tab]{flex:0 0 auto}
+@media(max-width:1000px){.ad-ticket-detail .ad-finance-columns{grid-template-columns:minmax(0,1fr);min-height:0}.ad-ticket-list .ad-attendance-pagination{margin-top:24px}}
+@media(max-width:760px){.ad-ticket-list .ad-attendance-filters{grid-template-columns:minmax(0,1fr)}.ad-ticket-list .ad-attendance-filters>*{min-width:0;max-width:100%;box-sizing:border-box}.ad-ticket-detail .ad-finance-detail dl>div,.ad-ticket-detail dl>div{grid-template-columns:minmax(0,42%) minmax(0,1fr)}.ad-ticket-detail .ad-heading>div,.ad-ticket-list .ad-heading>div{min-width:0;overflow-wrap:anywhere}.ad-ticket-dialog{min-height:0}}
