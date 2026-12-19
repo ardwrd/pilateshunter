@@ -217,7 +217,7 @@ export function ProposalDetail({ kind }: { kind: ProposalKind }) {
       <section className="proposal-section proposal-soft" id="investasi">
         <div className="container">
           <h2>Rincian Penawaran</h2>
-          <p className="proposal-intro">Penawaran awal diterbitkan 14 Desember 2026 dan direvisi 19 Desember 2026. Masa berlaku tetap 30 hari sejak penerbitan awal. Biaya dan termin ini hanya berlaku untuk {proposal.title}.</p>
+          <p className="proposal-intro">Penawaran berlaku hingga 13 Januari 2027. Biaya dan termin ini hanya berlaku untuk {proposal.title}.</p>
           <div className="proposal-cost-grid">
             <div className="proposal-cost-card">
               <h3>Biaya Pengembangan</h3>
