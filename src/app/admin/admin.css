@@ -687,3 +687,69 @@
 .ad-gallery .ad-select>span{min-width:0;overflow-wrap:anywhere;text-align:left}
 .ad-gallery .ad-select>svg{flex:none}
 .ad-gallery-modal .ad-action-footer>.ad-button{max-width:100%}
+
+
+/* R08.02 approved Voucher Management: standalone demo campaigns, no payment mutations. */
+.ad-voucher{min-width:0}
+.ad-voucher .ad-heading>div{min-width:0;overflow-wrap:anywhere}
+.ad-voucher .ad-heading-actions{flex-wrap:wrap}
+.ad-voucher-tabs a[aria-selected=true]{color:#8d1825;border-bottom-color:#8d1825;font-weight:700}
+.ad-voucher .ad-event-tabs{margin-bottom:18px}
+.ad-voucher-section{font-size:20px;margin:26px 0 12px;font-weight:700}
+.ad-voucher .ad-table-wrap{max-width:100%;overflow-x:auto}
+.ad-voucher-table{min-width:830px;table-layout:auto}
+.ad-voucher-table th:first-child{min-width:155px}
+.ad-voucher-table thead th{white-space:nowrap}
+.ad-voucher-table td,.ad-voucher-table th{padding:12px 10px;overflow-wrap:anywhere}
+.ad-voucher-table tbody tr{height:70px}
+.ad-voucher-table .ad-reg-pill{margin:0}
+.ad-voucher-table td:last-child{padding:12px 10px;text-align:left}
+.ad-voucher-table .ad-text-button{white-space:nowrap}
+.ad-voucher-filters{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:center;margin:20px 0 16px}
+.ad-voucher-filters>*{min-width:0;max-width:100%}
+.ad-voucher .ad-input,.ad-voucher .ad-select{width:100%;box-sizing:border-box;min-width:0}
+.ad-voucher .ad-select span{overflow-wrap:anywhere;min-width:0;text-align:left}
+.ad-voucher .ad-select svg{flex:none}
+.ad-voucher-columns{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:24px;min-height:400px}
+.ad-voucher-columns section,.ad-voucher-columns aside{min-width:0}
+.ad-voucher-columns h2{font-size:20px;margin:0 0 12px;font-weight:700}
+.ad-voucher-columns .ad-voucher-section{margin-top:28px}
+.ad-voucher-details{padding:0;margin:0}
+.ad-voucher-details div{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,1.7fr);gap:14px;align-items:start;border-top:1px solid #e6e0e0;padding:14px 0;font-size:13px}
+.ad-voucher-details dt{color:#716a6b}.ad-voucher-details dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.ad-voucher-note{padding:13px 15px;background:#f3efea;border-radius:4px;margin:24px 0 18px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.ad-voucher-note p{margin:3px 0 0;color:#716a6b}
+.ad-voucher-note.warning{background:#faf0d7;color:#956100}
+.ad-voucher-actions{display:flex;flex-direction:column;gap:12px;margin:26px 0}
+.ad-voucher-actions .ad-button{width:100%;min-width:0;white-space:normal;text-align:center}
+.ad-voucher-activity>div{border-bottom:1px solid #e6e0e0;padding:15px 0;font-size:13px}
+.ad-voucher-activity a{color:inherit}.ad-voucher-activity p{color:#716a6b;margin:4px 0 0}
+.ad-voucher-editor .ad-voucher-columns{min-height:510px}
+.ad-voucher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ad-voucher-form{display:flex;flex-direction:column;align-items:stretch;gap:17px}
+.ad-voucher-form>.ad-button{align-self:flex-start}
+.ad-voucher-field{display:flex;flex-direction:column;gap:7px;color:#201c1d;font-size:13px;font-weight:600;min-width:0}
+.ad-voucher-field>.ad-input,.ad-voucher-field>.ad-select{width:100%;height:42px;border-radius:4px}
+.ad-voucher-field textarea.ad-input{height:84px;padding:10px;resize:vertical}
+.ad-voucher-field.invalid .ad-input{border-color:#8d1825}
+.ad-voucher-error,.ad-voucher-field small{color:#8d1825;font-size:12px;font-weight:600}
+.ad-voucher-code{font-size:22px;color:#8d1825;margin:8px 0 4px;overflow-wrap:anywhere}
+.ad-voucher-form-footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;border-top:1px solid #e6e0e0;padding-top:20px;margin:20px 0 10px}
+.ad-voucher-form-footer>span{margin-right:auto;color:#716a6b;font-size:12px}
+.ad-voucher-form-footer .ad-button{min-width:118px}
+.ad-voucher-selection:empty{display:none}
+.ad-voucher-selection>div{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #e6e0e0;padding:12px;font-size:13px}
+.ad-voucher-selection small{display:block;color:#716a6b;font-weight:400;margin-top:3px}
+.ad-voucher-picker{border:1px solid #e6e0e0;border-radius:5px;padding:16px}
+.ad-voucher-picker h3{font-size:15px;margin:0 0 12px}
+.ad-voucher-choice{display:flex;align-items:center;gap:10px;font-size:12px;padding:8px 0}
+.ad-voucher-choice input{accent-color:#8d1825;width:17px;height:17px;flex:none}
+.ad-voucher-choice span{margin-left:auto;color:#716a6b;text-align:right}
+.ad-voucher-picker-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#716a6b;font-size:12px;margin-top:12px}
+.ad-voucher-modal{min-height:250px;width:min(630px,calc(100vw - 32px))}
+.ad-voucher-modal .ad-voucher-field{margin-top:16px}
+.ad-voucher-modal .ad-voucher-note{margin:18px 0}
+.ad-voucher-modal .ad-action-footer{padding-top:8px}
+.ad-voucher-modal .ad-voucher-field .ad-input{box-sizing:border-box;width:100%}
+@media(max-width:1020px){.ad-voucher-columns{grid-template-columns:minmax(0,1fr);min-height:0}.ad-voucher-editor .ad-voucher-columns{min-height:0}.ad-voucher-columns aside{border-left:0;padding-left:0;border-top:1px solid #e6e0e0;padding-top:20px}.ad-voucher-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ad-voucher-grid,.ad-voucher-filters{grid-template-columns:minmax(0,1fr)}.ad-voucher-form-footer{flex-wrap:wrap}.ad-voucher-form-footer>span{flex-basis:100%}.ad-voucher-form-footer .ad-button{min-width:0;flex:1}.ad-voucher-choice{flex-wrap:wrap}.ad-voucher-choice span{margin-left:27px}.ad-voucher-picker-footer{flex-wrap:wrap}.ad-voucher-details div{grid-template-columns:minmax(0,1fr);gap:4px}.ad-voucher-modal .ad-action-footer .ad-button{min-width:0;flex:1}.ad-voucher-columns .ad-voucher-section{margin-top:24px}}
