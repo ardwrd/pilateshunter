@@ -4,32 +4,39 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDesktop, faMobileScreenButton, faLayerGroup, faSliders, faWandMagicSparkles, faCircleCheck, faArrowDown, faArrowRight, faServer, faDatabase, faCalendarCheck, faCreditCard } from "@fortawesome/free-solid-svg-icons";
 
 export const metadata: Metadata = {
-  title: "Website Redesign — Penawaran | Pilates Hunter",
-  description: "Proposal redesign website Pilates Hunter.",
+  title: "Website & Event Microsite — Penawaran | Pilates Hunter",
+  description: "Penawaran pengembangan website utama dan microsite workshop & event Pilates Hunter.",
   robots: { index: false, follow: false },
 };
 
-const scope = [
+const websiteScope = [
   { icon: faDesktop, title: "Frontend Desktop", description: "Redesign halaman website sesuai desain yang disepakati, dengan struktur konten dan navigasi yang lebih konsisten." },
   { icon: faMobileScreenButton, title: "Responsive Mobile", description: "Penyesuaian layout, navigasi dan interaksi untuk layar mobile dan tablet." },
   { icon: faLayerGroup, title: "Frontend Development", description: "Implementasi UI ke website, termasuk halaman kelas, lokasi, instruktur, academy dan halaman pendukung existing." },
-  { icon: faSliders, title: "Admin Panel Redesign", description: "Redesign dan implementasi admin panel untuk pengelolaan data, konten, booking, dan pembayaran sesuai kebutuhan operasional." },
-  { icon: faServer, title: "Backend Development", description: "Pembangunan ulang backend dan business logic untuk mendukung operasional website dan admin panel." },
-  { icon: faDatabase, title: "Database Development", description: "Pembangunan ulang struktur database dan integrasi penyimpanan data dengan sistem website." },
-  { icon: faCalendarCheck, title: "Booking System", description: "Pengembangan sistem reservasi kelas, jadwal, ketersediaan dan pengelolaan booking melalui admin panel." },
-  { icon: faCreditCard, title: "Payment System", description: "Pengembangan alur pembayaran baru dan integrasi payment gateway sesuai kebutuhan yang disepakati." },
+  { icon: faSliders, title: "Admin Panel Redesign", description: "Redesign dan implementasi admin panel untuk pengelolaan konten, instruktur, kelas, jadwal dan kebutuhan operasional website utama sesuai lingkup yang disepakati." },
+  { icon: faServer, title: "Backend Development", description: "Pembangunan ulang backend dan business logic untuk mendukung website utama dan admin panelnya." },
+  { icon: faDatabase, title: "Database Development", description: "Pembangunan ulang struktur database dan integrasi data website utama serta migrasi data sesuai kebutuhan yang disepakati." },
+  { icon: faCalendarCheck, title: "Booking System", description: "Pengembangan sistem reservasi kelas, jadwal, ketersediaan dan pengelolaan booking kelas melalui admin panel. Registrasi event ditangani pada microsite." },
+  { icon: faCreditCard, title: "Payment System", description: "Pengembangan alur pembayaran untuk layanan website utama sesuai kebutuhan yang disepakati, terpisah dari checkout workshop dan event." },
   { icon: faWandMagicSparkles, title: "Motion & Micro-interaction", description: "Hover, transition, feedback tombol dan interaksi antarmuka yang halus dan konsisten." },
   { icon: faCircleCheck, title: "Testing & Deployment", description: "Pengujian tampilan, navigasi, fungsi, responsivitas dan integrasi, deployment, pelatihan admin serta serah terima akses dan source code." },
 ];
 
-const breakdown = [
-  ["UI/UX redesign desktop & mobile", "Rp750.000"],
-  ["Frontend development", "Rp750.000"],
-  ["Admin panel redesign & development", "Rp500.000"],
-  ["Backend & database development", "Rp600.000"],
-  ["Booking & payment system", "Rp650.000"],
-  ["Motion, testing & deployment", "Rp250.000"],
+const eventScope = [
+  { icon: faDesktop, title: "Event Microsite UI/UX", description: "Landing page event dengan informasi workshop, jadwal, instruktur, pilihan tiket, FAQ dan tampilan responsif desktop serta mobile." },
+  { icon: faLayerGroup, title: "Reusable Event Template", description: "Struktur microsite yang dapat digunakan kembali untuk workshop dan event Pilates Hunter berikutnya melalui pengelolaan konten sesuai desain dan kebutuhan yang disepakati." },
+  { icon: faCalendarCheck, title: "Registration & Workshop Selection", description: "Form registrasi peserta, pilihan workshop, ketersediaan kuota dan alur pendaftaran hingga konfirmasi." },
+  { icon: faCreditCard, title: "Checkout & Payment", description: "Alur checkout, pembayaran melalui payment gateway yang disepakati, konfirmasi pembayaran dan status registrasi." },
+  { icon: faSliders, title: "Event Management", description: "Admin panel event untuk pengelolaan agenda, tiket, peserta, transaksi dan data registrasi." },
+  { icon: faCircleCheck, title: "E-ticket & Check-in", description: "Pengelolaan e-ticket, validasi peserta dan check-in sesuai kebutuhan event yang disepakati." },
+  { icon: faServer, title: "Backend & Database", description: "Business logic dan penyimpanan data untuk registrasi, transaksi serta pengelolaan event." },
+  { icon: faWandMagicSparkles, title: "Testing, Deployment & Integration", description: "Pengujian alur registrasi dan pembayaran, deployment microsite, integrasi tautan dari website utama serta pelatihan admin." },
 ];
+
+const websitePrice = 4_000_000;
+const micrositePrice = 3_000_000;
+const micrositeDp = 2_000_000;
+const rupiah = (value: number) => "Rp" + value.toLocaleString("id-ID");
 
 export default function PenawaranPage() {
   return (
@@ -46,7 +53,7 @@ export default function PenawaranPage() {
         .ph-proposal .proposal-price .eyebrow{margin-bottom:14px}
         .ph-proposal .proposal-price strong{display:block;color:var(--accent);font-size:clamp(30px,3.5vw,42px);line-height:1.2;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
         .ph-proposal .proposal-price p{font-size:14px;color:var(--muted);margin-top:12px}
-        .ph-proposal .proposal-price hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+        .ph-proposal .proposal-price .proposal-line-items{margin:20px 0 0}.ph-proposal .proposal-price .proposal-line-items>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}.ph-proposal .proposal-price .proposal-line-items dd{margin:0;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}.ph-proposal .proposal-price hr{border:0;border-top:1px solid var(--line);margin:24px 0}
         .ph-proposal .proposal-price ul{display:grid;gap:14px;padding:0;margin:0;list-style:none}
         .ph-proposal .proposal-price li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5}
         .ph-proposal .proposal-price li svg{color:var(--accent);margin-top:3px}
@@ -85,8 +92,8 @@ export default function PenawaranPage() {
         <div className="container proposal-hero-grid">
           <div>
             <p className="eyebrow">PROJECT PROPOSAL · PILATES HUNTER</p>
-            <h1>Website Redesign <span>&amp; Development.</span></h1>
-            <p className="proposal-lead">Pembaruan tampilan dan pengalaman digital Pilates Hunter agar lebih modern, konsisten, mudah digunakan, dan selaras dengan identitas brand.</p>
+            <h1>Website Redesign <span>&amp; Event Microsite.</span></h1>
+            <p className="proposal-lead">Dua penawaran pengembangan yang terpisah untuk memperbarui website resmi Pilates Hunter dan menyediakan microsite khusus workshop serta event yang terintegrasi.</p>
             <div className="actions">
               <a className="action primary" href="#ruang-lingkup">Lihat Ruang Lingkup <FontAwesomeIcon icon={faArrowDown} aria-hidden="true"/></a>
               <Link className="action outline" href="/">Lihat Demo Website <FontAwesomeIcon icon={faArrowRight} aria-hidden="true"/></Link>
@@ -94,11 +101,12 @@ export default function PenawaranPage() {
           </div>
           <aside className="proposal-price" aria-label="Ringkasan penawaran">
             <p className="eyebrow">SPECIAL PROJECT OFFER</p>
-            <strong>Rp3.000.000</strong>
-            <p>Biaya proyek satu kali · Full website redesign & development</p>
+            <strong>{rupiah(websitePrice + micrositePrice)}</strong>
+            <p>Total biaya pengembangan kedua proyek · satu kali</p>
+            <dl className="proposal-line-items"><div><dt>Website utama</dt><dd>{rupiah(websitePrice)}</dd></div><div><dt>Event microsite</dt><dd>{rupiah(micrositePrice)}</dd></div></dl>
             <hr/>
             <ul>
-              {["Frontend desktop & mobile","Admin panel, backend & database","Sistem booking & pembayaran baru","Testing, deployment & garansi 90 hari"].map(item=><li key={item}><FontAwesomeIcon icon={faCircleCheck} fixedWidth aria-hidden="true"/><span>{item}</span></li>)}
+              {["Website utama: frontend, admin panel & backend","Microsite: registrasi, checkout & event management","Testing, deployment & garansi 90 hari"].map(item=><li key={item}><FontAwesomeIcon icon={faCircleCheck} fixedWidth aria-hidden="true"/><span>{item}</span></li>)}
             </ul>
           </aside>
         </div>
@@ -106,34 +114,45 @@ export default function PenawaranPage() {
       <section className="proposal-section container" id="ruang-lingkup">
         <p className="eyebrow">01 / SCOPE OF WORK</p>
         <h2>Ruang Lingkup Pekerjaan</h2>
-        <p className="proposal-intro">Pembaruan visual dan pengembangan ulang sistem website secara menyeluruh, meliputi frontend, admin panel, backend, database, booking dan pembayaran.</p>
+        <p className="proposal-intro">Dua paket dengan ruang lingkup berbeda. Website utama berfokus pada profil brand dan layanan Pilates Hunter; microsite menangani pengalaman pendaftaran serta operasional workshop dan event.</p>
+        <h3 style={{marginTop: 36}}>Website Utama · {rupiah(websitePrice)}</h3>
         <div className="proposal-scope">
-          {scope.map(item=><article key={item.title}><FontAwesomeIcon icon={item.icon} fixedWidth aria-hidden="true"/><h3>{item.title}</h3><p>{item.description}</p></article>)}
+          {websiteScope.map(item=><article key={item.title}><FontAwesomeIcon icon={item.icon} fixedWidth aria-hidden="true"/><h3>{item.title}</h3><p>{item.description}</p></article>)}
+        </div>
+        <h3 style={{marginTop: 48}}>Workshop &amp; Event Microsite · {rupiah(micrositePrice)}</h3>
+        <div className="proposal-scope">
+          {eventScope.map(item=><article key={item.title}><FontAwesomeIcon icon={item.icon} fixedWidth aria-hidden="true"/><h3>{item.title}</h3><p>{item.description}</p></article>)}
         </div>
       </section>
       <section className="proposal-section proposal-soft" id="investasi">
         <div className="container">
           <p className="eyebrow">02 / PROJECT INVESTMENT</p>
           <h2>Rincian Penawaran</h2>
-          <p className="proposal-intro">Satu paket pengerjaan dengan harga khusus untuk Pilates Hunter. Penawaran diterbitkan 14 Desember 2026 dan berlaku selama 30 hari sejak tanggal penerbitan.</p>
+          <p className="proposal-intro">Biaya website utama dan microsite ditawarkan secara terpisah. Penawaran awal diterbitkan 14 Desember 2026 dan direvisi 19 Desember 2026. Masa berlaku tetap 30 hari sejak penerbitan awal.</p>
           <div className="proposal-cost-grid">
             <div className="proposal-cost-card">
-              <h3>Biaya Pengerjaan</h3>
+              <h3>Biaya Pengembangan</h3>
               <dl>
-                {breakdown.map(([label,price])=><div key={label}><dt>{label}</dt><dd>{price}</dd></div>)}
-                <div><dt>Subtotal</dt><dd>Rp3.500.000</dd></div>
-                <div className="proposal-discount"><dt>Potongan harga khusus</dt><dd>−Rp500.000</dd></div>
-                <div className="proposal-total"><dt>Total penawaran</dt><dd>Rp3.000.000</dd></div>
+                <div><dt>Website utama Pilates Hunter</dt><dd>{rupiah(websitePrice)}</dd></div>
+                <div><dt>Workshop &amp; Event Microsite</dt><dd>{rupiah(micrositePrice)}</dd></div>
+                <div className="proposal-total"><dt>Total kedua proyek</dt><dd>{rupiah(websitePrice + micrositePrice)}</dd></div>
               </dl>
+              <p>Biaya pengembangan satu kali; biaya operasional dan infrastruktur tidak termasuk.</p>
             </div>
             <div className="proposal-cost-card">
               <h3>Termin Pembayaran</h3>
+              <p><b>Workshop &amp; Event Microsite</b></p>
               <dl>
-                <div><dt>DP · Awal proyek</dt><dd>Rp2.000.000</dd></div>
-                <div><dt>Pelunasan · Handover</dt><dd>Rp1.000.000</dd></div>
+                <div><dt>DP · Awal proyek</dt><dd>{rupiah(micrositeDp)}</dd></div>
+                <div><dt>Pelunasan · Handover</dt><dd>{rupiah(micrositePrice - micrositeDp)}</dd></div>
               </dl>
-              <p>Pembayaran awal Rp2.000.000 dan pelunasan Rp1.000.000 saat serah terima hasil pekerjaan.</p>
+              <p><b>Website utama</b></p>
+              <p>Termin pembayaran proyek website utama akan dikonfirmasi dalam kesepakatan terpisah.</p>
             </div>
+          </div>
+          <div className="proposal-terms">
+            <div><h3>Prioritas Pengerjaan</h3><p className="proposal-intro">Microsite workshop &amp; event diprioritaskan sesuai target tahap awal yang telah disepakati. Pengembangan website utama memiliki jadwal pengerjaan tersendiri.</p></div>
+            <div><h3>Integrasi Antarproyek</h3><p className="proposal-intro">Daftar workshop &amp; event pada website resmi mengarahkan pengunjung ke microsite event untuk pendaftaran dan pembayaran. Biaya pengembangan kedua proyek tetap terpisah.</p></div>
           </div>
         </div>
       </section>
@@ -141,7 +160,7 @@ export default function PenawaranPage() {
         <p className="eyebrow">03 / TERMS &amp; SUPPORT</p>
         <h2>Ketentuan &amp; Dukungan</h2>
         <div className="proposal-terms">
-          <div><h3>Termasuk dalam penawaran</h3><ul><li>Implementasi berdasarkan desain dan ruang lingkup yang disepakati, termasuk pembangunan ulang backend, database, sistem booking dan pembayaran baru.</li><li>Penyesuaian tampilan desktop, tablet dan mobile, pengujian serta pelatihan admin.</li><li>Integrasi satu payment gateway sesuai kebutuhan yang disepakati.</li><li>Source code dan akses website diserahkan setelah pelunasan.</li><li>Garansi pengembangan selama 90 hari sejak serah terima website serta perbaikan gratis untuk bug yang terbukti berasal dari kesalahan development Astakula.</li></ul></div>
+          <div><h3>Termasuk dalam penawaran</h3><ul><li>Implementasi website utama dan microsite berdasarkan desain serta ruang lingkup masing-masing yang disepakati, termasuk backend, database, booking kelas dan registrasi event sesuai peruntukannya.</li><li>Penyesuaian tampilan desktop, tablet dan mobile, pengujian serta pelatihan admin.</li><li>Integrasi satu payment gateway sesuai kebutuhan yang disepakati; alur transaksi event ditangani melalui microsite.</li><li>Source code dan akses masing-masing proyek diserahkan setelah pelunasan proyek terkait.</li><li>Garansi pengembangan selama 90 hari sejak serah terima masing-masing proyek serta perbaikan gratis untuk bug yang terbukti berasal dari kesalahan development Astakula.</li></ul></div>
           <div><h3>Ketentuan &amp; biaya terpisah</h3><ul><li>Domain, hosting dan akun pihak ketiga menjadi milik Pilates Hunter. Biaya infrastruktur, API berbayar dan lisensi pihak ketiga tidak termasuk biaya pengembangan.</li><li>Akun merchant payment gateway atas nama perusahaan Pilates Hunter. Dana transaksi masuk langsung ke rekening perusahaan sesuai ketentuan penyedia layanan, bukan melalui Astakula.</li><li>Biaya transaksi payment gateway mengikuti tarif penyedia layanan dan menjadi tanggung jawab klien.</li><li>Fitur tambahan di luar ruang lingkup dikenakan biaya terpisah setelah persetujuan klien.</li></ul></div>
         </div>
       </section>
@@ -149,12 +168,12 @@ export default function PenawaranPage() {
         <div className="container">
           <p className="eyebrow">04 / WARRANTY &amp; MAINTENANCE</p>
           <h2>Garansi &amp; Biaya Operasional</h2>
-          <p className="proposal-intro">Dukungan setelah serah terima dengan ketentuan yang jelas dan biaya pemeliharaan yang terpisah dari biaya pengembangan.</p>
+          <p className="proposal-intro">Dukungan setelah serah terima dengan biaya pemeliharaan yang terpisah dari biaya pengembangan. Cakupan maintenance untuk masing-masing proyek dikonfirmasi secara terpisah.</p>
           <div className="proposal-cost-grid">
             <article className="proposal-cost-card">
               <h3>Garansi Pengembangan</h3>
               <dl><div><dt>90 hari sejak serah terima</dt><dd>Termasuk</dd></div></dl>
-              <p>Selama 90 hari sejak serah terima, perbaikan kesalahan pemrograman, tampilan atau fungsi yang tidak sesuai dengan ruang lingkup pekerjaan, termasuk kesalahan implementasi integrasi, tidak dikenakan biaya. Setelah masa garansi, perbaikan bug yang terbukti berasal dari kesalahan development awal Astakula tetap tidak dikenakan biaya.</p>
+              <p>Selama 90 hari sejak serah terima masing-masing proyek, perbaikan kesalahan pemrograman, tampilan atau fungsi yang tidak sesuai dengan ruang lingkup pekerjaan, termasuk kesalahan implementasi integrasi, tidak dikenakan biaya. Setelah masa garansi, perbaikan bug yang terbukti berasal dari kesalahan development awal Astakula tetap tidak dikenakan biaya.</p>
               <p>Perbaikan bug akibat kesalahan development tidak mensyaratkan langganan Maintenance & Technical Support dan tidak mengurangi alokasi waktu maintenance.</p>
             </article>
             <article className="proposal-cost-card">
@@ -176,7 +195,7 @@ export default function PenawaranPage() {
       </section>
       <div className="container" style={{paddingTop: "clamp(32px,5vw,72px)"}}>
         <section className="proposal-closing">
-          <div><h2>See the redesign in action.</h2><p>Jelajahi demo Pilates Hunter untuk melihat arah visual dan pengalaman pengguna yang diusulkan.</p></div>
+          <div><h2>See the redesign in action.</h2><p>Jelajahi demo website utama Pilates Hunter untuk melihat arah visual dan pengalaman pengguna yang diusulkan.</p></div>
           <Link className="action primary" href="/">Explore Website <FontAwesomeIcon icon={faArrowRight} aria-hidden="true"/></Link>
         </section>
       </div>
