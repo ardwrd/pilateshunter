@@ -1,0 +1,48 @@
+"use client";
+import {useEffect,useState,type ReactNode} from "react";
+import Link from "next/link";
+import {Dialog,DropdownMenu} from "radix-ui";
+import {Button,Input,AdminSelect} from "./primitives";
+import {Metrics} from "./registration-management";
+import {readStudio,seedStudio,studioUrl,classUrl,type StudioStore} from "./studio-data";
+
+export function useStudio(delay=false){
+ const [data,D]=useState<StudioStore>(seedStudio),[state,S]=useState<"loading"|"ready"|"error">("loading"),[attempt,A]=useState(0);
+ function refresh(){try{D(readStudio());S("ready")}catch{S("error")}}
+ function retry(){S("loading");A(n=>n+1)}
+ useEffect(()=>{if(!delay){refresh();return}const timer=window.setTimeout(refresh,250);return()=>window.clearTimeout(timer)},[delay,attempt]);
+ return {data,state,refresh,retry}
+}
+export type StudioContext=ReturnType<typeof useStudio>;
+export {Button,Input,AdminSelect,Metrics};
+export function Heading({title,desc,children}:{title:string;desc?:string;children?:ReactNode}){return <div className="ad-heading"><div><h1>{title}</h1>{desc&&<p>{desc}</p>}</div>{children&&<div className="ad-heading-actions">{children}</div>}</div>}
+export function Action({href,children,outline=false}:{href:string;children:ReactNode;outline?:boolean}){return <Button asChild variant={outline?"outline":"default"}><Link href={href}>{children}</Link></Button>}
+export function Tabs({items,active,label="Sections"}:{items:[string,string][];active:string;label?:string}){return <nav role="tablist" aria-label={label} className="ad-event-tabs ad-studio-tabs">{items.map(([name,href])=><Link role="tab" aria-selected={active===name} key={name} href={href}>{name}</Link>)}</nav>}
+export function StudioTabs({active}:{active:string}){return <Tabs active={active} items={[["Overview",studioUrl("overview")],["Locations",studioUrl("locations")],["Rooms & equipment",studioUrl("rooms")]]}/>}
+export function ClassTabs({active}:{active:string}){return <Tabs active={active} items={[["Classes",classUrl("classes")],["Schedule",classUrl("schedule")],["Bookings",classUrl("bookings")]]}/>}
+export function LocalTabs({items,active,change}:{items:string[];active:string;change:(x:string)=>void}){return <div role="tablist" aria-label="Editor sections" className="ad-event-tabs">{items.map(t=><button key={t} role="tab" aria-selected={active===t} onClick={()=>change(t)}>{t}</button>)}</div>}
+export function Pill({value}:{value:string}){return <span className={"ad-reg-pill "+(["Published","Available","Open","Confirmed"].includes(value)?"green":value==="Full"?"amber":value==="Cancelled"||value==="Unavailable"?"red":"neutral")}>{value}</span>}
+export function Table({columns,children,loading=false,compact=false}:{columns:string[];children:ReactNode;loading?:boolean;compact?:boolean}){return <div className="ad-table-wrap ad-studio-table-wrap" aria-busy={loading}><table className={"ad-event-table ad-studio-table"+(compact?" compact":"")}><thead><tr>{columns.map((c,i)=><th key={i} scope="col">{c}</th>)}</tr></thead><tbody>{children}</tbody></table></div>}
+export function Skeleton({cols,rows=5}:{cols:number;rows?:number}){return <>{Array.from({length:rows},(_,i)=><tr key={i} className="ad-reg-skeleton" aria-hidden="true">{Array.from({length:cols},(_,j)=><td key={j}><span style={{width:j===0?"65%":"55%"}}/></td>)}</tr>)}</>}
+export function RowLink({href,label}:{href:string;label:string}){return <Link className="ad-text-button" href={href} aria-label={"View "+label}>View</Link>}
+export function Empty({title,desc="Try another search or reset your filters.",button,action}:{title:string;desc?:string;button?:string;action?:()=>void}){return <section className="ad-reg-state"><h2>{title}</h2><p>{desc}</p>{button&&<Button onClick={action}>{button}</Button>}</section>}
+export function Fail({ctx,kind="studio data"}:{ctx:StudioContext;kind?:string}){return <Empty title={"Unable to load "+kind} desc="Check your connection and try again." button="Try again" action={ctx.retry}/>}
+export function Missing({href,label}:{href:string;label:string}){return <><Heading title={label+" not found"}/><Action href={href} outline>Go back</Action></>}
+export function Field({label,error,children}:{label:string;error?:string;children:ReactNode}){return <label className={"ad-studio-field"+(error?" invalid":"")}><span>{label}</span>{children}{error&&<small role="alert">{error}</small>}</label>}
+export function TextField({label,value,change,error,type="text",placeholder}:{label:string;value:string;change:(x:string)=>void;error?:string;type?:string;placeholder?:string}){return <Field label={label} error={error}><Input type={type} value={value} placeholder={placeholder} onChange={e=>change(e.target.value)} aria-invalid={!!error}/></Field>}
+export function NumberField({label,value,change,error}:{label:string;value:number;change:(x:number)=>void;error?:string}){return <Field label={label} error={error}><Input type="number" min="0" step="1" value={value} onChange={e=>change(Number(e.target.value))} aria-invalid={!!error}/></Field>}
+export function SelectField({label,value,items,change,error,placeholder="Select "+label.toLowerCase()}:{label:string;value:string;items:string[];change:(x:string)=>void;error?:string;placeholder?:string}){return <Field label={label} error={error}><AdminSelect label={label} value={value||placeholder} options={value?items:[placeholder,...items]} onChange={x=>change(x===placeholder?"":x)}/></Field>}
+export function IdSelect({label,value,items,change,error,placeholder="Select "+label.toLowerCase()}:{label:string;value:string;items:{id:string;name:string}[];change:(x:string)=>void;error?:string;placeholder?:string}){
+ const opts=items.map(x=>({id:x.id,label:x.name})),selected=opts.find(x=>x.id===value);return <Field label={label} error={error}><AdminSelect label={label} value={selected?.label||placeholder} options={[...(selected?[]:[placeholder]),...opts.map(x=>x.label)]} onChange={name=>change(opts.find(x=>x.label===name)?.id||"")}/></Field>
+}
+export function Grid({children}:{children:ReactNode}){return <div className="ad-studio-fields-grid">{children}</div>}
+export function Info({items}:{items:[string,ReactNode][]}){return <dl className="ad-studio-info">{items.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value||"To be confirmed"}</dd></div>)}</dl>}
+export function Summary({title,items}:{title:string;items:[string,ReactNode][]}){return <aside className="ad-studio-summary"><h2>{title}</h2>{items.map(([k,v])=><div key={k}><small>{k}</small><strong>{v||"To be confirmed"}</strong></div>)}</aside>}
+export function Columns({children}:{children:ReactNode}){return <div className="ad-studio-columns">{children}</div>}
+export function Note({title,children,warning=false}:{title:string;children?:ReactNode;warning?:boolean}){return <div className={"ad-studio-note"+(warning?" warning":"")} role={warning?"alert":undefined}><strong>{title}</strong>{children&&<p>{children}</p>}</div>}
+export function Footer({cancel,save,label="Save changes",disabled=false,error}:{cancel:string;save:()=>void;label?:string;disabled?:boolean;error?:string}){return <footer className="ad-studio-footer"><span>{error||"Changes are saved only when you select "+label+"."}</span><Action href={cancel} outline>Cancel</Action><Button onClick={save} disabled={disabled}>{label}</Button></footer>}
+export function Modal({open,close,title,description,children}:{open:boolean;close:()=>void;title:string;description:string;children:ReactNode}){return <Dialog.Root open={open} onOpenChange={v=>{if(!v)close()}}><Dialog.Portal><Dialog.Overlay className="ad-media-overlay"/><Dialog.Content className="ad-action-dialog ad-studio-modal"><Dialog.Title>{title}</Dialog.Title><Dialog.Description>{description}</Dialog.Description>{children}</Dialog.Content></Dialog.Portal></Dialog.Root>}
+export function Confirm({open,close,confirm,title,description,note,cancelLabel="Cancel",confirmLabel,error}:{open:boolean;close:()=>void;confirm:()=>void;title:string;description:string;note:string;cancelLabel?:string;confirmLabel:string;error?:string}){return <Modal open={open} close={close} title={title} description={description}><Note title={note}/>{error&&<p role="alert" className="ad-studio-error">{error}</p>}<div className="ad-action-footer"><Button variant="outline" onClick={close}>{cancelLabel}</Button><Button onClick={confirm}>{confirmLabel}</Button></div></Modal>}
+export function Notice({text,close}:{text:string;close:()=>void}){return text?<div role="status" className="ad-notice">{text}<button onClick={close}>Dismiss</button></div>:null}
+export function InstructorSelect({value,change,available,error}:{value:string;change:(x:string)=>void;available:(x:string)=>string;error?:string}){const [query,Q]=useState("");return <Field label="Instructor" error={error}><DropdownMenu.Root onOpenChange={()=>Q("")}><DropdownMenu.Trigger asChild><button type="button" className="ad-select" aria-label="Instructor">{value||"Select instructor"}<span>⌄</span></button></DropdownMenu.Trigger><DropdownMenu.Portal><DropdownMenu.Content align="start" className="ad-select-menu ad-studio-instructor-menu"><Input aria-label="Search instructors" placeholder="Search instructors" value={query} onKeyDown={e=>e.stopPropagation()} onChange={e=>Q(e.target.value)}/>{["Instructor A","Instructor B","Instructor C"].filter(x=>x.toLowerCase().includes(query.toLowerCase())).map(n=><DropdownMenu.Item key={n} className="ad-select-item" onSelect={()=>change(n)}><span>{n}</span><small>{available(n)}</small></DropdownMenu.Item>)}</DropdownMenu.Content></DropdownMenu.Portal></DropdownMenu.Root></Field>}
+export const message=(e:unknown)=>e instanceof Error?e.message:"Unable to save changes.";

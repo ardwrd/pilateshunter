@@ -1,0 +1,13 @@
+"use client";
+import {useSearchParams} from "next/navigation";
+import {useStudio,Heading,Fail,Missing} from "./studio-shared";
+import {studioRoot,classRoot} from "./studio-data";
+import {StudioOverview,LocationList,LocationDetails,LocationEditor,RoomList,RoomDetails,RoomEditor} from "./studio-locations";
+import {ClassList,ClassDetails,ClassEditor,Schedule,SessionDetails,SessionEditor,SessionCapacity,BookingList,BookingDetails,BookingEditor} from "./studio-classes";
+function StudioScreen({view,id,tab,section}:{view:string;id:string;tab:string;section:"studio"|"classes"}){
+ const ctx=useStudio(view==="bookings");
+ if(view==="bookings"&&section==="classes")return <main className="ad-content ad-studio"><BookingList ctx={ctx} success={tab==="success"}/></main>;
+ if(ctx.state!=="ready")return <main className="ad-content ad-studio">{ctx.state==="error"?<Fail ctx={ctx}/>:<p role="status">Loading studio data…</p>}</main>;
+ return <main className="ad-content ad-studio">{section==="studio"?(view==="overview"?<StudioOverview ctx={ctx}/>:view==="locations"?<LocationList ctx={ctx}/>:view==="location"?<LocationDetails ctx={ctx} id={id} tab={tab}/>:view==="location-create"||view==="location-edit"?<LocationEditor ctx={ctx} id={id} tab={tab} editing={view==="location-edit"}/>:view==="rooms"?<RoomList ctx={ctx} initialLocation={id||undefined}/>:view==="room"?<RoomDetails ctx={ctx} id={id} tab={tab}/>:view==="room-create"||view==="room-edit"?<RoomEditor ctx={ctx} id={id} editing={view==="room-edit"} tab={tab}/>:<Missing href={studioRoot} label="Screen"/>):(view==="classes"?<ClassList ctx={ctx}/>:view==="class"?<ClassDetails ctx={ctx} id={id} tab={tab}/>:view==="class-edit"||view==="class-create"?<ClassEditor ctx={ctx} id={id} tab={tab} editing={view==="class-edit"}/>:view==="schedule"||view==="calendar"?<Schedule ctx={ctx} calendar={view==="calendar"} initialLocation={tab}/>:view==="session"?<SessionDetails ctx={ctx} id={id} tab={tab}/>:view==="session-create"||view==="session-edit"?<SessionEditor ctx={ctx} id={id} tab={tab} editing={view==="session-edit"}/>:view==="capacity"?<SessionCapacity ctx={ctx} id={id}/>:view==="booking"?<BookingDetails ctx={ctx} id={id}/>:view==="booking-create"?<BookingEditor ctx={ctx} id={id}/>:<Missing href={classRoot} label="Screen"/>)}</main>
+}
+export function StudioPage({section}:{section:"studio"|"classes"}){const p=useSearchParams(),view=p.get("view")||(section==="studio"?"overview":"classes"),id=p.get("id")||"",tab=p.get("tab")||"";return <StudioScreen key={[section,view,id,tab].join("|")} section={section} view={view} id={id} tab={tab}/>}
