@@ -7,9 +7,9 @@ const websiteScope = [
   { icon: faDesktop, title: "Frontend Desktop", description: "Redesign halaman website sesuai desain yang disepakati, dengan struktur konten dan navigasi yang lebih konsisten." },
   { icon: faMobileScreenButton, title: "Responsive Mobile", description: "Penyesuaian layout, navigasi dan interaksi untuk layar mobile dan tablet." },
   { icon: faLayerGroup, title: "Frontend Development", description: "Implementasi UI ke website, termasuk halaman kelas, lokasi, instruktur, academy dan halaman pendukung existing." },
-  { icon: faSliders, title: "Admin Panel Redesign", description: "Redesign dan implementasi admin panel untuk pengelolaan konten, instruktur, kelas, jadwal dan kebutuhan operasional website utama sesuai lingkup yang disepakati." },
-  { icon: faServer, title: "Backend Development", description: "Pembangunan ulang backend dan business logic untuk mendukung website utama dan admin panelnya." },
-  { icon: faDatabase, title: "Database Development", description: "Pembangunan ulang struktur database dan integrasi data website utama serta migrasi data sesuai kebutuhan yang disepakati." },
+  { icon: faSliders, title: "Admin Panel Redesign", description: "Redesign dan implementasi satu Admin Panel Pilates Hunter untuk konten, instruktur, kelas, jadwal dan kebutuhan operasional website utama, dengan modul Workshops & Events terintegrasi. Pengembangan modul event tercakup dalam penawaran microsite." },
+  { icon: faServer, title: "Backend Development", description: "Pembangunan ulang backend dan business logic untuk mendukung website utama serta Admin Panel Pilates Hunter yang terintegrasi dengan modul event." },
+  { icon: faDatabase, title: "Database Development", description: "Pembangunan ulang struktur database, integrasi data website utama dengan sistem event, serta migrasi data sesuai kebutuhan yang disepakati." },
   { icon: faCalendarCheck, title: "Booking System", description: "Pengembangan sistem reservasi kelas, jadwal, ketersediaan dan pengelolaan booking kelas melalui admin panel. Registrasi event ditangani pada microsite." },
   { icon: faCreditCard, title: "Payment System", description: "Pengembangan alur pembayaran untuk layanan website utama sesuai kebutuhan yang disepakati, terpisah dari checkout workshop dan event." },
   { icon: faWandMagicSparkles, title: "Motion & Micro-interaction", description: "Hover, transition, feedback tombol dan interaksi antarmuka yang halus dan konsisten." },
@@ -18,13 +18,14 @@ const websiteScope = [
 
 const eventScope = [
   { icon: faDesktop, title: "Event Microsite UI/UX", description: "Landing page event dengan informasi workshop, jadwal, instruktur, pilihan tiket, FAQ dan tampilan responsif desktop serta mobile." },
-  { icon: faLayerGroup, title: "Reusable Event Template", description: "Struktur microsite yang dapat digunakan kembali untuk workshop dan event Pilates Hunter berikutnya melalui pengelolaan konten sesuai desain dan kebutuhan yang disepakati." },
+  { icon: faLayerGroup, title: "Reusable Event Template", description: "Template microsite yang dapat digunakan kembali untuk berbagai workshop dan event melalui pengaturan konten, agenda, tiket dan informasi event di Admin Panel Pilates Hunter." },
   { icon: faCalendarCheck, title: "Registration & Workshop Selection", description: "Form registrasi peserta, pilihan workshop, ketersediaan kuota dan alur pendaftaran hingga konfirmasi." },
   { icon: faCreditCard, title: "Checkout & Payment", description: "Alur checkout, pembayaran melalui payment gateway yang disepakati, konfirmasi pembayaran dan status registrasi." },
-  { icon: faSliders, title: "Event Management", description: "Admin panel event untuk pengelolaan agenda, tiket, peserta, transaksi dan data registrasi." },
+  { icon: faSliders, title: "Integrated Event Management", description: "Pengembangan modul Workshops & Events di Admin Panel Pilates Hunter yang sama untuk pengelolaan agenda, tiket, peserta, transaksi dan registrasi. Tidak diperlukan admin panel microsite terpisah." },
+  { icon: faLayerGroup, title: "Event Publishing & Subdomain", description: "Pembuatan, konfigurasi dan publikasi microsite dengan subdomain event langsung dari modul Workshops & Events, menggunakan template reusable dan konfigurasi routing pada VPS yang sama." },
   { icon: faCircleCheck, title: "E-ticket & Check-in", description: "Pengelolaan e-ticket, validasi peserta dan check-in sesuai kebutuhan event yang disepakati." },
-  { icon: faServer, title: "Backend & Database", description: "Business logic dan penyimpanan data untuk registrasi, transaksi serta pengelolaan event." },
-  { icon: faWandMagicSparkles, title: "Testing, Deployment & Integration", description: "Pengujian alur registrasi dan pembayaran, deployment microsite, integrasi tautan dari website utama serta pelatihan admin." },
+  { icon: faServer, title: "Backend & Database", description: "Business logic dan data registrasi, transaksi serta pengelolaan event terintegrasi dengan backend dan database Pilates Hunter." },
+  { icon: faWandMagicSparkles, title: "Testing, Deployment & Integration", description: "Pengujian alur registrasi dan pembayaran, publikasi microsite melalui Admin Panel Pilates Hunter, integrasi daftar event dari website utama serta pelatihan admin." },
 ];
 
 export const proposals = {
@@ -37,13 +38,13 @@ export const proposals = {
     dp: 2_000_000,
     icon: faDesktop,
     lead: "Pembaruan website resmi Pilates Hunter yang modern, responsif dan selaras dengan identitas brand, termasuk pengembangan sistem pendukung operasional website utama.",
-    highlights: ["Frontend desktop & mobile", "Admin panel, backend & database", "Booking kelas dan integrasi layanan", "Testing, deployment & garansi 90 hari"],
+    highlights: ["Frontend desktop & mobile", "Unified admin panel, backend & database", "Booking kelas dan integrasi layanan", "Testing, deployment & garansi 90 hari"],
     scope: websiteScope,
     scopeIntro: "Pengembangan website utama mencakup halaman profil Pilates Hunter, Academy, Classes, Instructors, Schedule, Locations dan Contact serta sistem pendukung layanan kelas.",
     timelineLabel: "Estimasi ±3 bulan",
     timeline: "Estimasi waktu pengerjaan dan serah terima kurang lebih 3 (tiga) bulan sejak DP diterima, materi yang dibutuhkan tersedia, dan ruang lingkup disepakati. Penyesuaian jadwal akibat keterlambatan materi, persetujuan, atau aktivasi layanan pihak ketiga dilakukan berdasarkan kesepakatan.",
-    integration: "Halaman daftar workshop & event menautkan ke microsite event untuk registrasi dan checkout. Pengembangan microsite tidak termasuk biaya penawaran website utama ini.",
-    implementation: "Implementasi website utama berdasarkan desain dan ruang lingkup yang disepakati, termasuk frontend, admin, backend, database dan booking kelas.",
+    integration: "Website utama dan microsite event menggunakan satu VPS dan Admin Panel Pilates Hunter yang sama. Daftar workshop & event menautkan pengunjung ke subdomain event untuk registrasi dan checkout. Pengembangan engine microsite dan modul event merupakan scope penawaran terpisah.",
+    implementation: "Implementasi website utama berdasarkan desain dan ruang lingkup yang disepakati, termasuk frontend, satu admin panel terintegrasi, backend, database dan booking kelas.",
     payment: "Integrasi payment gateway untuk alur layanan website utama sesuai kebutuhan yang disepakati.",
   },
   microsite: {
@@ -54,14 +55,14 @@ export const proposals = {
     price: 3_000_000,
     dp: 2_000_000,
     icon: faCalendarCheck,
-    lead: "Microsite khusus workshop dan event Pilates Hunter dengan pengalaman pendaftaran, checkout, serta pengelolaan peserta yang dapat digunakan kembali untuk event berikutnya.",
-    highlights: ["Event landing page responsif", "Registrasi, pilihan workshop & checkout", "Admin event, transaksi & e-ticket", "Testing, deployment & garansi 90 hari"],
+    lead: "Sistem microsite workshop dan event yang reusable, terintegrasi dengan Admin Panel Pilates Hunter untuk publikasi subdomain event, registrasi, checkout dan pengelolaan peserta.",
+    highlights: ["Event landing page responsif", "Registrasi, pilihan workshop & checkout", "Modul event terintegrasi, transaksi & e-ticket", "Testing, deployment & garansi 90 hari"],
     scope: eventScope,
-    scopeIntro: "Pengembangan microsite event mencakup landing page, pendaftaran, pilihan workshop dan tiket, checkout, serta sistem admin dan pengelolaan peserta sesuai ruang lingkup yang disepakati.",
-    timelineLabel: "Prioritas tahap awal · 3 minggu",
-    timeline: "Target landing page event tahap awal: 3 minggu sejak 16 Desember 2026 (hingga 6 Januari 2027). Tahap pengembangan fungsi dan serah terima mengikuti ruang lingkup serta kesiapan materi dan integrasi yang disepakati.",
-    integration: "Microsite ditautkan dari daftar workshop & event pada website resmi Pilates Hunter dan disiapkan sebagai template yang dapat digunakan kembali. Redesign website utama tidak termasuk penawaran microsite ini.",
-    implementation: "Implementasi event microsite berdasarkan desain dan ruang lingkup yang disepakati, termasuk registrasi, checkout, admin event, backend dan database peserta.",
+    scopeIntro: "Pengembangan engine microsite dan modul Workshops & Events pada Admin Panel Pilates Hunter, mencakup publikasi subdomain event, landing page, registrasi, pilihan workshop dan tiket, checkout, serta pengelolaan peserta.",
+    timelineLabel: "3 minggu · 5 Januari 2027",
+    timeline: "Target penyelesaian microsite: 3 minggu sejak pengerjaan dimulai pada 15 Desember 2026, yaitu 5 Januari 2027.",
+    integration: "Microsite event menggunakan satu VPS dan Admin Panel Pilates Hunter yang sama dengan website utama. Subdomain event dibuat dan dipublikasikan melalui modul Workshops & Events; event selanjutnya dapat menggunakan kembali template microsite. Redesign website utama merupakan scope penawaran terpisah.",
+    implementation: "Implementasi engine microsite dan integrasi modul Workshops & Events pada Admin Panel Pilates Hunter yang sama, termasuk publikasi subdomain, registrasi, checkout dan data peserta.",
     payment: "Integrasi satu payment gateway sesuai kebutuhan pembayaran workshop dan event yang disepakati.",
   },
 } as const;
@@ -153,7 +154,7 @@ export function ProposalIndex() {
         <div className="container">
           <p className="eyebrow">PENAWARAN PENGEMBANGAN · PILATES HUNTER</p>
           <h1>Penawaran Pengembangan <span>Pilates Hunter.</span></h1>
-          <p className="proposal-lead">Pilih penawaran yang ingin ditinjau. Website utama dan microsite event memiliki ruang lingkup, biaya, termin pembayaran, dan jadwal pengerjaan masing-masing.</p>
+          <p className="proposal-lead">Website utama dan microsite event terintegrasi dalam satu VPS dan Admin Panel Pilates Hunter. Pilih penawaran untuk melihat ruang lingkup, biaya, termin pembayaran, dan jadwal pengerjaan masing-masing.</p>
         </div>
       </section>
       <section className="container proposal-selection" aria-label="Daftar penawaran">
@@ -250,7 +251,7 @@ export function ProposalDetail({ kind }: { kind: ProposalKind }) {
             <li>Garansi pengembangan selama 90 hari sejak serah terima proyek serta perbaikan gratis untuk bug yang terbukti berasal dari kesalahan development Astakula.</li>
           </ul></div>
           <div><h3>Ketentuan &amp; biaya terpisah</h3><ul>
-            <li>Domain, hosting dan akun pihak ketiga menjadi milik Pilates Hunter. Biaya infrastruktur, API berbayar dan lisensi pihak ketiga tidak termasuk biaya pengembangan.</li>
+            <li>Domain, hosting dan akun pihak ketiga menjadi milik Pilates Hunter. Website utama dan microsite menggunakan satu VPS bersama; biaya VPS tidak dihitung sebagai dua layanan hosting terpisah. Biaya infrastruktur, API berbayar dan lisensi pihak ketiga tidak termasuk biaya pengembangan.</li>
             <li>Akun merchant payment gateway atas nama perusahaan Pilates Hunter. Dana transaksi masuk langsung ke rekening perusahaan sesuai ketentuan penyedia layanan, bukan melalui Astakula.</li>
             <li>Biaya transaksi payment gateway mengikuti tarif penyedia layanan dan menjadi tanggung jawab klien.</li>
             <li>Fitur tambahan di luar ruang lingkup dikenakan biaya terpisah setelah persetujuan klien.</li>
@@ -260,7 +261,7 @@ export function ProposalDetail({ kind }: { kind: ProposalKind }) {
       <section className="proposal-section proposal-soft" id="garansi-maintenance">
         <div className="container">
           <h2>Garansi &amp; Biaya Operasional</h2>
-          <p className="proposal-intro">Dukungan setelah serah terima dengan biaya pemeliharaan yang terpisah dari biaya pengembangan. Cakupan maintenance untuk proyek ini dikonfirmasi secara terpisah dari penawaran pengembangan.</p>
+          <p className="proposal-intro">Dukungan setelah serah terima dengan biaya pemeliharaan terpisah dari biaya pengembangan. Kedua sistem menggunakan satu VPS dan Admin Panel Pilates Hunter; cakupan dan biaya maintenance gabungan dikonfirmasi sesuai kesepakatan, tidak otomatis ditagihkan dua kali.</p>
           <div className="proposal-cost-grid">
             <article className="proposal-cost-card">
               <h3>Garansi Pengembangan</h3>
@@ -270,7 +271,7 @@ export function ProposalDetail({ kind }: { kind: ProposalKind }) {
             </article>
             <article className="proposal-cost-card">
               <h3>Maintenance &amp; Technical Support</h3>
-              <dl><div><dt>Opsional</dt><dd>Rp100.000/bulan</dd></div><div><dt>Alokasi teknis</dt><dd>12 jam/tahun</dd></div></dl>
+              <dl><div><dt>Tarif acuan (opsional)</dt><dd>Rp100.000/bulan</dd></div><div><dt>Alokasi teknis</dt><dd>12 jam/tahun</dd></div></dl>
               <p>Layanan opsional untuk menjaga website tetap terawat, mendukung kebutuhan visual banner, serta membantu pengelolaan server dan layanan pendukung website. Biaya bulanan bukan biaya perbaikan bug akibat kesalahan development Astakula.</p><p>Alokasi penanganan teknis dan permintaan desain banner maksimal 12 jam per tahun secara kumulatif. Monitoring berkala bersifat preventif, bukan layanan siaga 24 jam.</p>
             </article>
           </div>
