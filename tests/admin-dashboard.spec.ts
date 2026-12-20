@@ -40,7 +40,7 @@ for(const [route] of [
  const sidebar=page.getByRole("complementary",{name:"Administration sidebar"}),main=page.locator(".ph-admin-main");
  await page.addStyleTag({content:".ad-sidebar,#ad-sidebar,.ad-main{display:none!important}"});
  await expect(sidebar).toBeVisible();await expect(sidebar).toHaveCSS("width","238px");
- const geometry=async()=>main.evaluate(el=>{const b=el.getBoundingClientRect();return {x:b.x,width:b.width,right:b.right,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth}});
+ const geometry=async()=>main.evaluate(el=>{const b=el.getBoundingClientRect();return {x:b.x,width:b.width,right:b.right,viewport:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth}});
  const g=await geometry();expect(g.x).toBeCloseTo(238,0);expect(g.width).toBeGreaterThan(1500);expect(g.right).toBeCloseTo(g.viewport,0);expect(g.scrollWidth).toBeLessThanOrEqual(g.viewport+1);
  // Even if an extension targets the renamed sidebar, the main content
  // must never auto-flow into the narrow sidebar grid track.
