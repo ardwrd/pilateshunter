@@ -46,7 +46,7 @@ for(const [route] of [
  // must never auto-flow into the narrow sidebar grid track.
  const style=await page.addStyleTag({content:".ph-admin-sidebar{display:none!important}"});
  const hidden=await geometry();expect(hidden.width).toBeGreaterThan(1500);expect(hidden.x).toBeCloseTo(238,0);
- await style.evaluate(e=>e.remove());await expect(sidebar).toBeVisible();
+ await style.evaluate(e=>{e.parentNode?.removeChild(e)});await expect(sidebar).toBeVisible();
  await page.getByRole("button",{name:"Toggle sidebar"}).click();await expect(sidebar).toHaveCSS("width","76px");
  const collapsed=await geometry();expect(collapsed.width).toBeGreaterThan(1700);expect(collapsed.x).toBeCloseTo(76,0);
  await page.screenshot({path:"test-results/admin-shell-"+route.split("/").filter(Boolean).join("-")+"-1920.png",fullPage:true});
