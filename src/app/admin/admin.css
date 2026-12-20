@@ -831,3 +831,16 @@
 .ad-studio-calendar-event.cancelled{background:#f3efea;color:#716a6b;border-left-color:#b5b0b0}.ad-studio-calendar-event small{display:block}
 @media(max-width:1020px){.ad-studio-columns{grid-template-columns:minmax(0,1fr);gap:22px}.ad-studio-editor{min-height:0}.ad-studio-filters,.ad-studio-filters.booking{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-studio-summary{min-height:0}.ad-studio-calendar-header{flex-wrap:wrap}}
 @media(max-width:600px){.ad-studio-fields-grid,.ad-studio-filters,.ad-studio-filters.booking{grid-template-columns:minmax(0,1fr)}.ad-studio-footer{flex-wrap:wrap}.ad-studio-footer>span{flex-basis:100%}.ad-studio-footer .ad-button{min-width:0;flex:1}.ad-studio-modal .ad-action-footer .ad-button{min-width:0;flex:1}.ad-studio-section-heading{flex-wrap:wrap}.ad-studio .ad-heading-actions .ad-button{min-width:0}.ad-studio-calendar-header>div:last-child{max-width:100%}.ad-studio-calendar-header .ad-select{width:100%}}
+
+
+/* Approved R10: Academy management */
+.ad-academy .ad-event-tabs{overflow-x:auto;max-width:100%;flex-wrap:nowrap;scrollbar-width:thin}
+.ad-academy .ad-event-tabs>a{white-space:nowrap;flex:none}
+.ad-academy-queue{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px;border:1px solid #e6e0e0;border-radius:6px;margin-top:20px}
+.ad-academy-queue h2{font-size:18px;margin:0 0 6px}
+.ad-academy-queue p{font-size:12px;color:#716a6b;margin:0}
+.ad-academy-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ad-academy-check{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.5}
+.ad-academy-check input{margin-top:3px;accent-color:#8d1825;width:16px;height:16px;flex:none}
+.ad-academy .ad-studio-fields-grid>label{min-width:0}
+@media(max-width:760px){.ad-academy-queue{flex-wrap:wrap}.ad-academy-queue .ad-button{width:100%;justify-content:center}.ad-academy .ad-event-tabs{justify-content:flex-start}}

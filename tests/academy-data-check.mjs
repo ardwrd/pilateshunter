@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import * as a from "../src/components/admin/academy-data.ts";
+let m=new Map();globalThis.window={localStorage:{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)},crypto:globalThis.crypto};
+const reset=()=>m.clear();let count=0;function test(name,fn){reset();fn();count++;console.log("PASS",name)}
+test("seed and derived seats",()=>{const d=a.readAcademy();assert.equal(d.programs.length,6);assert.equal(a.confirmed(d,"APM-2702"),6);assert.equal(a.pending(d,"APM-2702"),2);assert.equal(a.available(d,"APM-2702"),6)});
+test("program required fields",()=>{const d=a.readAcademy();assert.ok(a.validateProgram({...d.programs[0],code:"",name:""},d).code)});
+test("unique program code",()=>{const d=a.readAcademy();assert.ok(a.validateProgram({...d.programs[0],code:"APR"},d).code)});
+test("unpublish retains enrolment",()=>{const d=a.readAcademy();a.saveProgram({...d.programs[0],publication:"Draft"});assert.equal(a.confirmed(a.readAcademy(),"APM-2702"),6)});
+test("capacity lower bound",()=>{const d=a.readAcademy();assert.throws(()=>a.saveCohort({...d.cohorts[0],capacity:5}),/Cannot be below 6/)});
+test("session overlap",()=>{const d=a.readAcademy();assert.throws(()=>a.saveSession({...d.sessions[1],start:"09:30"}),/overlaps/)});
+test("pending application not reservation",()=>{const d=a.readAcademy();a.saveApplication({...d.applications[0],id:"",name:"QA",email:"qa@example.com"});assert.equal(a.available(a.readAcademy(),"APM-2702"),6);assert.equal(a.pending(a.readAcademy(),"APM-2702"),3)});
+test("confirm guards and duplicate prevention",()=>{assert.throws(()=>a.confirmApplication("APP-2702-07",false),/review/);a.confirmApplication("APP-2702-07",true);assert.throws(()=>a.confirmApplication("APP-2702-07",true),/pending/);assert.equal(a.confirmed(a.readAcademy(),"APM-2702"),7)});
+test("capacity revalidated on confirmation",()=>{const d=a.readAcademy();a.saveCohort({...d.cohorts[0],capacity:6});assert.throws(()=>a.confirmApplication("APP-2702-07",true),/No seats/)});
+test("closed enrolment preserves pending review",()=>{const d=a.readAcademy();a.saveCohort({...d.cohorts[0],status:"Closed"});assert.throws(()=>a.saveApplication({...d.applications[0],id:"",email:"qa@example.com"}),/open cohort/);a.confirmApplication("APP-2702-07",true);assert.equal(a.confirmed(a.readAcademy(),"APM-2702"),7)});
+test("reviewer required",()=>{const d=a.readAcademy();assert.throws(()=>a.saveAssessment({...d.assessments[3],reviewer:""}),/Reviewer is required/)});
+test("assessment does not issue credential",()=>{const d=a.readAcademy();a.saveAssessment({...d.assessments[3],outcome:"Passed",reviewer:"Demo reviewer"});assert.equal(a.readAcademy().credentials.length,3)});
+test("credential review before issue",()=>{assert.throws(()=>a.recordIssuance("CR-2611-01","Issuer","DEMO-X","2026-12-20","Evidence","Reviewer"),/approval/);a.reviewCredential("CR-2611-01","Reviewer","Evidence","Approved");assert.throws(()=>a.recordIssuance("CR-2611-01","Issuer","REAL-X","2026-12-20","Evidence","Reviewer"),/DEMO/);const c=a.recordIssuance("CR-2611-01","Issuer","DEMO-X","2026-12-20","Evidence","Reviewer");assert.equal(c.visibility,"Private")});
+test("directory publication gate",()=>{assert.throws(()=>a.saveDirectory("CR-2611-01","Recorded","Published"),/blocked/);assert.throws(()=>a.saveDirectory("CR-2608-01","Not recorded","Published"),/blocked/);a.saveDirectory("CR-2608-01","Recorded","Private");assert.equal(a.readAcademy().credentials[2].status,"Issued")});
+test("flag hides directory, not revocation",()=>{const c=a.flagCredential("CR-2608-01");assert.equal(c.visibility,"Private");assert.equal(c.status,"Flagged");assert.throws(()=>a.saveDirectory(c.id,"Recorded","Published"),/blocked/)});
+test("invalid saved data detected",()=>{m.set(a.academyKey,"invalid");assert.throws(()=>a.readAcademy())});
+console.log(count+" logic tests passed");
