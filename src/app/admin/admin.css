@@ -845,3 +845,8 @@
 .ad-academy .ad-studio-fields-grid>label{min-width:0}
 @media(max-width:760px){.ad-academy-queue{flex-wrap:wrap}.ad-academy-queue .ad-button{width:100%;justify-content:center}.ad-academy .ad-event-tabs{justify-content:flex-start}}
 
+
+/* The root scrollbar remains reserved on admin pages. Radix's modal body
+   scroll lock must not reserve that same space a second time. Keep the lock
+   and modal focus behavior; remove only its redundant right margin. */
+body[data-scroll-locked]:has(.ph-admin){margin-right:0!important}
