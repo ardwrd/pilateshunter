@@ -35,7 +35,7 @@ export const dateLabel=(date:string)=>date?new Date(date+"T12:00:00Z").toLocaleD
 export const dates=(c:Cohort)=>dateLabel(c.start)+" – "+dateLabel(c.end);
 export const today=()=>new Date().toISOString().slice(0,10);
 const uniqueId=(prefix:string)=>prefix+"-"+window.crypto.randomUUID().slice(0,8).toUpperCase();
-export type Errors=Record<string,string>;
+export type Errors=Partial<Record<string,string>>;
 const empty=(x:string)=>!x.trim();
 const emailValid=(x:string)=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
 export function validateProgram(p:Program,d:AcademyStore):Errors{const e:Errors={};if(empty(p.code))e.code="Program code is required.";else if(d.programs.some(x=>x.id!==p.id&&x.code.toLowerCase()===p.code.trim().toLowerCase()))e.code="Program code already exists.";if(empty(p.name))e.name="Program name is required.";return e}
