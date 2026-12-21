@@ -850,3 +850,45 @@
    scroll lock must not reserve that same space a second time. Keep the lock
    and modal focus behavior; remove only its redundant right margin. */
 body[data-scroll-locked]:has(.ph-admin){margin-right:0!important}
+
+
+/* Approved R11 Website CMS — structured content editing */
+.ad-cms .ad-event-tabs{overflow-x:auto;max-width:100%;flex-wrap:nowrap;scrollbar-width:thin;justify-content:flex-start}
+.ad-cms .ad-event-tabs>a{white-space:nowrap;flex:none}
+.ad-cms-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:24px 0}
+.ad-cms-metrics>div{background:#f3efea;border-radius:4px;min-width:0;min-height:100px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px;overflow-wrap:anywhere}
+.ad-cms-metrics small{font-size:12px;color:#716a6b;line-height:1.5}
+.ad-cms-metrics strong{font-size:28px;line-height:1.15}
+.ad-cms-heading{font-size:20px;margin:25px 0 16px}
+.ad-cms-frame{border:1px solid #e6e0e0;border-radius:4px;min-width:0;overflow:hidden}
+.ad-cms-frame .ad-studio-table-wrap{border:0;border-radius:0}
+.ad-cms-frame .ad-studio-table thead tr{height:43px}
+.ad-cms-frame .ad-studio-table tbody tr{height:62px}
+.ad-cms-caption,.ad-cms-pagination{padding:16px;margin:0;color:#716a6b;font-size:12px;line-height:1.6}
+.ad-cms-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ad-cms-pagination>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ad-cms-page-number{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border:1px solid #e6e0e0;border-radius:4px;color:#292324;text-decoration:none}
+.ad-cms-page-number.current{background:#8d1825;color:#fff;border-color:#8d1825}
+.ad-cms-reference{border:1px solid #e6e0e0;border-radius:4px;padding:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-top:18px}
+.ad-cms-reference h2{font-size:18px;margin:0 0 6px}
+.ad-cms-reference p,.ad-cms-preview-grid p{font-size:13px;color:#716a6b;margin:0 0 12px;line-height:1.6}
+.ad-cms-reference .ad-button{min-width:177px;flex:none}
+.ad-cms-filters{grid-template-columns:minmax(0,324px) repeat(2,minmax(0,155px)) minmax(0,1fr)}
+.ad-cms-editorial-filters{grid-template-columns:minmax(0,324px) minmax(0,155px) minmax(0,1fr)}
+.ad-cms-filters>button:last-child,.ad-cms-editorial-filters>button:last-child{justify-self:end}
+.ad-cms-filters .ad-input,.ad-cms-filters .ad-select,.ad-cms-editorial-filters .ad-input,.ad-cms-editorial-filters .ad-select{height:40px}
+.ad-cms-editor{min-height:530px;display:flex;flex-direction:column;justify-content:space-between}
+.ad-cms-editor .ad-studio-columns{grid-template-columns:minmax(0,2.24fr) minmax(0,1fr);gap:35px}
+.ad-cms-editor .ad-studio-summary{min-height:251px}
+.ad-cms-editor .ad-studio-form{gap:26px}
+.ad-cms-editor .ad-studio-fields-grid{gap:30px 20px}
+.ad-cms-editor .ad-studio-field{min-width:0}
+.ad-cms-editor .ad-input{min-height:42px;width:100%;min-width:0}
+.ad-cms-textarea{resize:vertical;height:82px;line-height:1.6;padding:11px 12px;font-family:inherit}
+.ad-cms-editor-note{margin:25px 0 12px;color:#716a6b;font-size:12px}
+.ad-cms .ad-studio-footer .primary{min-width:162px}
+.ad-cms-preview-grid{display:grid;grid-template-columns:minmax(0,850fr) minmax(0,270fr);gap:22px;align-items:start;margin-top:24px}
+.ad-cms-preview{width:100%;height:auto;display:block;object-fit:contain;min-width:0}
+.ad-cms-preview-grid .ad-studio-summary .ad-button{width:100%;justify-content:center}
+@media(max-width:1020px){.ad-cms-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-cms-editor .ad-studio-columns,.ad-cms-preview-grid{grid-template-columns:minmax(0,1fr)}.ad-cms-editor{min-height:0}.ad-cms-filters,.ad-cms-editorial-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-cms-editor .ad-studio-summary{min-height:0}}
+@media(max-width:600px){.ad-cms-metrics>div{padding:10px}.ad-cms-metrics strong{font-size:24px}.ad-cms-reference{align-items:stretch;flex-direction:column}.ad-cms-filters,.ad-cms-editorial-filters,.ad-cms-editor .ad-studio-fields-grid{grid-template-columns:minmax(0,1fr)}.ad-cms .ad-studio-footer .primary{min-width:0}.ad-cms-pagination{padding:12px}.ad-cms .ad-heading-actions .ad-button{width:auto}}
