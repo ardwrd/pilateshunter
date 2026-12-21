@@ -3,20 +3,25 @@ import {useEffect,useState,type ReactNode} from "react";
 import Link from "next/link";
 import {useRouter,useSearchParams} from "next/navigation";
 import {Heading,Action,Tabs,Table,Empty,Summary,Columns,Field,Input,Button,AdminSelect,Notice,Missing} from "./studio-shared";
+import {sections,CMSHeading,CMSPill,Text,TextArea,EditFrame} from "./cms-shared";
+import {HomepageSectionList,HeroList,HeroEditor,HeroDestinations,HomepageCTAEditor} from "./cms-hero";
 import {cmsUrl,cmsPages,readCMS,updateCMS,markDraft,type CMSStore,type Editorial,type HomeDraft,type ContactDraft} from "./cms-data";
 
-const sections:[string,string][]=[["Overview","overview"],["Pages","pages"],["Hero & sections","hero"],["Media","media"],["Navigation","navigation"],["Instructors","instructors"],["SEO & publishing","publishing"]];
-function CMSHeading({title,desc,active,children}:{title:string;desc:string;active:string;children?:ReactNode}){return <><Heading title={title} desc={desc}>{children}</Heading><Tabs items={sections.map(([name,view])=>[name,cmsUrl(view)])} active={active} label="Website sections"/></>}
-function CMSPill({value}:{value:string}){return <span className={"ad-reg-pill "+(value==="Published"?"green":"amber")}>{value}</span>}
 const link=(view:string,id:string,label:string,verb="Edit")=><Link className="ad-text-button" href={cmsUrl(view,id)} aria-label={verb+" "+label}>{verb}</Link>;
 function Overview({data}:{data:CMSStore}){
- const metrics=[["Website pages","9","Example content records"],["Hero slides","3","Approved design"],["Instructor profiles","18","Approved directory"],["Draft changes",String(2+data.modified.length),"Example pending updates"]];
+ const metrics=[["Website pages","9","Example content records"],["Hero slides",String(data.slides.length),"Example content records"],["Instructor profiles","18","Approved directory"],["Draft changes",String(2+data.modified.length),"Example pending updates"]];
  return <><CMSHeading title="Website overview" desc="Manage the public website without changing its approved design system." active="Overview"/>
  <div className="ad-cms-metrics">{metrics.map(([label,value,desc])=><div key={label}><small>{label}</small><strong>{value}</strong><small>{desc}</small></div>)}</div>
  <h2 className="ad-cms-heading">Content requiring review</h2><div className="ad-cms-frame"><Table columns={["Content","Section","Revision","Status",""]} compact>
  <tr><td><strong>Homepage hero copy</strong></td><td>Hero &amp; sections</td><td>Draft 02</td><td><CMSPill value="Review"/></td><td>{link("hero","","Homepage hero copy","Review")}</td></tr>
  <tr><td><strong>Venven biography</strong></td><td>Instructors</td><td>Draft 02</td><td><CMSPill value="Review"/></td><td>{link("instructors","","Venven biography","Review")}</td></tr>
- {data.modified.map(id=><tr key={id}><td><strong>{id==="home"?"Homepage content":id==="contact"?"Contact content":data.posts.find(p=>p.id===id)?.title||id}</strong></td><td>Pages</td><td>Local draft</td><td><CMSPill value="Review"/></td><td>{link(id==="home"||id==="contact"?"page-edit":"editorial-edit",id,id,"Review")}</td></tr>)}
+ {data.modified.map(id=>{
+ const slide=id.startsWith("hero:")?data.slides.find(s=>s.id===id.slice(5)):undefined;
+ const hero=id==="hero-order"||id==="section-order"||id==="homepage-cta"||!!slide;
+ const title=id==="home"?"Homepage content":id==="contact"?"Contact content":id==="hero-order"?"Hero slideshow order":id==="section-order"?"Homepage section order":id==="homepage-cta"?"Homepage CTA":slide?slide.headline:data.posts.find(p=>p.id===id)?.title||id;
+ const view=id==="home"||id==="contact"?"page-edit":id==="hero-order"?"hero-slides":id==="section-order"?"hero":id==="homepage-cta"?"homepage-cta":slide?"hero-edit":"editorial-edit";
+ return <tr key={id}><td><strong>{title}</strong></td><td>{hero?"Hero & sections":"Pages"}</td><td>Local draft</td><td><CMSPill value="Review"/></td><td>{link(view,slide?slide.id:id==="hero-order"||id==="section-order"||id==="homepage-cta"?"":id,id,"Review")}</td></tr>
+ })}
  </Table><p className="ad-cms-caption">{2+data.modified.length} example pending revisions · No actual website changes</p></div>
  <section className="ad-cms-reference"><div><h2>Public website reference</h2><p>Homepage V03 NavR01 remains the visual baseline. Content edits are staged as drafts.</p></div><Action href={cmsUrl("reference")} outline>View reference</Action></section></>
 }
@@ -31,12 +36,6 @@ function PageList({page}:{page:number}){
  <Notice text={notice} close={()=>N("")}/>
  {visible.length?<div className="ad-cms-frame"><Table columns={["Page","Proposed route","Template","Status",""]}>{visible.map(p=><tr key={p.id}><td><strong>{p.name}</strong></td><td>{p.route}</td><td>Approved layout</td><td><CMSPill value="Published"/></td><td>{p.id==="home"||p.id==="contact"?link("page-edit",p.id,p.name):<button className="ad-text-button" aria-label={"Edit "+p.name} onClick={()=>N("The structured editor for "+p.name+" is not included in this approved batch.")}>Edit</button>}</td></tr>)}</Table>
  <div className="ad-cms-pagination"><span>Showing {(current-1)*6+1}–{Math.min(current*6,filtered.length)} of {filtered.length} example page records · Route mapping requires implementation confirmation</span>{Math.ceil(filtered.length/6)>1&&<div>{current>1&&<Link className="ad-text-button" href={cmsUrl("pages","",current-1)}>Previous</Link>}{[1,2].map(n=><Link key={n} className={"ad-cms-page-number"+(current===n?" current":"")} aria-current={current===n?"page":undefined} href={cmsUrl("pages","",n)} aria-label={"Page "+n}>{n}</Link>)}{current===1&&<Link className="ad-text-button" href={cmsUrl("pages","",2)}>Next</Link>}</div>}</div></div>:<Empty title="No pages found" button="Reset filters" action={()=>{Q("");T("All templates");S("All statuses");resetPage()}}/>}</>
-}
-function TextArea({label,value,change}:{label:string;value:string;change:(v:string)=>void}){return <Field label={label}><textarea className="ad-input ad-cms-textarea" value={value} onChange={e=>change(e.target.value)}/></Field>}
-function Text({label,value,change,readOnly=false}:{label:string;value:string;change?:(v:string)=>void;readOnly?:boolean}){return <Field label={label}><Input value={value} readOnly={readOnly} onChange={e=>change?.(e.target.value)}/></Field>}
-function EditFrame({title,desc,section,summaryTitle,summary,children,cancel,save,note,actions}:{title:string;desc:string;section:string;summaryTitle:string;summary:[string,ReactNode][];children:ReactNode;cancel:string;save:()=>void;note?:string;actions?:ReactNode}){
- const [err,E]=useState("");
- return <><CMSHeading title={title} desc={desc} active="Pages">{actions}</CMSHeading><div className="ad-cms-editor"><Columns><section><h2>{section}</h2><div className="ad-studio-form">{children}</div></section><Summary title={summaryTitle} items={summary}/></Columns>{note&&<p className="ad-cms-editor-note">{note}</p>}</div>{err&&<p role="alert" className="ad-studio-error">{err}</p>}<footer className="ad-studio-footer"><span>Changes are saved to a draft until published.</span><Action href={cancel} outline>Cancel</Action><Button onClick={()=>{try{save();E("")}catch(e){E(e instanceof Error?e.message:"Unable to save draft.")}}}>Save draft</Button></footer></>
 }
 function HomeEditor({initial}:{initial:HomeDraft}){
  const router=useRouter(),[v,V]=useState(initial);const set=(k:keyof HomeDraft,value:string)=>V(x=>({...x,[k]:value}));
@@ -63,7 +62,7 @@ function EditorialEditor({post}:{post?:Editorial}){
 function Screen({view,id,page}:{view:string;id:string;page:number}){
  const [data,D]=useState<CMSStore|null>(null),[error,E]=useState(false),[attempt,A]=useState(0);
  useEffect(()=>{try{D(readCMS());E(false)}catch{E(true)}},[attempt]);
- const post=data?.posts.find(p=>p.id===id);
- return <main className="ad-content ad-studio ad-cms">{error?<Empty title="Unable to load website drafts" desc="Drafts could not be read from this browser." button="Try again" action={()=>A(x=>x+1)}/>:!data?<p role="status">Loading website data…</p>:view==="overview"?<Overview data={data}/>:view==="pages"?<PageList page={page}/>:view==="page-edit"&&id==="home"?<HomeEditor initial={data.home}/>:view==="page-edit"&&id==="contact"?<ContactEditor initial={data.contact}/>:view==="reference"?<Reference/>:view==="editorial"?<EditorialList data={data}/>:view==="editorial-create"?<EditorialEditor/>:view==="editorial-edit"&&post?<EditorialEditor post={post}/>:sections.some(x=>x[1]===view)?<><CMSHeading title={sections.find(x=>x[1]===view)![0]} desc="This approved module is not yet connected in the browser preview." active={sections.find(x=>x[1]===view)![0]}/><Action href={cmsUrl()} outline>Back to website overview</Action></>:<Missing href={cmsUrl("pages")} label="Website content"/>}</main>
+ const post=data?.posts.find(p=>p.id===id),slide=data?.slides.find(s=>s.id===id);
+ return <main className="ad-content ad-studio ad-cms">{error?<Empty title="Unable to load website drafts" desc="Drafts could not be read from this browser." button="Try again" action={()=>A(x=>x+1)}/>:!data?<p role="status">Loading website data…</p>:view==="overview"?<Overview data={data}/>:view==="pages"?<PageList page={page}/>:view==="page-edit"&&id==="home"?<HomeEditor initial={data.home}/>:view==="page-edit"&&id==="contact"?<ContactEditor initial={data.contact}/>:view==="reference"?<Reference/>:view==="editorial"?<EditorialList data={data}/>:view==="editorial-create"?<EditorialEditor/>:view==="editorial-edit"&&post?<EditorialEditor post={post}/>:view==="hero"?<HomepageSectionList data={data}/>:view==="hero-slides"?<HeroList data={data}/>:view==="hero-create"?<HeroEditor data={data}/>:view==="hero-edit"&&slide?<HeroEditor data={data} slide={slide}/>:view==="hero-destinations"&&slide?<HeroDestinations slide={slide}/>:view==="homepage-cta"?<HomepageCTAEditor data={data}/>:sections.some(x=>x[1]===view)?<><CMSHeading title={sections.find(x=>x[1]===view)![0]} desc="This approved module is not yet connected in the browser preview." active={sections.find(x=>x[1]===view)![0]}/><Action href={cmsUrl()} outline>Back to website overview</Action></>:<Missing href={cmsUrl("pages")} label="Website content"/>}</main>
 }
 export function WebsitePage(){const p=useSearchParams(),view=p.get("view")||"overview",id=p.get("id")||"",page=Number(p.get("page"))===2?2:1;return <Screen key={view+"|"+id} view={view} id={id} page={page}/>}
