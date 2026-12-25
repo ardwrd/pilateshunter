@@ -1,0 +1,76 @@
+import {test,expect} from "@playwright/test";
+const base="/events/pai-2027/";
+test("PAI priority landing, workshop detail, FAQ, and registration",async({page})=>{
+ await page.goto(base);
+ await expect(page.getByRole("heading",{name:"From New York to Jakarta",exact:true,level:1})).toBeVisible();
+ await expect(page.locator(".site-header")).toHaveCount(0);
+ await expect(page.locator(".pai-workshop")).toHaveCount(6);
+ await page.getByRole("button",{name:"Siswa PH PAI",exact:true}).click();
+ await expect(page.locator(".pai-price-card").first()).toContainText("$712.50");
+ await expect(page.locator(".pai-price-card").last()).toContainText("$1,995");
+ await page.getByRole("button",{name:"Bisakah saya mengikuti keenam workshop?"}).click();
+ await expect(page.getByText("Dua workshop berlangsung bersamaan setiap hari. Anda dapat mengikuti maksimal tiga workshop, satu per hari.")).toBeVisible();
+ await page.getByRole("button",{name:"Lihat Detail: SilkSuspension™ Workshop"}).click();
+ await expect(page.getByRole("dialog")).toBeVisible();
+ await expect(page.getByRole("dialog").getByRole("heading",{name:"SilkSuspension™ Workshop"})).toBeVisible();
+ await page.keyboard.press("Escape");
+ await expect(page.getByRole("dialog")).not.toBeVisible();
+ await page.locator(".pai-hero-cta").click();
+ const form=page.getByRole("dialog");
+ await form.getByLabel("Nama lengkap").fill("Contoh Peserta");
+ await form.getByLabel("Email",{exact:true}).fill("demo@example.com");
+ await form.getByLabel("Nomor WhatsApp").fill("+628123456789");
+ await form.getByLabel("Kota",{exact:true}).fill("Jakarta");
+ await form.getByLabel("Peran").selectOption("Instruktur Pilates");
+ await form.getByLabel("Corrective Exercise Specialist for Postural Dysfunction").check();
+ await form.getByLabel("SilkSuspension™ Workshop").check();
+ await expect(form.getByLabel("Prenatal and Postpartum Specialist")).toBeDisabled();
+ await form.getByLabel("Saya setuju dihubungi terkait pendaftaran event ini.").check();
+ await form.getByRole("button",{name:"Gabung Daftar Prioritas"}).click();
+ await expect(form.getByRole("heading",{name:"Simulasi pendaftaran selesai"})).toBeVisible();
+ await expect(form).toContainText("Data belum dikirim");
+});
+test("Checkout selection, team data, verification, payment preview and confirmation",async({page})=>{
+ await page.goto(base+"?preview=sales");
+ await page.locator(".pai-hero-cta").click();
+ await expect(page).toHaveURL(/checkout/);
+ await page.getByRole("button",{name:"3 hari Paket"}).click();
+ await page.getByRole("button",{name:"Corrective Exercise Specialist for Postural Dysfunction",exact:true}).click();
+ await page.getByRole("button",{name:"Prenatal and Postpartum Specialist",exact:true}).click();
+ await page.getByRole("button",{name:"OMG! Osteoporosis, Menopause & Glutes",exact:true}).click();
+ await expect(page.locator(".pai-order-summary > .pai-money")).toContainText("$2,100");
+ await page.getByRole("button",{name:"2 hari Tiket satuan"}).click();
+ await expect(page.getByRole("button",{name:"OMG! Osteoporosis, Menopause & Glutes",exact:true})).toBeDisabled();
+ await expect(page.locator(".pai-order-summary > .pai-money")).toContainText("$1,500");
+ await page.getByRole("button",{name:"Tim / grup"}).click();
+ await expect(page.getByLabel("Nama lengkap untuk sertifikat")).toHaveCount(2);
+ await expect(page.locator(".pai-order-summary > .pai-money")).toContainText("$3,000");
+ await page.getByRole("button",{name:"Individu",exact:true}).click();
+ await page.getByLabel("Nama lengkap untuk sertifikat").fill("Contoh Peserta");
+ await page.getByLabel("Email",{exact:true}).fill("demo@example.com");
+ await page.getByLabel("Nomor WhatsApp").fill("+628123456789");
+ await page.getByLabel("Kota",{exact:true}).fill("Jakarta");
+ await page.getByLabel("Peran").selectOption("Siswa PH PAI");
+ await page.getByLabel("Saya siswa PH PAI (verifikasi untuk diskon 5%).").check();
+ await expect(page.getByText("Menunggu verifikasi")).toBeVisible();
+ await expect(page.locator(".pai-order-summary > .pai-money")).toContainText("$1,500");
+ await page.getByLabel("Saya memahami pembayaran tidak dapat dikembalikan.").check();
+ await page.getByRole("button",{name:"Lanjut ke pembayaran"}).click();
+ await page.getByLabel("Transfer bank").check();
+ await page.getByRole("button",{name:"Simulasikan pesanan"}).click();
+ await expect(page.getByRole("heading",{name:"Menunggu pembayaran"})).toBeVisible();
+ await expect(page.locator(".pai-ticket")).toHaveCount(0);
+ await page.goto(base+"confirmation/?preview=paid");
+ await expect(page.locator(".pai-ticket")).toHaveCount(2);
+ await expect(page.getByRole("heading",{name:"Pembayaran berhasil (contoh)"})).toBeVisible();
+});
+for (const width of [320,390,768,1440]) test("No overflow at "+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ for(const route of [base,base+"checkout/",base+"confirmation/?preview=paid"]){
+  await page.goto(route);await expect(page.locator(".pai-site")).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  const broken=await page.locator(".pai-site img").evaluateAll(images=>images.filter(i=>!(i as HTMLImageElement).complete||!(i as HTMLImageElement).naturalWidth).length);
+  expect(broken).toBe(0);
+ }
+ if(width<768){await page.goto(base);await page.getByRole("button",{name:"Buka menu"}).click();await expect(page.getByRole("navigation",{name:"Navigasi event"})).toBeVisible();await page.getByRole("link",{name:"FAQ",exact:true}).click();await expect(page.getByRole("navigation",{name:"Navigasi event"})).not.toBeVisible();}
+});

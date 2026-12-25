@@ -6,3 +6,5 @@ next-env.d.ts
 public/images/
 playwright-report/
 test-results/
+# Licensed event font files are provisioned separately from this public repo.
+public/events/pai-2027/fonts/
